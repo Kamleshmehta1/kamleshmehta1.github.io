@@ -176,16 +176,16 @@ export const HeroSection: React.FC = () => {
                   <FileText className="h-4 w-4 text-accent" />
                   {profile.resumePdfUrl ? 'Download Resume' : 'Print Resume'}
                 </Button>
-                <Button variant="ghost" onClick={handleCopyEmail} className="font-mono text-xs">
+                <Button variant="ghost" onClick={handleCopyEmail} className="max-w-full font-mono text-xs">
                   {copied ? (
                     <>
-                      <Check className="h-4 w-4 text-accent" />
+                      <Check className="h-4 w-4 shrink-0 text-accent" />
                       Copied
                     </>
                   ) : (
                     <>
-                      <Copy className="h-4 w-4" />
-                      {profile.email}
+                      <Copy className="h-4 w-4 shrink-0" />
+                      <span className="truncate">{profile.email}</span>
                     </>
                   )}
                 </Button>

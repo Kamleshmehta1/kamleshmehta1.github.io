@@ -48,7 +48,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
             eyebrow="Selected Work"
             title="Production systems &"
             accentWord="case studies"
-            description="Scannable summaries upfront — click any project card to open its engineering breakdown, trade-offs, and metrics."
+            description="Company and client projects I contributed to during my tenure — presented as technical case studies without confidential assets. Click any card for the full breakdown."
           />
         </Reveal>
 

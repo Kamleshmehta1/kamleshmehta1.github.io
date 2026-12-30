@@ -153,9 +153,9 @@ export const ExperienceSection: React.FC = () => {
                 Ownership
               </p>
               <ul className="mt-2 space-y-2 text-xs leading-relaxed text-muted">
-                <li>Led a 3-member frontend team across enterprise projects at BrightPeers.</li>
-                <li>Primary frontend architecture owner for CFRS, SFI, and LDS; UI Developer on EMS.</li>
-                <li>Built and published the internal scan-app-file-generate NPM SDK on Nexus.</li>
+                <li>Led a 3-member frontend team across company enterprise projects at BrightPeers.</li>
+                <li>Led frontend architecture and development for CFRS, SFI, and LDS (company projects); UI Developer on EMS.</li>
+                <li>Built and maintained the internal scan-app-file-generate NPM library on Nexus.</li>
                 <li>Mentored 3–4 interns on React &amp; Redux workflows at WebOsmotic.</li>
               </ul>
             </SpotlightCard>

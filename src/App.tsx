@@ -55,7 +55,7 @@ const PortfolioShell: React.FC = () => {
   return (
     <>
       <ScrollProgress />
-      <div className="no-print min-h-screen bg-canvas text-ink transition-colors duration-300">
+      <div className="no-print min-h-screen supports-[height:100dvh]:min-h-[100dvh] bg-canvas text-ink transition-colors duration-300">
         <Navbar />
         <main id="main-content">
           <HeroSection />

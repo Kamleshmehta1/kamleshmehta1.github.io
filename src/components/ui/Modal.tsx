@@ -42,7 +42,7 @@ export const Modal: React.FC<ModalProps> = ({
         aria-modal="true"
         aria-labelledby={titleId}
         onClick={(event) => event.stopPropagation()}
-        className={`animate-fade-up relative max-h-[88vh] w-full overflow-y-auto rounded-3xl border border-line bg-surface p-6 shadow-2xl sm:p-7 ${maxWidthClass}`}
+        className={`animate-fade-up touch-scroll safe-bottom relative max-h-[90dvh] w-full overflow-y-auto rounded-3xl border border-line bg-surface p-5 shadow-2xl sm:p-7 ${maxWidthClass}`}
       >
         <button
           type="button"

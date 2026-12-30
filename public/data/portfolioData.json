@@ -12,7 +12,7 @@
       "NPM Library Author"
     ],
     "tagline": "React.js • TypeScript • Redux Toolkit • RTK Query",
-    "summary": "Full Stack Developer with 5+ years of experience building scalable enterprise web applications in React.js, TypeScript, and JavaScript. Worked across 4 active enterprise projects at BrightPeers — owning frontend architecture from scratch for CFRS, SFI, and LDS, engineering the scan-app-file-generate NPM SDK, and integrating REST APIs, Keycloak/OIDC auth, ASP.NET Core, and SQL Server.",
+    "summary": "Full Stack Developer with 5+ years of experience building scalable enterprise web applications in React.js, TypeScript, and JavaScript. Contributed to 4 enterprise company projects at BrightPeers — leading frontend architecture and development for CFRS, SFI, and LDS, building the internal scan-app-file-generate NPM library, and integrating REST APIs, Keycloak/OIDC auth, ASP.NET Core, and SQL Server.",
     "location": "Ahmedabad, Gujarat, India",
     "timezone": "Asia/Kolkata",
     "availabilityText": "Open to Full Stack & Senior React Roles",
@@ -164,7 +164,7 @@
       ],
       "metrics": [
         { "label": "UI Library", "value": "Material UI" },
-        { "label": "Ownership", "value": "Primary FE" },
+        { "label": "Role", "value": "Lead FE Dev" },
         { "label": "Status", "value": "Production" }
       ],
       "tech": [
@@ -319,7 +319,7 @@
       "period": "May 2024 – Present",
       "badge": "Current Role",
       "isCurrent": true,
-      "summary": "Primary frontend owner across enterprise projects (architected CFRS, SFI, LDS from scratch; Dedicated UI Developer on EMS), author of the scan-app-file-generate NPM SDK, and collaborator on REST APIs, ASP.NET Core, SQL Server, and enterprise auth systems.",
+      "summary": "Led frontend development across company enterprise projects at BrightPeers (CFRS, SFI, and LDS from scratch; Dedicated UI Developer on EMS), built the internal scan-app-file-generate NPM library, and collaborated on REST APIs, ASP.NET Core, SQL Server, and enterprise auth systems.",
       "highlights": [
         "Built frontend architecture from scratch across 3 major enterprise applications — scaling to 70+ screens, 85 routes, ~100 reusable components, and 31 custom React hooks (27 shared).",
         "Led a 3-member frontend team, managed task coordination, performed code reviews, handled client requirements, and delivered sprint-end demonstrations.",

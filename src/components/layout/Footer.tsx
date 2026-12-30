@@ -15,7 +15,7 @@ export const Footer: React.FC = () => {
       : 'Static Ready';
 
   return (
-    <footer className="no-print border-t border-line bg-surface/50 py-10">
+    <footer className="no-print safe-bottom border-t border-line bg-surface/50 pt-10">
       <div className="shell flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
         <div>
           <p className="font-display text-sm font-semibold text-ink">

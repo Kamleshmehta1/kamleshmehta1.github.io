@@ -88,7 +88,7 @@ export const StudioDrawer: React.FC = () => {
         aria-modal="true"
         aria-label="Owner Admin Panel"
         onClick={(event) => event.stopPropagation()}
-        className="flex h-full w-full max-w-md flex-col border-l border-line bg-surface shadow-2xl"
+        className="safe-top flex h-full w-full max-w-md flex-col border-l border-line bg-surface shadow-2xl"
       >
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
           <div className="flex items-center gap-2.5">
@@ -201,7 +201,7 @@ export const StudioDrawer: React.FC = () => {
               ))}
             </div>
 
-            <div className="flex-1 overflow-y-auto p-5">
+            <div className="touch-scroll flex-1 overflow-y-auto p-5">
               {tab === 'admin' && <AdminTab token={token} onAuthError={handleLogout} />}
               {tab === 'profile' && <ProfileTab />}
               {tab === 'projects' && <ProjectsTab />}
@@ -209,7 +209,7 @@ export const StudioDrawer: React.FC = () => {
               {tab === 'sync' && <JsonSyncTab />}
             </div>
 
-            <div className="flex items-center justify-between gap-2 border-t border-line px-5 py-3">
+            <div className="safe-bottom flex items-center justify-between gap-2 border-t border-line px-5 pt-3">
               <button
                 type="button"
                 onClick={resetData}

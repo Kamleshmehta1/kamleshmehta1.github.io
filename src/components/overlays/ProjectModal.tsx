@@ -69,7 +69,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           <h3 id="case-study-title" className="pr-10 font-display text-2xl font-bold text-ink sm:text-3xl">
             {project.title}
           </h3>
-          <p className="mt-1 font-mono text-xs text-muted">{project.company}</p>
+          <p className="mt-1 font-mono text-xs text-muted">
+            {project.company} · Company / client project
+          </p>
 
           {project.previewImageUrl && (
             <div className="mt-4 overflow-hidden rounded-2xl border border-line bg-canvas">
@@ -86,7 +88,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             {project.summary}
           </p>
 
-          <div className="mt-5 grid grid-cols-3 gap-3">
+          <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3">
             {project.metrics.map((metric) => (
               <div key={metric.label} className="rounded-xl border border-line bg-canvas p-3.5">
                 <p className="font-display text-lg font-bold text-accent">{metric.value}</p>

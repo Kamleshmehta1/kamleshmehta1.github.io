@@ -24,7 +24,7 @@ export const Navbar: React.FC = () => {
   };
 
   return (
-    <header className="no-print fixed left-0 right-0 top-0 z-40 border-b border-line/80 bg-canvas/85 backdrop-blur-xl">
+    <header className="no-print safe-top fixed left-0 right-0 top-0 z-40 border-b border-line/80 bg-canvas/85 backdrop-blur-xl">
       <div className="shell flex h-16 items-center justify-between gap-4">
         <button
           type="button"
