@@ -16,8 +16,8 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
   action,
 }) => {
   return (
-    <div className="mb-10 flex flex-col justify-between gap-5 border-b border-line pb-6 md:flex-row md:items-end">
-      <div className="max-w-3xl">
+    <div className="mb-8 flex flex-col justify-between gap-5 border-b border-line pb-6 lg:flex-row lg:items-end">
+      <div className="min-w-0 max-w-3xl flex-1">
         <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-accent">
           {eyebrow}
         </p>
@@ -35,7 +35,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
           </p>
         )}
       </div>
-      {action && <div className="shrink-0">{action}</div>}
+      {action && <div className="min-w-0 max-w-full lg:shrink-0">{action}</div>}
     </div>
   );
 };

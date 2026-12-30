@@ -7,12 +7,11 @@ import {
   FolderGit2,
   Github,
   Linkedin,
+  Lock,
   Mail,
   Moon,
   Palette,
-  RotateCcw,
   Search,
-  SlidersHorizontal,
   Sun,
   Terminal,
 } from 'lucide-react';
@@ -36,7 +35,6 @@ export const CommandPalette: React.FC = () => {
     commandOpen,
     setCommandOpen,
     setStudioOpen,
-    resetData,
     showToast,
   } = usePortfolio();
   const [query, setQuery] = useState('');
@@ -56,10 +54,10 @@ export const CommandPalette: React.FC = () => {
       { id: 'skills', group: 'Navigate', label: 'Skills & Tooling', icon: Code2, run: () => go('skills') },
       { id: 'contact', group: 'Navigate', label: 'Contact', icon: Mail, run: () => go('contact') },
       {
-        id: 'studio',
+        id: 'admin',
         group: 'Admin',
-        label: 'Owner Admin Panel',
-        icon: SlidersHorizontal,
+        label: 'Admin Panel',
+        icon: Lock,
         run: () => {
           setCommandOpen(false);
           setStudioOpen(true);
@@ -113,7 +111,11 @@ export const CommandPalette: React.FC = () => {
         label: 'Open LeetCode Profile',
         icon: Code2,
         run: () => {
-          window.open(data.profile.leetcodeUrl || data.profile.leetcodeRepoUrl, '_blank', 'noopener,noreferrer');
+          window.open(
+            data.profile.leetcodeUrl || data.profile.leetcodeRepoUrl,
+            '_blank',
+            'noopener,noreferrer'
+          );
           setCommandOpen(false);
         },
       },
@@ -137,18 +139,8 @@ export const CommandPalette: React.FC = () => {
           setCommandOpen(false);
         },
       },
-      {
-        id: 'reset',
-        group: 'Studio',
-        label: 'Reset to Default JSON',
-        icon: RotateCcw,
-        run: () => {
-          resetData();
-          setCommandOpen(false);
-        },
-      },
     ];
-  }, [data.profile, isDark, resetData, setAccentPreset, setCommandOpen, setStudioOpen, showToast, toggleTheme]);
+  }, [data.profile, isDark, setAccentPreset, setCommandOpen, setStudioOpen, showToast, toggleTheme]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

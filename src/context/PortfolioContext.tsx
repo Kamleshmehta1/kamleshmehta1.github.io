@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useContext, useEffect, useMemo, useState, createContext } from 'react';
 import { useGitHub } from '../hooks/useGitHub';
 import { usePortfolioData, type SyncStatus } from '../hooks/usePortfolioData';
 import { useTheme } from '../hooks/useTheme';
@@ -14,8 +14,10 @@ import type {
 interface PortfolioContextValue {
   data: PortfolioData;
   isCustomized: boolean;
+  isDirty: boolean;
   syncStatus: SyncStatus;
   updateData: (updater: PortfolioData | ((prev: PortfolioData) => PortfolioData)) => void;
+  markSaved: () => void;
   resetData: () => void;
   isDark: boolean;
   toggleTheme: () => void;
@@ -36,7 +38,8 @@ interface PortfolioContextValue {
 const PortfolioContext = createContext<PortfolioContextValue | null>(null);
 
 export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { data, isCustomized, syncStatus, updateData, resetData } = usePortfolioData();
+  const { data, isCustomized, isDirty, syncStatus, updateData, markSaved, resetData } =
+    usePortfolioData();
   const { isDark, toggleTheme } = useTheme();
   const { toasts, showToast, dismissToast } = useToast();
   const github = useGitHub(data.profile.githubUsername, data.githubConfig.enableLiveSync);
@@ -80,15 +83,17 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
   const handleReset = useCallback(() => {
     resetData();
-    showToast('Reset back to default portfolio data', 'info');
+    showToast('Draft discarded.', 'info');
   }, [resetData, showToast]);
 
   const value = useMemo<PortfolioContextValue>(
     () => ({
       data,
       isCustomized,
+      isDirty,
       syncStatus,
       updateData,
+      markSaved,
       resetData: handleReset,
       isDark,
       toggleTheme,
@@ -108,8 +113,10 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     [
       data,
       isCustomized,
+      isDirty,
       syncStatus,
       updateData,
+      markSaved,
       handleReset,
       isDark,
       toggleTheme,

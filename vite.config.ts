@@ -8,6 +8,11 @@ export default defineConfig({
     port: 5173,
     open: false,
   },
+  preview: {
+    port: 4174,
+    strictPort: true,
+    open: false,
+  },
   build: {
     outDir: 'dist',
     sourcemap: false,

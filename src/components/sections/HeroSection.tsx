@@ -23,21 +23,21 @@ const SNAPSHOT_TABS = [
     id: 'scale',
     label: 'At a Glance',
     code: `Enterprise Scope (BrightPeers):
-  Projects : CFRS, SFI, LDS, EMS
+  Projects : CFRS, SFI, LDS
   Scale    : 70+ screens · 85 routes
   Library  : ~100 reusable components
-  Auth     : JWT, MS Identity, Keycloak, OIDC
-  SDK      : scan-app-file-generate`,
+  Hooks    : 31 unique (27 shared)
+  Auth     : JWT, MS Identity, Keycloak, OIDC`,
   },
   {
-    id: 'sdk',
+    id: 'lib',
     label: 'NPM Library',
     code: `Package: scan-app-file-generate
-  Stack  : React + TypeScript + Vite
-  Scan   : Dynamsoft Web TWAIN SDK
-  PDF    : pdfjs-dist + PDF/PNG export
+  Type   : Internal TS scanning library
+  Stack  : Dynamsoft SDK + TWAIN + PDF.js
   Speed  : Web Workers + OffscreenCanvas
-  Cache  : IndexedDB batch reordering`,
+  Cache  : IndexedDB batch reordering
+  Publish: Internal Nexus Repository`,
   },
   {
     id: 'focus',

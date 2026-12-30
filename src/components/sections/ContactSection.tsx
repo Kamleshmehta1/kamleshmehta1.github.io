@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, Copy, FileText, Github, Linkedin, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { Check, Copy, FileText, Github, Linkedin, Mail, MapPin, Send } from 'lucide-react';
 import { usePortfolio } from '../../context/PortfolioContext';
 import { submitContactMessage } from '../../services/portfolioApi';
 import { Button } from '../ui/Button';
@@ -20,12 +20,6 @@ export const ContactSection: React.FC = () => {
   const [sent, setSent] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const deliveryLabel = profile.apiBaseUrl.trim()
-    ? 'Live MERN API + Email'
-    : profile.formspreeEndpoint.trim()
-    ? 'Direct Form Endpoint'
-    : 'Opens Mail App';
-
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(profile.email);
@@ -39,6 +33,7 @@ export const ContactSection: React.FC = () => {
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
+    if (submitting) return;
     if (!name.trim() || !email.trim() || !message.trim()) {
       showToast('Please fill out all fields.', 'error');
       return;
@@ -49,22 +44,22 @@ export const ContactSection: React.FC = () => {
     const wakeTimer = window.setTimeout(() => setSlowRequest(true), 3500);
     try {
       if (profile.apiBaseUrl.trim()) {
-        const result = await submitContactMessage(profile.apiBaseUrl, {
+        await submitContactMessage(profile.apiBaseUrl, {
           name: name.trim(),
           email: email.trim(),
           message: message.trim(),
           website,
         });
-        showToast(
-          result.emailSent
-            ? 'Message saved and emailed successfully.'
-            : 'Message saved to inbox successfully.'
-        );
+        showToast('Message sent successfully.');
       } else if (profile.formspreeEndpoint.trim()) {
         const res = await fetch(profile.formspreeEndpoint.trim(), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ name: name.trim(), email: email.trim(), message: message.trim() }),
+          body: JSON.stringify({
+            name: name.trim(),
+            email: email.trim(),
+            message: message.trim(),
+          }),
         });
         if (!res.ok) throw new Error('Request failed');
         showToast('Message sent successfully.');
@@ -82,7 +77,7 @@ export const ContactSection: React.FC = () => {
       setMessage('');
       setWebsite('');
     } catch (error) {
-      const msg = error instanceof Error ? error.message : 'Could not deliver message.';
+      const msg = error instanceof Error ? error.message : 'Could not send message.';
       showToast(msg, 'error');
     } finally {
       window.clearTimeout(wakeTimer);
@@ -130,23 +125,6 @@ export const ContactSection: React.FC = () => {
               </button>
             </SpotlightCard>
 
-            {profile.showPhone && profile.phone && (
-              <SpotlightCard className="flex items-center gap-3.5 p-5">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/15 text-accent">
-                  <Phone className="h-5 w-5" />
-                </span>
-                <div>
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-muted">Phone</p>
-                  <a
-                    href={`tel:${profile.phone.replace(/\s+/g, '')}`}
-                    className="text-sm font-semibold text-ink hover:text-accent"
-                  >
-                    {profile.phone}
-                  </a>
-                </div>
-              </SpotlightCard>
-            )}
-
             <SpotlightCard className="flex items-center gap-3.5 p-5">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/15 text-accent">
                 <MapPin className="h-5 w-5" />
@@ -193,10 +171,7 @@ export const ContactSection: React.FC = () => {
 
           <SpotlightCard className="p-6 sm:p-8 lg:col-span-7">
             <form onSubmit={handleSubmit}>
-              <div className="mb-5 flex items-center justify-between gap-2">
-                <h3 className="font-display text-xl font-bold text-ink">Send a note</h3>
-                <span className="font-mono text-[10px] text-muted">{deliveryLabel}</span>
-              </div>
+              <h3 className="mb-5 font-display text-xl font-bold text-ink">Send a note</h3>
 
               <input
                 type="text"
@@ -269,7 +244,7 @@ export const ContactSection: React.FC = () => {
 
               {slowRequest && submitting && (
                 <p className="mt-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2 font-mono text-[11px] text-amber-500">
-                  Waking up free backend server (first request can take ~30–45s) — please hold on.
+                  Sending your message — please hold on.
                 </p>
               )}
             </form>

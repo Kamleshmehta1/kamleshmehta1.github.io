@@ -1,5 +1,5 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { CheckCircle2, Mail, RefreshCw, Trash2 } from 'lucide-react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { CheckCircle2, Mail, RefreshCw, Search, Trash2 } from 'lucide-react';
 import { usePortfolio } from '../../context/PortfolioContext';
 import {
   fetchInboxMessages,
@@ -8,17 +8,21 @@ import {
 } from '../../services/portfolioApi';
 import type { InboxMessage } from '../../types/portfolio';
 
+type InboxFilter = 'all' | 'unread' | 'read';
+
 interface AdminTabProps {
   token: string;
   onAuthError: () => void;
 }
 
 export const AdminTab: React.FC<AdminTabProps> = ({ token, onAuthError }) => {
-  const { data, syncStatus, showToast } = usePortfolio();
+  const { data, showToast } = usePortfolio();
   const baseUrl = data.profile.apiBaseUrl.trim();
 
   const [busy, setBusy] = useState(false);
   const [messages, setMessages] = useState<InboxMessage[]>([]);
+  const [search, setSearch] = useState('');
+  const [filter, setFilter] = useState<InboxFilter>('all');
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
   const loadMessages = useCallback(async () => {
@@ -39,6 +43,25 @@ export const AdminTab: React.FC<AdminTabProps> = ({ token, onAuthError }) => {
     loadMessages();
   }, [loadMessages]);
 
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return messages.filter((item) => {
+      if (filter === 'unread' && item.read) return false;
+      if (filter === 'read' && !item.read) return false;
+      if (!q) return true;
+      return (
+        item.name.toLowerCase().includes(q) ||
+        item.email.toLowerCase().includes(q) ||
+        item.message.toLowerCase().includes(q)
+      );
+    });
+  }, [messages, search, filter]);
+
+  const unreadCount = useMemo(
+    () => messages.filter((item) => !item.read).length,
+    [messages]
+  );
+
   const handleToggleRead = async (item: InboxMessage) => {
     if (!baseUrl || !token) return;
     try {
@@ -47,7 +70,7 @@ export const AdminTab: React.FC<AdminTabProps> = ({ token, onAuthError }) => {
         prev.map((m) => (m.id === item.id ? { ...m, read: !item.read } : m))
       );
     } catch {
-      showToast('Could not update status.', 'error');
+      showToast('Could not update message status.', 'error');
     }
   };
 
@@ -69,20 +92,10 @@ export const AdminTab: React.FC<AdminTabProps> = ({ token, onAuthError }) => {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <p className="font-mono text-[10px] uppercase tracking-wider text-muted">
-            Inbox ({messages.length})
-          </p>
-          <span className="inline-flex items-center gap-1 rounded-full border border-line bg-canvas px-2 py-0.5 font-mono text-[9px] text-muted">
-            <span
-              className={`h-1.5 w-1.5 rounded-full ${
-                syncStatus === 'live' ? 'bg-accent' : 'bg-amber-400'
-              }`}
-            />
-            {syncStatus}
-          </span>
-        </div>
+      <div className="flex items-center justify-between gap-2">
+        <p className="font-mono text-[10px] uppercase tracking-wider text-muted">
+          Inbox ({messages.length}) · {unreadCount} unread
+        </p>
         <button
           type="button"
           onClick={loadMessages}
@@ -94,13 +107,42 @@ export const AdminTab: React.FC<AdminTabProps> = ({ token, onAuthError }) => {
         </button>
       </div>
 
-      {messages.length === 0 ? (
+      <div className="flex flex-col gap-2">
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted" />
+          <input
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search sender or message..."
+            className="w-full rounded-xl border border-line bg-canvas py-1.5 pl-8 pr-3 text-xs text-ink placeholder:text-muted/60 focus:border-accent/60 focus:outline-none"
+          />
+        </div>
+        <div className="flex gap-1.5">
+          {(['all', 'unread', 'read'] as const).map((item) => (
+            <button
+              key={item}
+              type="button"
+              onClick={() => setFilter(item)}
+              className={`rounded-lg px-2.5 py-1 font-mono text-[10px] capitalize transition ${
+                filter === item
+                  ? 'bg-accent text-white'
+                  : 'border border-line bg-canvas text-muted hover:text-ink'
+              }`}
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {filtered.length === 0 ? (
         <div className="rounded-xl border border-line bg-canvas p-6 text-center text-xs text-muted">
-          {busy ? 'Loading messages...' : 'No messages received yet.'}
+          {busy ? 'Loading messages...' : 'No matching messages.'}
         </div>
       ) : (
         <div className="space-y-2.5">
-          {messages.map((item) => (
+          {filtered.map((item) => (
             <div
               key={item.id}
               className={`rounded-xl border p-3 ${
@@ -110,7 +152,12 @@ export const AdminTab: React.FC<AdminTabProps> = ({ token, onAuthError }) => {
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
                   <p className="truncate text-xs font-semibold text-ink">{item.name}</p>
-                  <p className="truncate font-mono text-[10px] text-muted">{item.email}</p>
+                  <a
+                    href={`mailto:${item.email}`}
+                    className="block truncate font-mono text-[10px] text-accent hover:underline"
+                  >
+                    {item.email}
+                  </a>
                 </div>
                 <div className="flex shrink-0 items-center gap-1">
                   <button
@@ -124,11 +171,7 @@ export const AdminTab: React.FC<AdminTabProps> = ({ token, onAuthError }) => {
                   <button
                     type="button"
                     onClick={() => handleDelete(item.id)}
-                    title={
-                      confirmDeleteId === item.id
-                        ? 'Click again to confirm delete'
-                        : 'Delete message'
-                    }
+                    title={confirmDeleteId === item.id ? 'Click again to delete' : 'Delete message'}
                     className={`flex h-6 items-center justify-center rounded px-1.5 font-mono text-[10px] ${
                       confirmDeleteId === item.id
                         ? 'bg-rose-500/20 text-rose-500'
@@ -143,10 +186,10 @@ export const AdminTab: React.FC<AdminTabProps> = ({ token, onAuthError }) => {
                 {item.message}
               </p>
               <div className="mt-2 flex items-center justify-between font-mono text-[9px] text-muted">
-                <span>{item.createdAt.slice(0, 10)}</span>
+                <span>{new Date(item.createdAt).toLocaleString()}</span>
                 <span className="inline-flex items-center gap-1">
                   <Mail className="h-3 w-3 text-accent" />
-                  {item.emailSent ? `emailed (${item.emailProvider})` : 'stored only'}
+                  {item.emailSent ? 'Notification sent' : 'Inbox only'}
                 </span>
               </div>
             </div>

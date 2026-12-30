@@ -14,6 +14,14 @@ export const ProfileTab: React.FC = () => {
     }));
   };
 
+  const setLeetCodeCount = (value: string) => {
+    updateData((prev) => ({
+      ...prev,
+      profile: { ...prev.profile, leetcodeSolved: value },
+      stats: prev.stats.map((stat) => (stat.id === 'dsa' ? { ...stat, value } : stat)),
+    }));
+  };
+
   return (
     <div className="space-y-4">
       <div>
@@ -39,66 +47,73 @@ export const ProfileTab: React.FC = () => {
         </div>
       </div>
 
-      <TextField label="Name" value={profile.name} onChange={(v) => setField('name', v)} />
-      <TextField label="Role" value={profile.role} onChange={(v) => setField('role', v)} />
+      <TextField label="Full Name" value={profile.name} onChange={(v) => setField('name', v)} />
+      <TextField label="Primary Role" value={profile.role} onChange={(v) => setField('role', v)} />
       <TextField
-        label="Availability Badge"
+        label="Headline Tagline"
+        value={profile.tagline}
+        onChange={(v) => setField('tagline', v)}
+      />
+      <TextField
+        label="Availability Text"
         value={profile.availabilityText}
         onChange={(v) => setField('availabilityText', v)}
       />
 
       <div>
         <label className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-muted">
-          Summary
+          Professional Summary
         </label>
         <textarea
-          rows={3}
+          rows={4}
           value={profile.summary}
           onChange={(e) => setField('summary', e.target.value)}
           className="w-full resize-none rounded-xl border border-line bg-canvas px-3 py-2 text-xs leading-relaxed text-ink focus:border-accent/60 focus:outline-none"
         />
       </div>
 
+      <TextField
+        label="Location"
+        value={profile.location}
+        onChange={(v) => setField('location', v)}
+      />
       <TextField label="Email" value={profile.email} onChange={(v) => setField('email', v)} />
+      <TextField
+        label="GitHub URL"
+        value={profile.githubUrl}
+        onChange={(v) => setField('githubUrl', v)}
+      />
+      <TextField
+        label="LinkedIn URL"
+        value={profile.linkedinUrl}
+        onChange={(v) => setField('linkedinUrl', v)}
+      />
       <TextField
         label="LeetCode URL"
         value={profile.leetcodeUrl}
-        placeholder="https://leetcode.com/u/username/"
         onChange={(v) => setField('leetcodeUrl', v)}
       />
       <TextField
-        label="Resume PDF URL"
+        label="LeetCode Solved Count"
+        value={profile.leetcodeSolved}
+        onChange={setLeetCodeCount}
+      />
+      <TextField
+        label="Resume PDF URL (Optional)"
         value={profile.resumePdfUrl}
-        placeholder="Blank uses built-in print resume"
+        placeholder="Leave blank to use print resume"
         onChange={(v) => setField('resumePdfUrl', v)}
       />
-      <TextField
-        label="Backend API URL (MERN)"
-        value={profile.apiBaseUrl}
-        placeholder="https://kamlesh-portfolio-api.onrender.com"
-        onChange={(v) => setField('apiBaseUrl', v)}
-      />
-      <TextField
-        label="Formspree Endpoint"
-        value={profile.formspreeEndpoint}
-        placeholder="https://formspree.io/f/..."
-        onChange={(v) => setField('formspreeEndpoint', v)}
-      />
-      <TextField
-        label="GitHub Username"
-        value={profile.githubUsername}
-        onChange={(v) => setField('githubUsername', v)}
-      />
 
-      <ToggleRow
-        label="Show phone number publicly"
-        checked={profile.showPhone}
-        onChange={(checked) => setField('showPhone', checked)}
-      />
       <ToggleRow
         label="Show availability badge"
         checked={profile.isAvailable}
         onChange={(checked) => setField('isAvailable', checked)}
+      />
+      <ToggleRow
+        label="Show phone number publicly"
+        checked={profile.showPhone}
+        onChange={(checked) => setField('showPhone', checked)}
       />
     </div>
   );

@@ -22,10 +22,10 @@ const SCANNER_STAGES = [
   {
     id: 'acquire',
     title: '1. Scan Capture',
-    tag: 'Dynamsoft TWAIN',
-    summary: 'Connects physical scanners through Dynamsoft Web TWAIN inside React & TypeScript apps.',
-    code: `Package: scan-app-file-generate
-Step 1 : Dynamsoft Web TWAIN acquisition
+    tag: 'Dynamsoft SDK',
+    summary: 'Connects physical scanners through Dynamsoft SDK and TWAIN inside React & TypeScript apps.',
+    code: `Package: scan-app-file-generate (Internal NPM)
+Step 1 : Dynamsoft SDK + TWAIN acquisition
 Input  : Physical scanner feed (single or batch)
 Output : Structured scan frame queue`,
   },

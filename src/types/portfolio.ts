@@ -2,6 +2,7 @@ export type AccentPreset = 'emerald' | 'cyan' | 'amber' | 'rose';
 
 export type ProjectCategory =
   | 'Enterprise'
+  | 'NPM Library'
   | 'NPM / SDK'
   | 'Fintech'
   | 'Data Viz'
@@ -46,6 +47,7 @@ export interface ProjectItem {
   metrics: ProjectMetric[];
   tech: string[];
   featured: boolean;
+  visible?: boolean;
   visualType: ProjectVisualType;
   previewImageUrl?: string;
   liveUrl?: string;
@@ -67,7 +69,7 @@ export interface ExperienceItem {
 
 export interface SkillItem {
   name: string;
-  level: number;
+  level?: number;
   appliedIn: string;
 }
 
@@ -81,6 +83,7 @@ export interface SkillCategory {
 export interface EducationItem {
   id: string;
   degree: string;
+  specialization?: string;
   institution: string;
   period: string;
   note?: string;

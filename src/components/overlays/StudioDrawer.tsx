@@ -1,14 +1,23 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { CloudUpload, Lock, LogOut, RotateCcw, X } from 'lucide-react';
 import { usePortfolio } from '../../context/PortfolioContext';
 import { loginAdmin, savePortfolioToDb } from '../../services/portfolioApi';
 import { AdminTab } from '../studio/AdminTab';
-import { JsonSyncTab } from '../studio/JsonSyncTab';
+import { BackupTab } from '../studio/BackupTab';
+import { EducationTab } from '../studio/EducationTab';
+import { ExperienceTab } from '../studio/ExperienceTab';
 import { ProfileTab } from '../studio/ProfileTab';
 import { ProjectsTab } from '../studio/ProjectsTab';
 import { StatsSkillsTab } from '../studio/StatsSkillsTab';
 
-type StudioTab = 'admin' | 'profile' | 'projects' | 'metrics' | 'sync';
+type StudioTab =
+  | 'admin'
+  | 'profile'
+  | 'projects'
+  | 'experience'
+  | 'education'
+  | 'metrics'
+  | 'backup';
 
 const TOKEN_KEY = 'km_admin_token';
 
@@ -16,12 +25,15 @@ const TABS: Array<{ id: StudioTab; label: string }> = [
   { id: 'admin', label: 'Inbox' },
   { id: 'profile', label: 'Profile' },
   { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'education', label: 'Education' },
   { id: 'metrics', label: 'Stats & Skills' },
-  { id: 'sync', label: 'Sync JSON' },
+  { id: 'backup', label: 'Backup' },
 ];
 
 export const StudioDrawer: React.FC = () => {
-  const { data, studioOpen, setStudioOpen, resetData, showToast } = usePortfolio();
+  const { data, isDirty, studioOpen, setStudioOpen, markSaved, resetData, showToast } =
+    usePortfolio();
   const baseUrl = data.profile.apiBaseUrl.trim();
 
   const [tab, setTab] = useState<StudioTab>('admin');
@@ -36,12 +48,31 @@ export const StudioDrawer: React.FC = () => {
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
 
+  useEffect(() => {
+    if (!isDirty) return;
+    const onBeforeUnload = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = '';
+    };
+    window.addEventListener('beforeunload', onBeforeUnload);
+    return () => window.removeEventListener('beforeunload', onBeforeUnload);
+  }, [isDirty]);
+
   if (!studioOpen) return null;
+
+  const handleClose = () => {
+    if (isDirty) {
+      const ok = window.confirm('You have unsaved changes. Close anyway?');
+      if (!ok) return;
+    }
+    setStudioOpen(false);
+  };
 
   const handleLogin = async (event: React.FormEvent) => {
     event.preventDefault();
+    if (busy) return;
     if (!baseUrl) {
-      showToast('Backend API URL is not configured.', 'error');
+      showToast('Backend service is unavailable.', 'error');
       return;
     }
     setBusy(true);
@@ -50,7 +81,7 @@ export const StudioDrawer: React.FC = () => {
       sessionStorage.setItem(TOKEN_KEY, result.token);
       setToken(result.token);
       setPassword('');
-      showToast('Signed in as Admin.');
+      showToast('Signed in.');
     } catch (error) {
       showToast(error instanceof Error ? error.message : 'Invalid credentials.', 'error');
     } finally {
@@ -64,29 +95,43 @@ export const StudioDrawer: React.FC = () => {
     showToast('Signed out.', 'info');
   };
 
-  const handleSaveLive = async () => {
-    if (!baseUrl || !token) return;
+  const handleSaveChanges = async () => {
+    if (busy || !token) return;
+    if (!baseUrl) {
+      showToast('Could not save — service is unavailable.', 'error');
+      return;
+    }
     setBusy(true);
     try {
       await savePortfolioToDb(baseUrl, token, data);
-      showToast('Saved changes to live MongoDB.');
+      markSaved();
+      showToast('Changes saved.');
     } catch (error) {
-      showToast(error instanceof Error ? error.message : 'Save failed.', 'error');
-      handleLogout();
+      const message = error instanceof Error ? error.message : 'Could not save changes.';
+      showToast(message, 'error');
+      if (message.toLowerCase().includes('token') || message.toLowerCase().includes('auth')) {
+        handleLogout();
+      }
     } finally {
       setBusy(false);
+    }
+  };
+
+  const handleReset = () => {
+    if (window.confirm('Discard unsaved local draft changes?')) {
+      resetData();
     }
   };
 
   return (
     <div
       className="no-print fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm"
-      onClick={() => setStudioOpen(false)}
+      onClick={handleClose}
     >
       <aside
         role="dialog"
         aria-modal="true"
-        aria-label="Owner Admin Panel"
+        aria-label="Admin Panel"
         onClick={(event) => event.stopPropagation()}
         className="safe-top flex h-full w-full max-w-md flex-col border-l border-line bg-surface shadow-2xl"
       >
@@ -98,7 +143,7 @@ export const StudioDrawer: React.FC = () => {
             <div>
               <h2 className="font-display text-base font-bold text-ink">Admin Panel</h2>
               <p className="font-mono text-[10px] text-muted">
-                {token ? 'Signed in' : 'Private access'}
+                {token ? (isDirty ? 'Unsaved changes' : 'Signed in') : 'Private access'}
               </p>
             </div>
           </div>
@@ -116,7 +161,7 @@ export const StudioDrawer: React.FC = () => {
             )}
             <button
               type="button"
-              onClick={() => setStudioOpen(false)}
+              onClick={handleClose}
               aria-label="Close admin panel"
               className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-elevated text-muted hover:text-ink"
             >
@@ -178,7 +223,7 @@ export const StudioDrawer: React.FC = () => {
                 disabled={busy}
                 className="w-full rounded-xl bg-accent py-2.5 text-xs font-semibold text-white transition hover:brightness-110 disabled:opacity-55"
               >
-                {busy ? 'Verifying...' : 'Sign In'}
+                {busy ? 'Signing in...' : 'Sign In'}
               </button>
             </form>
           </div>
@@ -205,27 +250,30 @@ export const StudioDrawer: React.FC = () => {
               {tab === 'admin' && <AdminTab token={token} onAuthError={handleLogout} />}
               {tab === 'profile' && <ProfileTab />}
               {tab === 'projects' && <ProjectsTab />}
+              {tab === 'experience' && <ExperienceTab />}
+              {tab === 'education' && <EducationTab />}
               {tab === 'metrics' && <StatsSkillsTab />}
-              {tab === 'sync' && <JsonSyncTab />}
+              {tab === 'backup' && <BackupTab />}
             </div>
 
             <div className="safe-bottom flex items-center justify-between gap-2 border-t border-line px-5 pt-3">
               <button
                 type="button"
-                onClick={resetData}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-muted hover:text-rose-500"
+                onClick={handleReset}
+                disabled={!isDirty || busy}
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-muted hover:text-rose-500 disabled:opacity-40"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
-                Reset
+                Discard
               </button>
               <button
                 type="button"
-                onClick={handleSaveLive}
+                onClick={handleSaveChanges}
                 disabled={busy}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-1.5 text-xs font-semibold text-white hover:brightness-110 disabled:opacity-55"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-2 text-xs font-semibold text-white transition hover:brightness-110 disabled:opacity-55"
               >
                 <CloudUpload className="h-3.5 w-3.5" />
-                {busy ? 'Saving...' : 'Save to MongoDB'}
+                {busy ? 'Saving...' : 'Save Changes'}
               </button>
             </div>
           </>

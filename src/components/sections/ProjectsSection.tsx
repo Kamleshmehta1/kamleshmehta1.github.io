@@ -11,7 +11,7 @@ import { ProjectPreview } from '../visuals/ProjectPreview';
 const CATEGORIES: Array<'All' | ProjectCategory> = [
   'All',
   'Enterprise',
-  'NPM / SDK',
+  'NPM Library',
   'Fintech',
   'Data Viz',
   'IoT / Systems',
@@ -29,7 +29,12 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return data.projects.filter((project) => {
-      if (category !== 'All' && project.category !== category) return false;
+      if (project.visible === false) return false;
+      const matchesCategory =
+        category === 'All' ||
+        project.category === category ||
+        (category === 'NPM Library' && project.category === 'NPM / SDK');
+      if (!matchesCategory) return false;
       if (!q) return true;
       return (
         project.title.toLowerCase().includes(q) ||

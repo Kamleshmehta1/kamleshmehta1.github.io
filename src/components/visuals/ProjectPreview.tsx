@@ -133,7 +133,7 @@ export const ProjectPreview: React.FC<{
       <div className="h-40 w-full rounded-xl border border-line bg-canvas p-3.5">
         <div className="flex items-center justify-between border-b border-line pb-2 font-mono text-[10px]">
           <span className="font-semibold text-accent">scan-app-file-generate</span>
-          <span className="text-muted">Nexus NPM</span>
+          <span className="text-muted">Internal NPM</span>
         </div>
         <div className="mt-3.5 flex items-center gap-1.5 font-mono text-[9px]">
           {['TWAIN', 'Worker', 'Canvas', 'IDB'].map((stage, i) => (

@@ -69,7 +69,8 @@ export const PrintableResume: React.FC = () => {
         </h2>
         {education.map((edu) => (
           <p key={edu.id} className="mt-1.5 text-[11px] text-zinc-700">
-            <strong>{edu.degree}</strong> | {edu.institution} | {edu.period}
+            <strong>{edu.degree}</strong>
+            {edu.specialization ? ` — ${edu.specialization}` : ''} | {edu.institution} | {edu.period}
           </p>
         ))}
         <p className="mt-1 text-[11px] text-zinc-700">

@@ -18,7 +18,7 @@ export const ExperienceSection: React.FC = () => {
             eyebrow="Career Journey"
             title="Experience &"
             accentWord="leadership"
-            description="From embedded Python and Raspberry Pi sensors to sole frontend ownership across production enterprise apps."
+            description="From embedded Python and Raspberry Pi sensors to leading frontend development across enterprise web apps."
           />
         </Reveal>
 
@@ -27,10 +27,7 @@ export const ExperienceSection: React.FC = () => {
             {data.experience.map((exp) => {
               const isOpen = expandedId === exp.id;
               return (
-                <SpotlightCard
-                  key={exp.id}
-                  className={isOpen ? 'border-accent/45' : ''}
-                >
+                <SpotlightCard key={exp.id} className={isOpen ? 'border-accent/45' : ''}>
                   <button
                     type="button"
                     onClick={() => setExpandedId(isOpen ? '' : exp.id)}
@@ -100,8 +97,13 @@ export const ExperienceSection: React.FC = () => {
                 <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-accent/15 text-accent">
                   <GraduationCap className="h-5 w-5" />
                 </div>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-accent">Education</p>
+                <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
+                  Education
+                </p>
                 <h3 className="mt-1 font-display text-lg font-bold text-ink">{edu.degree}</h3>
+                {edu.specialization && (
+                  <p className="mt-0.5 text-xs font-medium text-accent">{edu.specialization}</p>
+                )}
                 <p className="mt-1 text-sm text-ink/90">{edu.institution}</p>
                 <p className="mt-0.5 font-mono text-xs text-muted">{edu.period}</p>
                 {edu.note && <p className="mt-3 text-xs leading-relaxed text-muted">{edu.note}</p>}
@@ -150,13 +152,13 @@ export const ExperienceSection: React.FC = () => {
                 <Award className="h-5 w-5" />
               </div>
               <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
-                Ownership
+                Key Highlights
               </p>
               <ul className="mt-2 space-y-2 text-xs leading-relaxed text-muted">
-                <li>Led a 3-member frontend team across company enterprise projects at BrightPeers.</li>
-                <li>Led frontend architecture and development for CFRS, SFI, and LDS (company projects); UI Developer on EMS.</li>
-                <li>Built and maintained the internal scan-app-file-generate NPM library on Nexus.</li>
-                <li>Mentored 3–4 interns on React &amp; Redux workflows at WebOsmotic.</li>
+                <li>Led a 3-member frontend team and later assumed sole frontend ownership across three enterprise applications.</li>
+                <li>Scaled one enterprise application to 70+ screens and 85 routes with ~100 reusable components and 31 custom hooks.</li>
+                <li>Independently developed the internal scan-app-file-generate TypeScript NPM scanning library published to Nexus Repository.</li>
+                <li>Mentored 3–4 interns in a 10–11 member team at WebOsmotic Pvt. Ltd.</li>
               </ul>
             </SpotlightCard>
           </div>

@@ -26,6 +26,7 @@ export function usePortfolioData() {
     return Boolean(saved && saved.schemaVersion === DEFAULT_DATA.schemaVersion);
   });
 
+  const [isDirty, setIsDirty] = useState<boolean>(false);
   const [syncStatus, setSyncStatus] = useState<SyncStatus>(() =>
     data.profile.apiBaseUrl?.trim() ? 'syncing' : 'static'
   );
@@ -44,28 +45,31 @@ export function usePortfolioData() {
     const loadInitial = async () => {
       try {
         const res = await fetch(`./data/portfolioData.json?v=${Date.now()}`);
-        const json = res.ok ? ((await res.json()) as PortfolioData) : null;
-        if (active && json?.profile && Array.isArray(json.projects)) {
-          setData(json);
-          if (json.profile.apiBaseUrl?.trim()) {
-            setSyncStatus('syncing');
-            const remote = await fetchRemotePortfolio(json.profile.apiBaseUrl).catch(() => null);
-            if (!active) return;
-            if (remote) {
-              setData({
-                ...remote,
-                profile: {
-                  ...remote.profile,
-                  apiBaseUrl: remote.profile.apiBaseUrl || json.profile.apiBaseUrl,
-                },
-              });
-              setSyncStatus('live');
-            } else {
-              setSyncStatus('static');
-            }
+        const fallback = res.ok ? ((await res.json()) as PortfolioData) : DEFAULT_DATA;
+        const apiUrl = fallback.profile.apiBaseUrl?.trim() || DEFAULT_DATA.profile.apiBaseUrl?.trim();
+
+        if (active && fallback?.profile && Array.isArray(fallback.projects)) {
+          setData((prev) => (prev.schemaVersion > fallback.schemaVersion ? prev : fallback));
+        }
+
+        if (apiUrl) {
+          if (active) setSyncStatus('syncing');
+          const remote = await fetchRemotePortfolio(apiUrl).catch(() => null);
+          if (!active) return;
+          if (remote && (remote.schemaVersion ?? 0) >= (fallback.schemaVersion ?? 0)) {
+            setData({
+              ...remote,
+              profile: {
+                ...remote.profile,
+                apiBaseUrl: remote.profile.apiBaseUrl || apiUrl,
+              },
+            });
+            setSyncStatus('live');
           } else {
             setSyncStatus('static');
           }
+        } else if (active) {
+          setSyncStatus('static');
         }
       } catch {
         if (active) setSyncStatus('static');
@@ -89,17 +93,26 @@ export function usePortfolioData() {
         if (writeJson(localStorage, DATA_KEY, stamped)) {
           setIsCustomized(true);
         }
+        setIsDirty(true);
         return stamped;
       });
     },
     []
   );
 
+  const markSaved = useCallback(() => {
+    removeKey(localStorage, DATA_KEY);
+    setIsCustomized(false);
+    setIsDirty(false);
+    setSyncStatus('live');
+  }, []);
+
   const resetData = useCallback(() => {
     removeKey(localStorage, DATA_KEY);
     setIsCustomized(false);
+    setIsDirty(false);
     setData(DEFAULT_DATA);
   }, []);
 
-  return { data, isCustomized, syncStatus, updateData, resetData };
+  return { data, isCustomized, isDirty, syncStatus, updateData, markSaved, resetData };
 }

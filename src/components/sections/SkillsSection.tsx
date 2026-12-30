@@ -21,38 +21,37 @@ export const SkillsSection: React.FC = () => {
             eyebrow="Capabilities"
             title="Production stack &"
             accentWord="tooling"
-            description="Every technology mapped directly to real enterprise systems, SDKs, or full-stack APIs."
-            action={
-              <div className="flex flex-wrap gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setSelectedId('all')}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
-                    selectedId === 'all'
-                      ? 'bg-accent text-white'
-                      : 'border border-line bg-surface text-muted hover:text-ink'
-                  }`}
-                >
-                  All
-                </button>
-                {data.skillCategories.map((cat) => (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => setSelectedId(cat.id)}
-                    className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
-                      selectedId === cat.id
-                        ? 'bg-accent text-white'
-                        : 'border border-line bg-surface text-muted hover:text-ink'
-                    }`}
-                  >
-                    {cat.name}
-                  </button>
-                ))}
-              </div>
-            }
+            description="Every technology mapped to real enterprise applications, internal libraries, or full-stack work."
           />
         </Reveal>
+
+        <div className="mb-7 flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => setSelectedId('all')}
+            className={`rounded-lg px-3.5 py-1.5 text-xs font-medium transition ${
+              selectedId === 'all'
+                ? 'bg-accent text-white'
+                : 'border border-line bg-surface text-muted hover:border-accent/45 hover:text-ink'
+            }`}
+          >
+            All
+          </button>
+          {data.skillCategories.map((cat) => (
+            <button
+              key={cat.id}
+              type="button"
+              onClick={() => setSelectedId(cat.id)}
+              className={`rounded-lg px-3.5 py-1.5 text-xs font-medium transition ${
+                selectedId === cat.id
+                  ? 'bg-accent text-white'
+                  : 'border border-line bg-surface text-muted hover:border-accent/45 hover:text-ink'
+              }`}
+            >
+              {cat.name}
+            </button>
+          ))}
+        </div>
 
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {categories.map((cat) => (
@@ -60,20 +59,18 @@ export const SkillsSection: React.FC = () => {
               <h3 className="font-display text-lg font-bold text-ink">{cat.name}</h3>
               <p className="mt-1 text-xs leading-relaxed text-muted">{cat.description}</p>
 
-              <div className="mt-5 space-y-3.5">
+              <div className="mt-5 space-y-2.5">
                 {cat.skills.map((skill) => (
-                  <div key={skill.name}>
-                    <div className="mb-1 flex items-baseline justify-between gap-2">
-                      <span className="text-xs font-semibold text-ink">{skill.name}</span>
-                      <span className="font-mono text-[10px] text-accent">{skill.level}%</span>
-                    </div>
-                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-elevated">
-                      <div
-                        className="h-full rounded-full bg-accent transition-[width] duration-700"
-                        style={{ width: `${skill.level}%` }}
-                      />
-                    </div>
-                    <p className="mt-1 font-mono text-[10px] text-muted">{skill.appliedIn}</p>
+                  <div
+                    key={skill.name}
+                    className="rounded-xl border border-line bg-canvas/70 px-3.5 py-2.5"
+                  >
+                    <p className="text-xs font-semibold text-ink">{skill.name}</p>
+                    {skill.appliedIn && (
+                      <p className="mt-0.5 font-mono text-[10px] leading-snug text-muted">
+                        {skill.appliedIn}
+                      </p>
+                    )}
                   </div>
                 ))}
               </div>
