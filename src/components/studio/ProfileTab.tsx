@@ -73,6 +73,12 @@ export const ProfileTab: React.FC = () => {
         onChange={(v) => setField('resumePdfUrl', v)}
       />
       <TextField
+        label="Backend API URL (MERN)"
+        value={profile.apiBaseUrl}
+        placeholder="https://kamlesh-portfolio-api.onrender.com"
+        onChange={(v) => setField('apiBaseUrl', v)}
+      />
+      <TextField
         label="Formspree Endpoint"
         value={profile.formspreeEndpoint}
         placeholder="https://formspree.io/f/..."

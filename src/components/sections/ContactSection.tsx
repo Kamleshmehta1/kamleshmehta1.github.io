@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Check, Copy, FileText, Github, Linkedin, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { usePortfolio } from '../../context/PortfolioContext';
+import { submitContactMessage } from '../../services/portfolioApi';
 import { Button } from '../ui/Button';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
@@ -13,9 +14,16 @@ export const ContactSection: React.FC = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [website, setWebsite] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  const deliveryLabel = profile.apiBaseUrl.trim()
+    ? 'Live MERN API + Email'
+    : profile.formspreeEndpoint.trim()
+    ? 'Direct Form Endpoint'
+    : 'Opens Mail App';
 
   const handleCopy = async () => {
     try {
@@ -37,11 +45,23 @@ export const ContactSection: React.FC = () => {
 
     setSubmitting(true);
     try {
-      if (profile.formspreeEndpoint.trim()) {
+      if (profile.apiBaseUrl.trim()) {
+        const result = await submitContactMessage(profile.apiBaseUrl, {
+          name: name.trim(),
+          email: email.trim(),
+          message: message.trim(),
+          website,
+        });
+        showToast(
+          result.emailSent
+            ? 'Message saved and emailed successfully.'
+            : 'Message saved to inbox successfully.'
+        );
+      } else if (profile.formspreeEndpoint.trim()) {
         const res = await fetch(profile.formspreeEndpoint.trim(), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ name, email, message }),
+          body: JSON.stringify({ name: name.trim(), email: email.trim(), message: message.trim() }),
         });
         if (!res.ok) throw new Error('Request failed');
         showToast('Message sent successfully.');
@@ -57,8 +77,10 @@ export const ContactSection: React.FC = () => {
       setName('');
       setEmail('');
       setMessage('');
-    } catch {
-      showToast('Could not send via form endpoint — use email directly.', 'error');
+      setWebsite('');
+    } catch (error) {
+      const msg = error instanceof Error ? error.message : 'Could not deliver message.';
+      showToast(msg, 'error');
     } finally {
       setSubmitting(false);
     }
@@ -168,10 +190,19 @@ export const ContactSection: React.FC = () => {
             <form onSubmit={handleSubmit}>
               <div className="mb-5 flex items-center justify-between gap-2">
                 <h3 className="font-display text-xl font-bold text-ink">Send a note</h3>
-                <span className="font-mono text-[10px] text-muted">
-                  {profile.formspreeEndpoint ? 'Direct endpoint' : 'Opens mail app'}
-                </span>
+                <span className="font-mono text-[10px] text-muted">{deliveryLabel}</span>
               </div>
+
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                value={website}
+                onChange={(e) => setWebsite(e.target.value)}
+                className="hidden"
+                aria-hidden="true"
+              />
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
@@ -226,7 +257,7 @@ export const ContactSection: React.FC = () => {
                 </Button>
                 {sent && (
                   <span className="font-mono text-xs text-accent">
-                    Ready — thanks for reaching out.
+                    Received — thanks for reaching out.
                   </span>
                 )}
               </div>

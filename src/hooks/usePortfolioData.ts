@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { DEFAULT_DATA } from '../data/defaultData';
+import { fetchRemotePortfolio } from '../services/portfolioApi';
 import type { PortfolioData } from '../types/portfolio';
 import { readJson, removeKey, writeJson } from '../utils/storage';
 
@@ -30,14 +31,32 @@ export function usePortfolioData() {
   useEffect(() => {
     if (isCustomized) return;
     let active = true;
-    fetch(`./data/portfolioData.json?v=${Date.now()}`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((json: PortfolioData | null) => {
+
+    const loadInitial = async () => {
+      try {
+        const res = await fetch(`./data/portfolioData.json?v=${Date.now()}`);
+        const json = res.ok ? ((await res.json()) as PortfolioData) : null;
         if (active && json?.profile && Array.isArray(json.projects)) {
           setData(json);
+          if (json.profile.apiBaseUrl?.trim()) {
+            const remote = await fetchRemotePortfolio(json.profile.apiBaseUrl).catch(() => null);
+            if (active && remote) {
+              setData({
+                ...remote,
+                profile: {
+                  ...remote.profile,
+                  apiBaseUrl: remote.profile.apiBaseUrl || json.profile.apiBaseUrl,
+                },
+              });
+            }
+          }
         }
-      })
-      .catch(() => undefined);
+      } catch {
+        return;
+      }
+    };
+
+    loadInitial();
     return () => {
       active = false;
     };

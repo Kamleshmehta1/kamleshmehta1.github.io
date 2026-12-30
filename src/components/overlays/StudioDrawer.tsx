@@ -1,17 +1,19 @@
 import React, { useState } from 'react';
 import { RotateCcw, SlidersHorizontal, X } from 'lucide-react';
 import { usePortfolio } from '../../context/PortfolioContext';
+import { AdminTab } from '../studio/AdminTab';
 import { JsonSyncTab } from '../studio/JsonSyncTab';
 import { ProfileTab } from '../studio/ProfileTab';
 import { ProjectsTab } from '../studio/ProjectsTab';
 import { StatsSkillsTab } from '../studio/StatsSkillsTab';
 
-type StudioTab = 'profile' | 'projects' | 'metrics' | 'sync';
+type StudioTab = 'profile' | 'projects' | 'metrics' | 'admin' | 'sync';
 
 const TABS: Array<{ id: StudioTab; label: string }> = [
   { id: 'profile', label: 'Profile' },
   { id: 'projects', label: 'Projects' },
   { id: 'metrics', label: 'Stats & Skills' },
+  { id: 'admin', label: 'Inbox / DB' },
   { id: 'sync', label: 'Sync JSON' },
 ];
 
@@ -76,6 +78,7 @@ export const StudioDrawer: React.FC = () => {
           {tab === 'profile' && <ProfileTab />}
           {tab === 'projects' && <ProjectsTab />}
           {tab === 'metrics' && <StatsSkillsTab />}
+          {tab === 'admin' && <AdminTab />}
           {tab === 'sync' && <JsonSyncTab />}
         </div>
 

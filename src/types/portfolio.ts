@@ -107,6 +107,7 @@ export interface ProfileData {
   leetcodeSolved: string;
   avatarUrl: string;
   resumePdfUrl: string;
+  apiBaseUrl: string;
   formspreeEndpoint: string;
   accentPreset: AccentPreset;
   footerNote: string;
@@ -165,4 +166,15 @@ export interface ToastMessage {
   id: number;
   text: string;
   variant: 'success' | 'info' | 'error';
+}
+
+export interface InboxMessage {
+  id: string;
+  name: string;
+  email: string;
+  message: string;
+  read: boolean;
+  emailSent: boolean;
+  emailProvider: string;
+  createdAt: string;
 }
