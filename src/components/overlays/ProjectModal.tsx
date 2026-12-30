@@ -73,15 +73,22 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             {project.company} · Company / client project
           </p>
 
-          {project.previewImageUrl && (
-            <div className="mt-4 overflow-hidden rounded-2xl border border-line bg-canvas">
+          {project.previewImageUrl ? (
+            <figure className="mt-4 overflow-hidden rounded-2xl border border-line bg-canvas">
               <img
                 src={project.previewImageUrl}
                 alt={project.title}
                 loading="lazy"
                 className="max-h-72 w-full object-cover object-top"
               />
-            </div>
+              <figcaption className="border-t border-line px-3.5 py-2 font-mono text-[10px] text-muted">
+                {project.previewCaption || 'Sanitized project screenshot'}
+              </figcaption>
+            </figure>
+          ) : (
+            <p className="mt-4 rounded-xl border border-line bg-canvas px-3.5 py-2 font-mono text-[10px] text-muted">
+              No public screenshot attached — enterprise visual details are summarized below without confidential assets.
+            </p>
           )}
 
           <p className="mt-4 rounded-xl border border-accent/25 bg-accent/10 p-3.5 text-sm leading-relaxed text-ink">
@@ -107,12 +114,37 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               <p className="mt-1.5 text-sm leading-relaxed text-muted">{project.problem}</p>
             </div>
 
+            {project.contribution && (
+              <div>
+                <h4 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-accent">
+                  My Contribution
+                </h4>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">{project.contribution}</p>
+              </div>
+            )}
+
             <div>
               <h4 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-accent">
-                Architecture &amp; Trade-offs
+                Architecture &amp; Key Engineering Decisions
               </h4>
               <p className="mt-1.5 text-sm leading-relaxed text-muted">{project.architecture}</p>
             </div>
+
+            {project.challenges && project.challenges.length > 0 && (
+              <div>
+                <h4 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-accent">
+                  Challenges Solved
+                </h4>
+                <ul className="mt-2 space-y-2">
+                  {project.challenges.map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-2.5 text-sm text-muted">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             <div>
               <h4 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-accent">
@@ -162,7 +194,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2 text-xs font-semibold text-white hover:brightness-110"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2 text-xs font-semibold text-white dark:text-zinc-950 hover:brightness-110"
                 >
                   Live Demo
                   <ArrowUpRight className="h-3.5 w-3.5" />

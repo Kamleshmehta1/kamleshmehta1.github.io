@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { Check, Copy, FileText, Github, Linkedin, Mail, MapPin, Send } from 'lucide-react';
+import { Check, Code2, Copy, FileText, Github, Linkedin, Mail, MapPin, Send } from 'lucide-react';
 import { usePortfolio } from '../../context/PortfolioContext';
 import { submitContactMessage } from '../../services/portfolioApi';
 import { Button } from '../ui/Button';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
 import { SpotlightCard } from '../ui/SpotlightCard';
+import { CareerAvailabilityCard } from './CareerAvailabilityCard';
 
 export const ContactSection: React.FC = () => {
   const { data, showToast } = usePortfolio();
@@ -100,6 +101,8 @@ export const ContactSection: React.FC = () => {
 
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-5">
+            <CareerAvailabilityCard />
+
             <SpotlightCard className="flex items-center justify-between gap-3 p-5">
               <div className="flex min-w-0 items-center gap-3.5">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent">
@@ -154,6 +157,17 @@ export const ContactSection: React.FC = () => {
                 <Linkedin className="h-4 w-4" />
                 LinkedIn
               </a>
+              {profile.leetcodeUrl && (
+                <a
+                  href={profile.leetcodeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-xs font-medium text-ink transition hover:border-accent/45 hover:text-accent"
+                >
+                  <Code2 className="h-4 w-4" />
+                  LeetCode
+                </a>
+              )}
               <Button
                 variant="accent-outline"
                 onClick={() =>
@@ -164,7 +178,7 @@ export const ContactSection: React.FC = () => {
                 className="text-xs"
               >
                 <FileText className="h-4 w-4" />
-                Resume
+                {profile.resumePdfUrl ? 'Download Resume' : 'Print / Save Resume'}
               </Button>
             </div>
           </div>

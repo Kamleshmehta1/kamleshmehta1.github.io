@@ -32,6 +32,24 @@ export interface ProjectMetric {
   value: string;
 }
 
+export type CareerStatus = 'actively_looking' | 'open' | 'hiring' | 'not_looking';
+
+export type EmploymentType = 'Full-time' | 'Contract' | 'Freelance' | 'Internship';
+
+export type WorkMode = 'Remote' | 'Hybrid' | 'On-site';
+
+export interface CareerAvailability {
+  status: CareerStatus;
+  visible: boolean;
+  preferredRoles: string[];
+  employmentTypes: EmploymentType[];
+  workModes: WorkMode[];
+  preferredLocations: string[];
+  description: string;
+  recruiterNote: string;
+  updatedAt: string;
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
@@ -42,7 +60,9 @@ export interface ProjectItem {
   period: string;
   summary: string;
   problem: string;
+  contribution?: string;
   architecture: string;
+  challenges?: string[];
   highlights: string[];
   metrics: ProjectMetric[];
   tech: string[];
@@ -50,6 +70,7 @@ export interface ProjectItem {
   visible?: boolean;
   visualType: ProjectVisualType;
   previewImageUrl?: string;
+  previewCaption?: string;
   liveUrl?: string;
   repoUrl?: string;
 }
@@ -100,6 +121,7 @@ export interface ProfileData {
   timezone: string;
   availabilityText: string;
   isAvailable: boolean;
+  availability?: CareerAvailability;
   email: string;
   phone: string;
   showPhone: boolean;

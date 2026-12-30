@@ -126,7 +126,7 @@ export const AdminTab: React.FC<AdminTabProps> = ({ token, onAuthError }) => {
               onClick={() => setFilter(item)}
               className={`rounded-lg px-2.5 py-1 font-mono text-[10px] capitalize transition ${
                 filter === item
-                  ? 'bg-accent text-white'
+                  ? 'bg-accent text-white dark:text-zinc-950'
                   : 'border border-line bg-canvas text-muted hover:text-ink'
               }`}
             >

@@ -66,7 +66,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                 onClick={() => setCategory(cat)}
                 className={`rounded-lg px-3.5 py-1.5 text-xs font-medium transition ${
                   category === cat
-                    ? 'bg-accent text-white'
+                    ? 'bg-accent text-white dark:text-zinc-950'
                     : 'border border-line bg-surface text-muted hover:border-accent/45 hover:text-ink'
                 }`}
               >
@@ -123,7 +123,13 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                   type={project.visualType}
                   imageUrl={project.previewImageUrl}
                   alt={project.title}
+                  caption={project.previewCaption}
                 />
+                {!project.previewImageUrl && (
+                  <p className="mt-1.5 font-mono text-[9px] uppercase tracking-wider text-muted/80">
+                    Technical illustration
+                  </p>
+                )}
 
                 <div className="mt-4 flex flex-1 flex-col">
                   <div className="mb-2.5 flex items-center justify-between gap-2">
@@ -138,7 +144,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                     <Building2 className="h-3.5 w-3.5" />
                     {project.company} · {project.period}
                   </p>
-                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted">
+                  <p className="mt-2.5 line-clamp-3 flex-1 text-sm leading-relaxed text-muted">
                     {project.summary}
                   </p>
 

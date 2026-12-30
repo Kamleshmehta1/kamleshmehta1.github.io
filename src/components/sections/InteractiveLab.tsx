@@ -113,9 +113,9 @@ export const InteractiveLab: React.FC = () => {
         <Reveal>
           <SectionHeading
             eyebrow="Interactive Lab"
-            title="Live engineering"
+            title="Interactive engineering"
             accentWord="demos"
-            description="No heavy bloat — lightweight interactive previews inspired by production systems I shipped."
+            description="Lightweight browser previews inspired by production systems — chart uses simulated sample data."
             action={
               <div className="flex flex-wrap gap-1 rounded-xl border border-line bg-surface p-1">
                 {[
@@ -151,8 +151,11 @@ export const InteractiveLab: React.FC = () => {
               <div className="mb-4 flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-wider text-muted">
-                      Lightweight SVG Engine (Simulated Ticks)
+                    <p className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-muted">
+                      <span className="rounded border border-accent/35 bg-accent/10 px-1.5 py-0.5 font-semibold text-accent">
+                        Simulated Data Demo
+                      </span>
+                      <span>Generated sample ticks — not live market data</span>
                     </p>
                     <div className="flex items-baseline gap-2.5">
                       <span className="font-display text-2xl font-bold text-ink">
@@ -184,7 +187,7 @@ export const InteractiveLab: React.FC = () => {
                       onClick={() => setMode(item)}
                       className={`rounded-lg px-2.5 py-1 font-mono text-[11px] capitalize transition ${
                         mode === item
-                          ? 'bg-accent text-white'
+                          ? 'bg-accent text-white dark:text-zinc-950'
                           : 'border border-line bg-elevated text-muted hover:text-ink'
                       }`}
                     >
@@ -201,7 +204,7 @@ export const InteractiveLab: React.FC = () => {
                     ) : (
                       <Play className="h-3 w-3 text-accent" />
                     )}
-                    {live ? 'Live' : 'Paused'}
+                    {live ? 'Pause Sim' : 'Auto-play'}
                   </button>
                   <button
                     type="button"
@@ -261,7 +264,7 @@ export const InteractiveLab: React.FC = () => {
                       <span
                         className={`rounded-lg px-2.5 py-1 ${
                           idx === stageIndex
-                            ? 'bg-accent font-semibold text-white'
+                            ? 'bg-accent font-semibold text-white dark:text-zinc-950'
                             : 'bg-elevated text-muted'
                         }`}
                       >

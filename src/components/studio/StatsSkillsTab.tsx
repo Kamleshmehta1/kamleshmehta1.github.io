@@ -221,7 +221,7 @@ export const StatsSkillsTab: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => addSkill(cat.id)}
-                  className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-accent px-2.5 py-1 text-[11px] font-semibold text-white"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-accent px-2.5 py-1 text-[11px] font-semibold text-white dark:text-zinc-950"
                 >
                   <Plus className="h-3 w-3" />
                   Add

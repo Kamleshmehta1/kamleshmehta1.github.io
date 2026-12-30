@@ -9,7 +9,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  primary: 'bg-accent text-white hover:brightness-110 shadow-sm',
+  primary: 'bg-accent text-white dark:text-zinc-950 hover:brightness-110 shadow-sm',
   secondary: 'bg-surface text-ink border border-line hover:border-accent/45 hover:bg-elevated',
   ghost: 'bg-transparent text-muted hover:text-ink hover:bg-elevated',
   'accent-outline': 'bg-accent/10 text-accent border border-accent/35 hover:bg-accent/20',

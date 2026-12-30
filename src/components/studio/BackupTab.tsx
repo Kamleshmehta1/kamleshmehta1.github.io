@@ -76,7 +76,7 @@ export const BackupTab: React.FC = () => {
         <button
           type="button"
           onClick={handleDownload}
-          className="flex items-center justify-center gap-1.5 rounded-xl bg-accent py-2.5 text-xs font-semibold text-white hover:brightness-110"
+          className="flex items-center justify-center gap-1.5 rounded-xl bg-accent py-2.5 text-xs font-semibold text-white hover:brightness-110 dark:text-zinc-950"
         >
           <Download className="h-3.5 w-3.5" />
           Download Backup

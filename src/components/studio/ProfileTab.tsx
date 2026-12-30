@@ -2,6 +2,7 @@ import React from 'react';
 import { ACCENT_OPTIONS } from '../../constants/themes';
 import { usePortfolio } from '../../context/PortfolioContext';
 import type { ProfileData } from '../../types/portfolio';
+import { CareerAvailabilitySection } from './CareerAvailabilitySection';
 
 export const ProfileTab: React.FC = () => {
   const { data, updateData } = usePortfolio();
@@ -47,6 +48,8 @@ export const ProfileTab: React.FC = () => {
         </div>
       </div>
 
+      <CareerAvailabilitySection />
+
       <TextField label="Full Name" value={profile.name} onChange={(v) => setField('name', v)} />
       <TextField label="Primary Role" value={profile.role} onChange={(v) => setField('role', v)} />
       <TextField
@@ -54,21 +57,16 @@ export const ProfileTab: React.FC = () => {
         value={profile.tagline}
         onChange={(v) => setField('tagline', v)}
       />
-      <TextField
-        label="Availability Text"
-        value={profile.availabilityText}
-        onChange={(v) => setField('availabilityText', v)}
-      />
 
       <div>
         <label className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-muted">
           Professional Summary
         </label>
         <textarea
-          rows={4}
+          rows={5}
           value={profile.summary}
           onChange={(e) => setField('summary', e.target.value)}
-          className="w-full resize-none rounded-xl border border-line bg-canvas px-3 py-2 text-xs leading-relaxed text-ink focus:border-accent/60 focus:outline-none"
+          className="w-full min-h-[120px] resize-y rounded-xl border border-line bg-canvas px-3 py-2.5 text-xs leading-relaxed text-ink focus:border-accent/60 focus:outline-none"
         />
       </div>
 
@@ -105,11 +103,6 @@ export const ProfileTab: React.FC = () => {
         onChange={(v) => setField('resumePdfUrl', v)}
       />
 
-      <ToggleRow
-        label="Show availability badge"
-        checked={profile.isAvailable}
-        onChange={(checked) => setField('isAvailable', checked)}
-      />
       <ToggleRow
         label="Show phone number publicly"
         checked={profile.showPhone}

@@ -10,12 +10,10 @@ import {
   Lock,
   Mail,
   Moon,
-  Palette,
   Search,
   Sun,
   Terminal,
 } from 'lucide-react';
-import { ACCENT_OPTIONS } from '../../constants/themes';
 import { usePortfolio } from '../../context/PortfolioContext';
 
 interface CommandItem {
@@ -31,7 +29,6 @@ export const CommandPalette: React.FC = () => {
     data,
     isDark,
     toggleTheme,
-    setAccentPreset,
     commandOpen,
     setCommandOpen,
     setStudioOpen,
@@ -47,12 +44,13 @@ export const CommandPalette: React.FC = () => {
     };
 
     return [
-      { id: 'projects', group: 'Navigate', label: 'Case Studies & Projects', icon: FolderGit2, run: () => go('projects') },
+      { id: 'projects', group: 'Navigate', label: 'Projects & Work', icon: FolderGit2, run: () => go('projects') },
+      { id: 'case-studies', group: 'Navigate', label: 'Engineering Case Studies', icon: Terminal, run: () => go('case-studies') },
       { id: 'lab', group: 'Navigate', label: 'Interactive Lab', icon: Terminal, run: () => go('lab') },
       { id: 'experience', group: 'Navigate', label: 'Experience Timeline', icon: Briefcase, run: () => go('experience') },
       { id: 'opensource', group: 'Navigate', label: 'GitHub Repositories', icon: Github, run: () => go('opensource') },
       { id: 'skills', group: 'Navigate', label: 'Skills & Tooling', icon: Code2, run: () => go('skills') },
-      { id: 'contact', group: 'Navigate', label: 'Contact', icon: Mail, run: () => go('contact') },
+      { id: 'contact', group: 'Navigate', label: 'Contact & Availability', icon: Mail, run: () => go('contact') },
       {
         id: 'admin',
         group: 'Admin',
@@ -73,17 +71,6 @@ export const CommandPalette: React.FC = () => {
           setCommandOpen(false);
         },
       },
-      ...ACCENT_OPTIONS.map((opt) => ({
-        id: `accent-${opt.id}`,
-        group: 'Accent',
-        label: `Accent: ${opt.label}`,
-        icon: Palette,
-        run: () => {
-          setAccentPreset(opt.id);
-          showToast(`Accent set to ${opt.label}`, 'info');
-          setCommandOpen(false);
-        },
-      })),
       {
         id: 'copy-email',
         group: 'Actions',
@@ -140,7 +127,7 @@ export const CommandPalette: React.FC = () => {
         },
       },
     ];
-  }, [data.profile, isDark, setAccentPreset, setCommandOpen, setStudioOpen, showToast, toggleTheme]);
+  }, [data.profile, isDark, setCommandOpen, setStudioOpen, showToast, toggleTheme]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

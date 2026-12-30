@@ -10,6 +10,11 @@ import type { ProjectItem } from './types/portfolio';
 const ProjectsSection = lazy(() =>
   import('./components/sections/ProjectsSection').then((m) => ({ default: m.ProjectsSection }))
 );
+const CaseStudiesSection = lazy(() =>
+  import('./components/sections/CaseStudiesSection').then((m) => ({
+    default: m.CaseStudiesSection,
+  }))
+);
 const InteractiveLab = lazy(() =>
   import('./components/sections/InteractiveLab').then((m) => ({ default: m.InteractiveLab }))
 );
@@ -25,6 +30,11 @@ const OpenSourceSection = lazy(() =>
 );
 const SkillsSection = lazy(() =>
   import('./components/sections/SkillsSection').then((m) => ({ default: m.SkillsSection }))
+);
+const BeyondCodeSection = lazy(() =>
+  import('./components/sections/BeyondCodeSection').then((m) => ({
+    default: m.BeyondCodeSection,
+  }))
 );
 const ContactSection = lazy(() =>
   import('./components/sections/ContactSection').then((m) => ({ default: m.ContactSection }))
@@ -63,6 +73,9 @@ const PortfolioShell: React.FC = () => {
             <ProjectsSection onSelectProject={setSelectedProject} />
           </Suspense>
           <Suspense fallback={<SectionFallback />}>
+            <CaseStudiesSection />
+          </Suspense>
+          <Suspense fallback={<SectionFallback />}>
             <InteractiveLab />
           </Suspense>
           <Suspense fallback={<SectionFallback />}>
@@ -73,6 +86,9 @@ const PortfolioShell: React.FC = () => {
           </Suspense>
           <Suspense fallback={<SectionFallback />}>
             <SkillsSection />
+          </Suspense>
+          <Suspense fallback={<SectionFallback />}>
+            <BeyondCodeSection />
           </Suspense>
           <Suspense fallback={<SectionFallback />}>
             <ContactSection />

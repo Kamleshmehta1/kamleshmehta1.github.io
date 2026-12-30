@@ -25,12 +25,12 @@ export const Navbar: React.FC = () => {
 
   return (
     <header className="no-print safe-top fixed left-0 right-0 top-0 z-40 border-b border-line/80 bg-canvas/85 backdrop-blur-xl">
-      <div className="shell flex h-16 items-center justify-between gap-4">
+      <div className="shell flex h-16 items-center justify-between gap-2 xl:gap-4">
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           className="flex items-center gap-3 rounded-lg text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-          aria-label="Scroll to top"
+          title="Scroll to top"
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-accent/35 bg-accent/15 font-mono text-xs font-bold text-accent">
             {data.profile.initials}
@@ -39,8 +39,8 @@ export const Navbar: React.FC = () => {
             <span className="block font-display text-sm font-semibold leading-none text-ink">
               {data.profile.name}
             </span>
-            <span className="mt-1 block font-mono text-[10px] leading-none text-muted">
-              {data.profile.role}
+            <span className="mt-1 block max-w-[160px] truncate font-mono text-[10px] leading-none text-muted xl:max-w-none">
+              {data.profile.role.split('|')[0].trim()}
             </span>
           </span>
         </button>
@@ -52,8 +52,9 @@ export const Navbar: React.FC = () => {
               <button
                 key={link.id}
                 type="button"
+                aria-current={active ? 'true' : undefined}
                 onClick={() => navigateTo(link.id)}
-                className={`rounded-lg px-3.5 py-2 text-[13px] font-medium transition ${
+                className={`whitespace-nowrap rounded-lg px-2.5 py-2 text-xs font-medium transition xl:px-3.5 xl:text-[13px] ${
                   active
                     ? 'bg-accent/15 text-accent'
                     : 'text-muted hover:bg-elevated hover:text-ink'
@@ -70,11 +71,10 @@ export const Navbar: React.FC = () => {
             type="button"
             onClick={() => setCommandOpen(true)}
             className="hidden items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5 font-mono text-[11px] text-muted transition hover:border-accent/45 hover:text-ink sm:flex"
-            aria-label="Open command palette"
             title="Command Palette (Ctrl+K)"
           >
             <Command className="h-3.5 w-3.5" />
-            <span>Jump</span>
+            <span className="hidden xl:inline">Jump</span>
             <kbd className="rounded bg-elevated px-1.5 py-0.5 text-[10px] text-ink/70">⌘K</kbd>
           </button>
 
@@ -91,8 +91,7 @@ export const Navbar: React.FC = () => {
           <button
             type="button"
             onClick={openResume}
-            className="flex h-9 items-center gap-1.5 rounded-lg bg-accent px-3.5 text-xs font-semibold text-white transition hover:brightness-110"
-            aria-label="Open resume"
+            className="flex h-9 items-center gap-1.5 rounded-lg bg-accent px-3.5 text-xs font-semibold text-white transition hover:brightness-110 dark:text-zinc-950"
           >
             <FileText className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Resume</span>

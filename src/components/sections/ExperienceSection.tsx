@@ -155,10 +155,9 @@ export const ExperienceSection: React.FC = () => {
                 Key Highlights
               </p>
               <ul className="mt-2 space-y-2 text-xs leading-relaxed text-muted">
-                <li>Led a 3-member frontend team and later assumed sole frontend ownership across three enterprise applications.</li>
-                <li>Scaled one enterprise application to 70+ screens and 85 routes with ~100 reusable components and 31 custom hooks.</li>
-                <li>Independently developed the internal scan-app-file-generate TypeScript NPM scanning library published to Nexus Repository.</li>
-                <li>Mentored 3–4 interns in a 10–11 member team at WebOsmotic Pvt. Ltd.</li>
+                <li>Frontend team leadership (3 developers) progressing to sole frontend ownership across three enterprise apps.</li>
+                <li>Independent internal TypeScript NPM library development with Jenkins CI/CD and Nexus publishing.</li>
+                <li>Cross-functional client communication, requirement breakdown, and sprint demonstrations.</li>
               </ul>
             </SpotlightCard>
           </div>

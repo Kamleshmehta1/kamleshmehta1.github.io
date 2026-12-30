@@ -328,7 +328,7 @@ export const ProjectsTab: React.FC = () => {
         </div>
         <button
           type="submit"
-          className="w-full rounded-xl bg-accent py-2 text-xs font-semibold text-white hover:brightness-110"
+          className="w-full rounded-xl bg-accent py-2 text-xs font-semibold text-white dark:text-zinc-950 hover:brightness-110"
         >
           {draft.id ? 'Update Project' : 'Add Project'}
         </button>

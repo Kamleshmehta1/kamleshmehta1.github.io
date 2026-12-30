@@ -11,6 +11,7 @@ import {
   Mail,
   MapPin,
 } from 'lucide-react';
+import { getCareerAvailability, getStatusMeta } from '../../constants/availability';
 import { LANGUAGE_COLORS } from '../../constants/themes';
 import { usePortfolio } from '../../context/PortfolioContext';
 import { useLocalClock } from '../../hooks/useLocalClock';
@@ -54,6 +55,8 @@ const SNAPSHOT_TABS = [
 export const HeroSection: React.FC = () => {
   const { data, githubProfile, githubRepos, githubLive, showToast } = usePortfolio();
   const { profile, stats } = data;
+  const availability = getCareerAvailability(profile);
+  const statusMeta = getStatusMeta(availability.status);
   const localTime = useLocalClock(profile.timezone);
 
   const [roleIdx, setRoleIdx] = useState(0);
@@ -61,6 +64,10 @@ export const HeroSection: React.FC = () => {
   const [activeTab, setActiveTab] = useState('scale');
 
   useEffect(() => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
     const roles = profile.rotatingRoles.length ? profile.rotatingRoles : [profile.role];
     const id = window.setInterval(() => {
       setRoleIdx((prev) => (prev + 1) % roles.length);
@@ -121,16 +128,22 @@ export const HeroSection: React.FC = () => {
           <SpotlightCard className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-8 lg:p-10">
             <div>
               <div className="flex flex-wrap items-center gap-3">
-                {profile.isAvailable && (
-                  <Badge variant="accent" className="px-3 py-1 text-[11px]">
-                    <span className="h-2 w-2 rounded-full bg-accent" />
-                    {profile.availabilityText}
-                  </Badge>
+                {availability.visible && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+                    }
+                    className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] font-medium transition hover:brightness-110 ${statusMeta.pillClass}`}
+                  >
+                    <span className={`h-2 w-2 rounded-full ${statusMeta.dotClass}`} />
+                    {statusMeta.label}
+                  </button>
                 )}
               </div>
 
-              <p className="mt-4 font-mono text-xs uppercase tracking-[0.16em] text-accent">
-                {activeRole}
+              <p className="mt-4 font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent">
+                {profile.role}
               </p>
 
               <h1 className="mt-2 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl xl:text-[4rem] xl:leading-[1.03]">
@@ -143,6 +156,10 @@ export const HeroSection: React.FC = () => {
 
               <p className="mt-5 max-w-4xl text-sm leading-relaxed text-muted sm:text-base lg:text-[17px]">
                 {profile.summary}
+              </p>
+
+              <p className="mt-3 font-mono text-[11px] text-ink/75">
+                Focus: <span className="text-accent">{activeRole}</span>
               </p>
 
               <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-muted">
@@ -169,12 +186,23 @@ export const HeroSection: React.FC = () => {
                     document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })
                   }
                 >
-                  View Case Studies
+                  View Projects
                   <ArrowDownRight className="h-4 w-4" />
                 </Button>
                 <Button variant="secondary" onClick={handleResume}>
                   <FileText className="h-4 w-4 text-accent" />
-                  {profile.resumePdfUrl ? 'Download Resume' : 'Print Resume'}
+                  {profile.resumePdfUrl ? 'Download Resume' : 'Print / Save Resume'}
+                </Button>
+                <Button
+                  variant="accent-outline"
+                  onClick={() => {
+                    const input = document.getElementById('c-name');
+                    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                    if (input) window.setTimeout(() => input.focus(), 450);
+                  }}
+                >
+                  <Mail className="h-4 w-4" />
+                  Let&apos;s Connect
                 </Button>
                 <Button variant="ghost" onClick={handleCopyEmail} className="max-w-full font-mono text-xs">
                   {copied ? (
@@ -239,6 +267,8 @@ export const HeroSection: React.FC = () => {
                   alt={profile.name}
                   width={56}
                   height={56}
+                  decoding="async"
+                  fetchPriority="high"
                   className="h-14 w-14 rounded-2xl border border-accent/35 object-cover"
                 />
                 <div className="min-w-0 flex-1">
@@ -288,9 +318,43 @@ export const HeroSection: React.FC = () => {
                   </div>
                 </div>
               )}
+              <div className="mt-5 grid grid-cols-2 gap-2.5">
+                <div className="rounded-xl border border-line bg-canvas/80 p-3">
+                  <p className="font-mono text-[9px] uppercase tracking-wider text-muted">
+                    Primary Focus
+                  </p>
+                  <p className="mt-1 text-xs font-semibold text-ink">
+                    React &amp; TypeScript
+                  </p>
+                </div>
+                <div className="rounded-xl border border-line bg-canvas/80 p-3">
+                  <p className="font-mono text-[9px] uppercase tracking-wider text-muted">
+                    Work Mode
+                  </p>
+                  <p className="mt-1 truncate text-xs font-semibold text-ink">
+                    {availability.workModes.join(' · ')}
+                  </p>
+                </div>
+                <div className="rounded-xl border border-line bg-canvas/80 p-3">
+                  <p className="font-mono text-[9px] uppercase tracking-wider text-muted">
+                    Preferred Role
+                  </p>
+                  <p className="mt-1 truncate text-xs font-semibold text-ink">
+                    {availability.preferredRoles[0] || 'Senior Frontend Engineer'}
+                  </p>
+                </div>
+                <div className="rounded-xl border border-line bg-canvas/80 p-3">
+                  <p className="font-mono text-[9px] uppercase tracking-wider text-muted">
+                    Location
+                  </p>
+                  <p className="mt-1 truncate text-xs font-semibold text-ink">
+                    {availability.preferredLocations.join(', ')}
+                  </p>
+                </div>
+              </div>
             </div>
 
-            <div className="mt-6 overflow-hidden rounded-xl border border-line bg-canvas">
+            <div className="mt-5 overflow-hidden rounded-xl border border-line bg-canvas">
               <div className="flex items-center justify-between border-b border-line px-2 py-1.5">
                 <div className="flex items-center gap-1">
                   {SNAPSHOT_TABS.map((tab) => (

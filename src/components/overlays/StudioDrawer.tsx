@@ -20,6 +20,7 @@ type StudioTab =
   | 'backup';
 
 const TOKEN_KEY = 'km_admin_token';
+const LAST_SAVED_KEY = 'km_last_saved_at';
 
 const TABS: Array<{ id: StudioTab; label: string }> = [
   { id: 'admin', label: 'Inbox' },
@@ -47,6 +48,13 @@ export const StudioDrawer: React.FC = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
+  const [lastSavedAt, setLastSavedAt] = useState<string>(() => {
+    try {
+      return localStorage.getItem(LAST_SAVED_KEY) || '';
+    } catch {
+      return '';
+    }
+  });
 
   useEffect(() => {
     if (!isDirty) return;
@@ -104,6 +112,17 @@ export const StudioDrawer: React.FC = () => {
     setBusy(true);
     try {
       await savePortfolioToDb(baseUrl, token, data);
+      const stamp = new Date().toLocaleString([], {
+        day: '2-digit',
+        month: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+      try {
+        localStorage.setItem(LAST_SAVED_KEY, stamp);
+      } catch {
+      }
+      setLastSavedAt(stamp);
       markSaved();
       showToast('Changes saved.');
     } catch (error) {
@@ -133,7 +152,7 @@ export const StudioDrawer: React.FC = () => {
         aria-modal="true"
         aria-label="Admin Panel"
         onClick={(event) => event.stopPropagation()}
-        className="safe-top flex h-full w-full max-w-md flex-col border-l border-line bg-surface shadow-2xl"
+        className="safe-top flex h-full w-full max-w-xl flex-col border-l border-line bg-surface shadow-2xl"
       >
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
           <div className="flex items-center gap-2.5">
@@ -221,7 +240,7 @@ export const StudioDrawer: React.FC = () => {
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full rounded-xl bg-accent py-2.5 text-xs font-semibold text-white transition hover:brightness-110 disabled:opacity-55"
+                className="w-full rounded-xl bg-accent py-2.5 text-xs font-semibold text-white dark:text-zinc-950 transition hover:brightness-110 disabled:opacity-55"
               >
                 {busy ? 'Signing in...' : 'Sign In'}
               </button>
@@ -229,16 +248,22 @@ export const StudioDrawer: React.FC = () => {
           </div>
         ) : (
           <>
-            <div className="flex gap-1 overflow-x-auto border-b border-line px-4 py-2">
+            <div
+              role="tablist"
+              aria-label="Admin sections"
+              className="flex flex-wrap gap-1.5 border-b border-line px-4 py-2.5"
+            >
               {TABS.map((item) => (
                 <button
                   key={item.id}
                   type="button"
+                  role="tab"
+                  aria-selected={tab === item.id}
                   onClick={() => setTab(item.id)}
-                  className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                  className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                     tab === item.id
-                      ? 'bg-accent text-white'
-                      : 'text-muted hover:bg-elevated hover:text-ink'
+                      ? 'bg-accent text-white dark:text-zinc-950'
+                      : 'border border-line/70 bg-canvas/70 text-muted hover:border-accent/40 hover:text-ink'
                   }`}
                 >
                   {item.label}
@@ -256,21 +281,28 @@ export const StudioDrawer: React.FC = () => {
               {tab === 'backup' && <BackupTab />}
             </div>
 
-            <div className="safe-bottom flex items-center justify-between gap-2 border-t border-line px-5 pt-3">
-              <button
-                type="button"
-                onClick={handleReset}
-                disabled={!isDirty || busy}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-muted hover:text-rose-500 disabled:opacity-40"
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-                Discard
-              </button>
+            <div className="safe-bottom flex flex-wrap items-center justify-between gap-2 border-t border-line bg-surface px-5 pt-3">
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  disabled={!isDirty || busy}
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-muted hover:text-rose-500 disabled:opacity-40"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  Discard
+                </button>
+                {lastSavedAt && (
+                  <span className="font-mono text-[10px] text-muted">
+                    Saved {lastSavedAt}
+                  </span>
+                )}
+              </div>
               <button
                 type="button"
                 onClick={handleSaveChanges}
                 disabled={busy}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-2 text-xs font-semibold text-white transition hover:brightness-110 disabled:opacity-55"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-xs font-semibold text-white dark:text-zinc-950 transition hover:brightness-110 disabled:opacity-55"
               >
                 <CloudUpload className="h-3.5 w-3.5" />
                 {busy ? 'Saving...' : 'Save Changes'}

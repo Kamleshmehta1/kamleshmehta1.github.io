@@ -1,22 +1,45 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "lastUpdated": "2026-12-30",
   "profile": {
     "name": "Kamlesh Mehta",
     "initials": "KM",
-    "role": "Full Stack Developer",
+    "role": "Senior Frontend Engineer | React.js | TypeScript",
     "rotatingRoles": [
       "UI Architecture Lead",
+      "Senior Frontend Engineer",
       "Full Stack Developer",
-      "React.js & TypeScript Developer",
-      "Enterprise Frontend Lead"
+      "React.js & TypeScript Developer"
     ],
-    "tagline": "React.js • TypeScript • Redux Toolkit • RTK Query",
-    "summary": "Full Stack Developer with 5+ years of experience building scalable enterprise web applications with React.js, TypeScript, and JavaScript. Architected and developed frontends from scratch for three enterprise applications (CFRS, SFI, and LDS), independently developed the internal TypeScript NPM scanning library scan-app-file-generate, and gained hands-on exposure to ASP.NET Core, C#, REST APIs, and SQL Server.",
+    "tagline": "React.js • TypeScript • Frontend Architecture • Redux Toolkit • Full Stack Development",
+    "summary": "Building scalable enterprise applications, reusable frontend architectures and developer-focused engineering solutions. 5+ years of experience with React.js, TypeScript, Redux Toolkit, RTK Query, internal NPM libraries, and hands-on ASP.NET Core and SQL Server integration.",
     "location": "Ahmedabad, Gujarat, India",
     "timezone": "Asia/Kolkata",
-    "availabilityText": "Open to Full Stack & Senior React Roles",
+    "availabilityText": "Open to Opportunities",
     "isAvailable": true,
+    "availability": {
+      "status": "open",
+      "visible": true,
+      "preferredRoles": [
+        "Senior Frontend Engineer",
+        "React Developer",
+        "Full Stack Developer"
+      ],
+      "employmentTypes": [
+        "Full-time"
+      ],
+      "workModes": [
+        "Remote",
+        "Hybrid",
+        "On-site"
+      ],
+      "preferredLocations": [
+        "India"
+      ],
+      "description": "Open to relevant senior frontend, React/TypeScript architecture, and full-stack engineering opportunities.",
+      "recruiterNote": "",
+      "updatedAt": "2026-12-30"
+    },
     "email": "kamleshm1999@gmail.com",
     "phone": "",
     "showPhone": false,
@@ -31,7 +54,7 @@
     "apiBaseUrl": "https://kamlesh-portfolio-api.onrender.com",
     "formspreeEndpoint": "",
     "accentPreset": "emerald",
-    "footerNote": "Kamlesh Mehta — Full Stack Developer."
+    "footerNote": "Kamlesh Mehta — Senior Frontend Engineer."
   },
   "stats": [
     {
@@ -44,7 +67,7 @@
       "id": "apps",
       "value": "3",
       "label": "Enterprise Applications",
-      "detail": "CFRS, SFI & LDS"
+      "detail": "Frontend architecture from scratch"
     },
     {
       "id": "screens",
@@ -68,7 +91,7 @@
       "id": "dsa",
       "value": "115+",
       "label": "LeetCode Problems Solved",
-      "detail": "Active DSA & problem-solving practice"
+      "detail": "Consistent DSA & problem-solving practice"
     }
   ],
   "projects": [
@@ -80,9 +103,15 @@
       "status": "Production",
       "company": "BrightPeers Technology Solutions Pvt. Ltd.",
       "period": "May 2024 – Present",
-      "summary": "Architected and developed the frontend application from scratch using reusable React components, custom hooks, TypeScript, Redux Toolkit, RTK Query, and Bootstrap — covering committees, transactions, bulk imports, audit hubs, and paper-filing scanning.",
+      "summary": "Architected and developed the frontend application from scratch using reusable React components, custom hooks, TypeScript, Redux Toolkit, RTK Query, and Bootstrap.",
       "problem": "Compliance teams and campaign committees needed one reliable web system to handle intricate regulatory filings, high-volume financial records, public disclosure portals, and scanned paper documents.",
+      "contribution": "Primary frontend architect and developer from scratch; later assumed sole frontend ownership alongside mentoring and leading a 3-member frontend team.",
       "architecture": "Frontend application built from scratch in React.js and TypeScript with Bootstrap, backed by Redux Toolkit and RTK Query for server-state caching, nested routing across 85 routes, middleware, centralized error handling, RBAC, and reusable UI components.",
+      "challenges": [
+        "Keeping 70+ regulatory screens and 85 routes maintainable through shared hooks, folder conventions, and centralized error handling.",
+        "Handling bulk financial imports and role-scoped review workflows without unnecessary re-renders or state drift.",
+        "Embedding physical document scanning cleanly inside review flows via the internal scan-app-file-generate NPM library."
+      ],
       "highlights": [
         "Architected and developed frontend application from scratch with scalable folder conventions, shared hooks, and reusable components.",
         "Scaled the application to 70+ screens and 85 routes across committee registration, contributions, expenditures, bulk imports, public portals, and admin audit reviews.",
@@ -119,7 +148,13 @@
       "period": "2024 – Present",
       "summary": "Independently developed an internal TypeScript-based scanning library using Dynamsoft SDK and TWAIN, supporting document scanning and PDF/image generation workflows. Published internally to Nexus Repository.",
       "problem": "Multiple enterprise compliance apps needed physical scanner capture, batch preview reordering, PDF-to-image rendering, and resilient offline storage without duplicating vendor integration logic in every repository.",
+      "contribution": "Independently designed, built, versioned, and published the internal TypeScript NPM package consumed across enterprise apps.",
       "architecture": "Bundled with Vite library build configuration as a versioned internal NPM package. Uses Web Workers and OffscreenCanvas for background rendering, IndexedDB for batch scan storage and preview reordering, and Jenkins CI/CD for publishing internally to Nexus Repository.",
+      "challenges": [
+        "Preventing main-thread UI freezes during large batch PDF rendering and image conversions by offloading work to Web Workers and OffscreenCanvas.",
+        "Preserving batch scan state, ordering, and preview reordering reliably inside IndexedDB across sessions.",
+        "Packaging a clean Vite library build compatible with multiple host enterprise apps through internal Nexus versioning."
+      ],
       "highlights": [
         "Integrated Dynamsoft SDK and TWAIN for browser-based physical document scanning workflows.",
         "Built PDF and PNG generation, PDF.js (pdfjs-dist) rendering, and PDF-to-image conversion.",
@@ -157,9 +192,14 @@
       "status": "Production",
       "company": "BrightPeers Technology Solutions Pvt. Ltd.",
       "period": "May 2024 – Present",
-      "summary": "Built frontend architecture with reusable components, custom hooks, and Material UI — handling multi-schedule statutory forms, amendments, audits, penalties, and public reporting.",
+      "summary": "Built frontend architecture with reusable components, custom hooks, and Material UI for multi-schedule statutory disclosures, amendments, audits, and reporting.",
       "problem": "Filers needed clear multi-schedule disclosure workflows while compliance administrators audited amendments, filing windows, and penalty states across reporting cycles.",
+      "contribution": "Built frontend architecture with reusable components, custom hooks, and Material UI; led frontend delivery and later held sole frontend ownership.",
       "architecture": "Built frontend architecture with reusable components, custom hooks, and Material UI, structured around schema-driven multi-schedule forms, RTK Query cache invalidation, and role-based access control.",
+      "challenges": [
+        "Handling dynamic conditional sections across multi-schedule forms without fragile per-screen duplication.",
+        "Coordinating filer registration, amendment lifecycles, and admin audit views with predictable cache invalidation."
+      ],
       "highlights": [
         "Built multi-schedule financial disclosure flows with dynamic conditional sections.",
         "Implemented filer registration, amendment workflows, public disclosures, and audit/penalty admin reporting.",
@@ -191,9 +231,14 @@
       "status": "Enterprise",
       "company": "BrightPeers Technology Solutions Pvt. Ltd.",
       "period": "May 2024 – Present",
-      "summary": "Architected and developed the frontend application from scratch using reusable React components, custom hooks, TypeScript, Redux Toolkit, RTK Query, and Material UI for Lobbyists, Employers, Clients, and Clerks.",
+      "summary": "Architected and developed the frontend application from scratch using reusable React components, custom hooks, TypeScript, Redux Toolkit, RTK Query, and Material UI.",
       "problem": "Four distinct stakeholder roles shared registration, team invitations, filing cycles, and expense reporting workflows requiring clean role isolation and responsive layouts.",
+      "contribution": "Architected frontend from scratch and led a 3-member frontend team delivering multi-role workflows and responsive Material UI screens.",
       "architecture": "Role-aware nested routing, reusable Material UI components and data grids, RTK Query state synchronization, and Keycloak/Microsoft Identity authentication integrations.",
+      "challenges": [
+        "Separating permissions and navigation cleanly across Lobbyist, Employer, Client, and Clerk roles in one shared codebase.",
+        "Designing responsive data grids and filing workflows across desktop, tablet, and mobile viewports."
+      ],
       "highlights": [
         "Developed end-to-end workflows for Lobbyists, Employers, Clients, and Clerks.",
         "Implemented registration, team invitation flows, expense reporting, filing cycles, and public tracking.",
@@ -227,7 +272,11 @@
       "period": "BrightPeers Tenure",
       "summary": "Dedicated UI development for the enterprise Election Management System, crafting consistent, accessible, and responsive application interfaces.",
       "problem": "Complex election administration screens demanded crisp visual hierarchy, predictable form controls, and consistent reusable UI patterns for operations teams.",
+      "contribution": "Dedicated UI Developer focused on responsive layouts, clean controls, and REST API-connected modules (not counted among the 3 independently architected applications).",
       "architecture": "Component-driven React.js and TypeScript UI layer aligned with BrightPeers enterprise design standards and reusable component conventions.",
+      "challenges": [
+        "Maintaining visual consistency across data-dense administrative interfaces while supporting smaller viewports."
+      ],
       "highlights": [
         "Served as Dedicated UI Developer focusing on clean layouts, responsive screens, and interactive controls.",
         "Delivered maintainable UI modules integrated with team REST API workflows."
@@ -238,7 +287,7 @@
         { "label": "Type", "value": "Enterprise" }
       ],
       "tech": ["React.js", "TypeScript", "Reusable UI", "Responsive Design", "REST APIs"],
-      "featured": true,
+      "featured": false,
       "visible": true,
       "visualType": "ems"
     },
@@ -250,9 +299,14 @@
       "status": "Delivered",
       "company": "WebOsmotic Pvt. Ltd.",
       "period": "September 2022 – March 2024",
-      "summary": "Merchant billing and payment operations dashboard built with React.js, JavaScript, Redux Toolkit, RTK Query, Material UI, and Stripe.js — covering invoicing, subscriptions, charges, disputes, payouts, checkout, and tax calculations.",
+      "summary": "Merchant billing and payment operations dashboard covering invoicing, subscriptions, charges, disputes, payouts, checkout, and tax calculations with Stripe.js.",
       "problem": "Businesses needed a unified interface to manage recurring payments, customer invoices, dispute responses, payouts, and regional tax rules without switching tools.",
-      "architecture": "Collaborative React.js and Redux Toolkit application developed in a 10–11 member engineering team integrating Stripe.js and Material UI while mentoring 3–4 interns.",
+      "contribution": "Frontend developer in a 10–11 member engineering team; built payment modules and mentored 3–4 interns through code reviews.",
+      "architecture": "Collaborative React.js and Redux Toolkit application integrating Stripe.js and Material UI with reusable form and grid components.",
+      "challenges": [
+        "Coordinating complex multi-step payment, dispute, and tax states cleanly with Redux Toolkit and RTK Query.",
+        "Keeping checkout and invoicing views responsive across merchant devices."
+      ],
       "highlights": [
         "Delivered invoicing, subscriptions, charges, disputes, payouts, checkout, and tax calculation modules.",
         "Built reusable React components and responsive Material UI interfaces.",
@@ -276,9 +330,14 @@
       "status": "Delivered",
       "company": "WebOsmotic Pvt. Ltd.",
       "period": "September 2022 – March 2024",
-      "summary": "Interactive real-time financial visualization application built with React.js and D3.js supporting line, bar, point-and-figure, and candlestick charts with real-time streaming animations and custom image masking.",
-      "problem": "Off-the-shelf chart libraries lacked custom point-and-figure rendering, smooth live tick updates, and tailored SVG image masking.",
-      "architecture": "Custom D3.js SVG rendering layer paired cleanly with React state lifecycles for responsive scaling and smooth real-time chart updates.",
+      "summary": "Interactive financial visualization app built with React.js and D3.js supporting line, bar, point-and-figure, and candlestick charts with streaming animations and SVG masking.",
+      "problem": "Off-the-shelf chart libraries lacked custom point-and-figure rendering, smooth streaming tick updates, and tailored SVG image masking.",
+      "contribution": "Developed custom D3.js chart rendering modes integrated cleanly inside React state lifecycles.",
+      "architecture": "Custom D3.js SVG rendering layer paired cleanly with React state lifecycles for responsive scaling and smooth updates.",
+      "challenges": [
+        "Balancing React declarative updates with imperative D3.js transitions during frequent chart ticks.",
+        "Implementing custom point-and-figure geometry and SVG image masking cleanly across resize events."
+      ],
       "highlights": [
         "Implemented line, bar, point-and-figure, and candlestick visualizations in D3.js.",
         "Added real-time streaming animations and custom SVG image masking."
@@ -286,7 +345,7 @@
       "metrics": [
         { "label": "Modes", "value": "4 Charts" },
         { "label": "Engine", "value": "D3.js" },
-        { "label": "Stream", "value": "Real-Time" }
+        { "label": "Stream", "value": "Animated" }
       ],
       "tech": ["React.js", "JavaScript", "D3.js", "HTML5", "CSS3", "SVG"],
       "featured": true,
@@ -301,9 +360,13 @@
       "status": "Delivered",
       "company": "Teksun Microsys Pvt. Ltd.",
       "period": "January 2021 – January 2022",
-      "summary": "Software engineering bridging Python desktop applications with Embedded C programming, firmware interfacing, TCP/IP communication, and Raspberry Pi sensor integration.",
+      "summary": "Python desktop telemetry applications paired with Embedded C firmware, TCP/IP communication, and Raspberry Pi sensor integration.",
       "problem": "Hardware deployments required dependable sensor capture over TCP/IP, live desktop telemetry monitoring, and reliable data syncing.",
+      "contribution": "Built Python desktop monitoring tooling and Embedded C firmware interfacing with Raspberry Pi sensors.",
       "architecture": "Raspberry Pi Embedded C firmware interfacing over TCP/IP sockets to a Python desktop application for live sensor monitoring.",
+      "challenges": [
+        "Handling reliable packet framing and sensor reads across TCP/IP links between firmware and desktop UI."
+      ],
       "highlights": [
         "Developed Python desktop applications for live data visualization.",
         "Implemented Embedded C programming, firmware interfacing, TCP/IP communication, and Raspberry Pi sensor integration."
@@ -335,8 +398,8 @@
         "Implemented nested routing, middleware, centralized error handling, RBAC, and responsive UI across desktop, tablet, and mobile.",
         "Led a 3-member frontend team and later assumed sole frontend ownership across all three enterprise applications.",
         "Handled client requirement discussions, technical decisions, change requests, and sprint demonstrations.",
-        "Backend exposure to ASP.NET Core, C#, REST APIs, and SQL Server stored procedures.",
-        "Contributed to shared NPM component libraries and independently developed scan-app-file-generate (TypeScript, Dynamsoft SDK, TWAIN, PDF.js, Web Workers, OffscreenCanvas, IndexedDB), published internally via Jenkins CI/CD to Nexus Repository."
+        "Independently developed scan-app-file-generate (TypeScript, Dynamsoft SDK, TWAIN, PDF.js, Web Workers, OffscreenCanvas, IndexedDB), published internally via Jenkins CI/CD to Nexus Repository.",
+        "Backend exposure to ASP.NET Core, C#, REST APIs, and SQL Server stored procedures."
       ],
       "tech": [
         "React.js",
@@ -348,13 +411,6 @@
         "Keycloak / OIDC",
         "Microsoft Identity",
         "JWT",
-        "Dynamsoft SDK",
-        "TWAIN",
-        "PDF.js",
-        "Web Workers",
-        "OffscreenCanvas",
-        "IndexedDB",
-        "Vite",
         "Jenkins",
         "Nexus Repository",
         "Azure DevOps",
@@ -368,12 +424,11 @@
       "role": "Software Developer",
       "company": "WebOsmotic Pvt. Ltd.",
       "period": "September 2022 – March 2024",
-      "summary": "Developed PAID payment application modules and real-time D3.js financial visualizations in a 10–11 member team while mentoring 3–4 interns.",
+      "summary": "Built merchant payment workflows (PAID) and D3.js financial visualizations in a 10–11 member team while mentoring 3–4 interns.",
       "highlights": [
-        "Worked with React.js, JavaScript, Redux Toolkit, RTK Query, and Material UI across production modules.",
-        "PAID payment application modules: invoicing, subscriptions, charges, disputes, payouts, checkout, and tax calculations.",
-        "D3.js stock chart application featuring line, bar, point-and-figure, and candlestick charts with real-time streaming animations and custom image masking.",
-        "Collaborated in a team of approximately 10–11 members and mentored 3–4 interns."
+        "Delivered PAID modules using React.js, JavaScript, Redux Toolkit, RTK Query, Material UI, and Stripe.js (invoicing, subscriptions, charges, disputes, payouts, checkout, tax).",
+        "Built D3.js stock charts (line, bar, point-and-figure, candlestick) with streaming animations and custom SVG masking.",
+        "Collaborated across a 10–11 member engineering team and mentored 3–4 interns."
       ],
       "tech": [
         "React.js",
@@ -382,9 +437,7 @@
         "RTK Query",
         "Material UI",
         "D3.js",
-        "Stripe.js",
-        "HTML5",
-        "CSS3"
+        "Stripe.js"
       ]
     },
     {
@@ -393,82 +446,87 @@
       "company": "Accio Jobs",
       "period": "January 2022 – August 2022",
       "badge": "Score: 8.5/10",
-      "summary": "Full-time software development training covering modern frontend, backend fundamentals, and Data Structures & Algorithms.",
+      "summary": "Full-time software development training across full-stack fundamentals and DSA (8.5/10).",
       "highlights": [
-        "Full-time software development training in HTML, CSS, JavaScript, React.js, Node.js, Express.js, and DSA.",
-        "Completed training with a score of 8.5/10."
+        "Trained in HTML, CSS, JavaScript, React.js, Node.js, Express.js, and Data Structures & Algorithms."
       ],
-      "tech": ["HTML5", "CSS3", "JavaScript", "React.js", "Node.js", "Express.js", "DSA"]
+      "tech": ["React.js", "JavaScript", "Node.js", "Express.js", "DSA"]
     },
     {
       "id": "teksun",
       "role": "Software Engineer",
       "company": "Teksun Microsys Pvt. Ltd.",
       "period": "January 2021 – January 2022",
-      "summary": "Engineered Python desktop applications and embedded systems interfacing with sensors over TCP/IP.",
+      "summary": "Python desktop telemetry tooling and Embedded C firmware integration.",
       "highlights": [
-        "Python desktop application development.",
-        "Embedded C programming and firmware interfacing.",
-        "TCP/IP communication and Raspberry Pi sensor integration."
+        "Python desktop applications, Embedded C firmware interfacing, TCP/IP communication, and Raspberry Pi sensors."
       ],
       "tech": ["Python", "Embedded C", "TCP/IP", "Raspberry Pi"]
     }
   ],
   "skillCategories": [
     {
-      "id": "frontend",
-      "name": "Frontend & UI",
-      "description": "Core SPA architecture, responsive design systems, and reusable React component libraries.",
+      "id": "core-frontend",
+      "name": "Core Frontend",
+      "description": "Type-safe SPA architecture, semantic markup, and responsive UI foundations.",
       "skills": [
-        { "name": "React.js", "appliedIn": "CFRS, SFI, LDS, EMS, PAID, Stock Chart" },
+        { "name": "React.js", "appliedIn": "Enterprise apps, PAID & Stock Chart" },
         { "name": "TypeScript", "appliedIn": "Enterprise apps & scan-app-file-generate" },
-        { "name": "JavaScript (ES6+)", "appliedIn": "Web applications & DSA" },
-        { "name": "Material UI", "appliedIn": "LDS, SFI, PAID" },
-        { "name": "Bootstrap", "appliedIn": "CFRS enterprise screens" },
-        { "name": "HTML5 & CSS3", "appliedIn": "Responsive cross-device UI" },
-        { "name": "D3.js", "appliedIn": "Real-time Stock Chart application" }
+        { "name": "JavaScript", "appliedIn": "Production web apps & DSA" },
+        { "name": "HTML5", "appliedIn": "Semantic & accessible layouts" },
+        { "name": "CSS3", "appliedIn": "Responsive cross-device styling" }
       ]
     },
     {
-      "id": "state",
-      "name": "State & API Integration",
-      "description": "Predictable client state, normalized API caching, and complex business workflows.",
+      "id": "state-api",
+      "name": "State and API Integration",
+      "description": "Predictable client state, API caching, and validated multi-step forms.",
       "skills": [
-        { "name": "Redux Toolkit", "appliedIn": "CFRS, SFI, LDS, PAID" },
-        { "name": "RTK Query", "appliedIn": "Enterprise REST API caching" },
-        { "name": "Redux", "appliedIn": "WebOsmotic applications" },
-        { "name": "REST API Integration", "appliedIn": "Enterprise apps & Swagger validation" },
-        { "name": "React Hook Form & Yup", "appliedIn": "Multi-schedule & bulk import forms" }
+        { "name": "Redux Toolkit", "appliedIn": "Enterprise apps & PAID" },
+        { "name": "RTK Query", "appliedIn": "REST API caching & invalidation" },
+        { "name": "REST API Integration", "appliedIn": "Enterprise portals & Swagger checks" },
+        { "name": "React Hook Form", "appliedIn": "Multi-schedule & bulk forms" },
+        { "name": "Yup", "appliedIn": "Schema-driven form validation" }
+      ]
+    },
+    {
+      "id": "ui-viz",
+      "name": "UI and Visualization",
+      "description": "Component design systems and interactive data visualization engines.",
+      "skills": [
+        { "name": "Material UI", "appliedIn": "Enterprise disclosure apps & PAID" },
+        { "name": "Bootstrap", "appliedIn": "Enterprise compliance application" },
+        { "name": "D3.js", "appliedIn": "Custom stock chart visualizations" },
+        { "name": "ECharts", "appliedIn": "Data visualization & charting" }
       ]
     },
     {
       "id": "document",
-      "name": "Document Processing & Libraries",
-      "description": "Browser-based scanning, background worker pipelines, and internal NPM library development.",
+      "name": "Document Processing",
+      "description": "Browser-based scanning pipelines, background workers, and internal NPM library development.",
       "skills": [
         { "name": "Dynamsoft SDK", "appliedIn": "scan-app-file-generate" },
-        { "name": "TWAIN", "appliedIn": "Document scanning workflows" },
-        { "name": "PDF.js (pdfjs-dist)", "appliedIn": "PDF rendering & PDF-to-image" },
+        { "name": "TWAIN", "appliedIn": "Physical scanner capture workflows" },
+        { "name": "PDF.js", "appliedIn": "PDF rendering & PDF-to-image" },
         { "name": "Web Workers", "appliedIn": "Non-blocking batch processing" },
         { "name": "OffscreenCanvas", "appliedIn": "Background frame rendering" },
-        { "name": "PDF & PNG Generation", "appliedIn": "Batch export & preview reordering" },
-        { "name": "IndexedDB", "appliedIn": "Client-side batch scan storage" }
+        { "name": "IndexedDB", "appliedIn": "Batch scan storage & reordering" }
       ]
     },
     {
       "id": "auth",
-      "name": "Auth & Security",
+      "name": "Authentication",
       "description": "Enterprise identity federation, SSO flows, and role-based frontend access.",
       "skills": [
         { "name": "JWT", "appliedIn": "Token auth & route guards" },
         { "name": "Microsoft Identity", "appliedIn": "Enterprise portal RBAC" },
         { "name": "Keycloak", "appliedIn": "Enterprise SSO integration" },
-        { "name": "OpenID Connect (OIDC)", "appliedIn": "Identity ecosystem flows" }
+        { "name": "OpenID Connect", "appliedIn": "Identity ecosystem flows" }
       ]
     },
     {
-      "id": "backend-db",
-      "name": "Backend & Database",
+      "id": "backend",
+      "name": "Backend Exposure",
       "description": "Hands-on backend collaboration, relational queries, and full-stack fundamentals.",
       "skills": [
         { "name": "ASP.NET Core", "appliedIn": "Enterprise API collaboration" },
@@ -479,16 +537,17 @@
       ]
     },
     {
-      "id": "tools",
-      "name": "Build, CI/CD & Tools",
-      "description": "Modern bundling, internal NPM publishing, sprint delivery, and version control.",
+      "id": "build-tools",
+      "name": "Build and Tools",
+      "description": "Modern bundling, internal package publishing, sprint delivery, and version control.",
       "skills": [
-        { "name": "Vite (App & Lib Build)", "appliedIn": "scan-app-file-generate & web apps" },
-        { "name": "NPM & Nexus Repository", "appliedIn": "Internal package publishing" },
-        { "name": "Git & GitHub", "appliedIn": "Code reviews & version control" },
+        { "name": "Vite", "appliedIn": "App & library builds" },
+        { "name": "NPM", "appliedIn": "Internal package management" },
+        { "name": "Nexus Repository", "appliedIn": "Private internal package registry" },
         { "name": "Jenkins", "appliedIn": "CI/CD build & release pipelines" },
         { "name": "Azure DevOps", "appliedIn": "Tickets, sprints & delivery" },
-        { "name": "Docker", "appliedIn": "Containerized development exposure" }
+        { "name": "Git", "appliedIn": "Code reviews & version control" },
+        { "name": "Docker (Basic)", "appliedIn": "Containerized dev exposure" }
       ]
     }
   ],
@@ -512,9 +571,7 @@
       "AdverGrow",
       "react-typescript",
       "innextrix-task",
-      "namaste-react",
       "mern-proj1",
-      "node_tutorial",
       "solvativeTask"
     ],
     "hiddenRepoNames": [

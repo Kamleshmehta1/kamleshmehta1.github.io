@@ -31,7 +31,7 @@ export const SkillsSection: React.FC = () => {
             onClick={() => setSelectedId('all')}
             className={`rounded-lg px-3.5 py-1.5 text-xs font-medium transition ${
               selectedId === 'all'
-                ? 'bg-accent text-white'
+                ? 'bg-accent text-white dark:text-zinc-950'
                 : 'border border-line bg-surface text-muted hover:border-accent/45 hover:text-ink'
             }`}
           >
@@ -44,7 +44,7 @@ export const SkillsSection: React.FC = () => {
               onClick={() => setSelectedId(cat.id)}
               className={`rounded-lg px-3.5 py-1.5 text-xs font-medium transition ${
                 selectedId === cat.id
-                  ? 'bg-accent text-white'
+                  ? 'bg-accent text-white dark:text-zinc-950'
                   : 'border border-line bg-surface text-muted hover:border-accent/45 hover:text-ink'
               }`}
             >

@@ -5,18 +5,26 @@ export const ProjectPreview: React.FC<{
   type: ProjectVisualType;
   imageUrl?: string;
   alt?: string;
-}> = ({ type, imageUrl, alt = 'Project preview' }) => {
+  caption?: string;
+}> = ({ type, imageUrl, alt = 'Project preview', caption }) => {
   if (imageUrl) {
     return (
-      <div className="h-40 w-full overflow-hidden rounded-xl border border-line bg-canvas">
-        <img
-          src={imageUrl}
-          alt={alt}
-          loading="lazy"
-          decoding="async"
-          className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
-        />
-      </div>
+      <figure className="overflow-hidden rounded-xl border border-line bg-canvas">
+        <div className="h-40 w-full overflow-hidden">
+          <img
+            src={imageUrl}
+            alt={alt}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+        </div>
+        {caption && (
+          <figcaption className="border-t border-line px-3 py-1.5 font-mono text-[10px] text-muted">
+            {caption}
+          </figcaption>
+        )}
+      </figure>
     );
   }
 

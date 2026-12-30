@@ -16,7 +16,7 @@ export const OpenSourceSection: React.FC = () => {
   const [language, setLanguage] = useState('All');
   const [search, setSearch] = useState('');
   const [sortBy, setSortBy] = useState<SortKey>('pushed');
-  const [limit, setLimit] = useState(9);
+  const [limit, setLimit] = useState(8);
 
   const nonForkRepos = useMemo(
     () => githubRepos.filter((repo) => !repo.fork && !repo.archived),
@@ -89,10 +89,10 @@ export const OpenSourceSection: React.FC = () => {
                     type="button"
                     onClick={() => {
                       setCuratedOnly(true);
-                      setLimit(9);
+                      setLimit(8);
                     }}
                     className={`rounded-md px-3 py-1.5 text-xs font-medium transition ${
-                      curatedOnly ? 'bg-accent text-white' : 'text-muted hover:text-ink'
+                      curatedOnly ? 'bg-accent text-white dark:text-zinc-950' : 'text-muted hover:text-ink'
                     }`}
                   >
                     Curated
@@ -104,7 +104,7 @@ export const OpenSourceSection: React.FC = () => {
                       setLimit(15);
                     }}
                     className={`rounded-md px-3 py-1.5 text-xs font-medium transition ${
-                      !curatedOnly ? 'bg-accent text-white' : 'text-muted hover:text-ink'
+                      !curatedOnly ? 'bg-accent text-white dark:text-zinc-950' : 'text-muted hover:text-ink'
                     }`}
                   >
                     All ({nonForkRepos.length})
@@ -159,55 +159,76 @@ export const OpenSourceSection: React.FC = () => {
 
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {visible.map((repo) => (
-            <a
+            <SpotlightCard
               key={repo.id}
-              href={repo.html_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-2xl"
+              className="group flex h-full flex-col justify-between p-5 hover:-translate-y-0.5"
             >
-              <SpotlightCard className="group flex h-full flex-col justify-between p-5 hover:-translate-y-0.5">
-                <div>
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex min-w-0 items-center gap-2">
-                      <Github className="h-4 w-4 shrink-0 text-accent" />
-                      <h3 className="truncate font-display text-base font-semibold text-ink transition-colors group-hover:text-accent">
-                        {prettifyRepoName(repo.name)}
-                      </h3>
-                    </div>
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
+              <div>
+                <div className="flex items-start justify-between gap-2">
+                  <a
+                    href={repo.html_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex min-w-0 items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+                  >
+                    <Github className="h-4 w-4 shrink-0 text-accent" />
+                    <h3 className="truncate font-display text-base font-semibold text-ink transition-colors group-hover:text-accent">
+                      {prettifyRepoName(repo.name)}
+                    </h3>
+                  </a>
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    {repo.homepage && /^https?:\/\//i.test(repo.homepage) && (
+                      <a
+                        href={repo.homepage}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Live demo for ${repo.name}`}
+                        className="rounded-md border border-accent/35 bg-accent/10 px-2 py-0.5 font-mono text-[10px] font-medium text-accent transition hover:bg-accent/20"
+                      >
+                        Demo
+                      </a>
+                    )}
+                    <a
+                      href={repo.html_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View ${repo.name} on GitHub`}
+                      className="text-muted transition hover:text-accent"
+                    >
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
                   </div>
-                  <p className="mt-0.5 truncate font-mono text-[10px] text-muted">{repo.name}</p>
-                  <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-muted">
-                    {repo.description || `Public ${repo.language || 'code'} repository on GitHub.`}
-                  </p>
                 </div>
+                <p className="mt-0.5 truncate font-mono text-[10px] text-muted">{repo.name}</p>
+                <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-muted">
+                  {repo.description || `Public ${repo.language || 'code'} repository on GitHub.`}
+                </p>
+              </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-line pt-3 font-mono text-[10px] text-muted">
-                  <span className="inline-flex items-center gap-1.5">
-                    <span
-                      className="h-2 w-2 rounded-full"
-                      style={{
-                        backgroundColor:
-                          (repo.language && LANGUAGE_COLORS[repo.language]) || '#10b981',
-                      }}
-                    />
-                    {repo.language || 'Code'}
+              <div className="mt-4 flex items-center justify-between border-t border-line pt-3 font-mono text-[10px] text-muted">
+                <span className="inline-flex items-center gap-1.5">
+                  <span
+                    className="h-2 w-2 rounded-full"
+                    style={{
+                      backgroundColor:
+                        (repo.language && LANGUAGE_COLORS[repo.language]) || '#10b981',
+                    }}
+                  />
+                  {repo.language || 'Code'}
+                </span>
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex items-center gap-1">
+                    <Star className="h-3 w-3" />
+                    {repo.stargazers_count}
                   </span>
-                  <div className="flex items-center gap-3">
-                    <span className="inline-flex items-center gap-1">
-                      <Star className="h-3 w-3" />
-                      {repo.stargazers_count}
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <GitFork className="h-3 w-3" />
-                      {repo.forks_count}
-                    </span>
-                    <span>{formatShortDate(repo.pushed_at)}</span>
-                  </div>
+                  <span className="inline-flex items-center gap-1">
+                    <GitFork className="h-3 w-3" />
+                    {repo.forks_count}
+                  </span>
+                  <span>{formatShortDate(repo.pushed_at)}</span>
                 </div>
-              </SpotlightCard>
-            </a>
+              </div>
+            </SpotlightCard>
           ))}
         </div>
 
