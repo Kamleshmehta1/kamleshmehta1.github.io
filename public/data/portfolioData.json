@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 7,
+  "schemaVersion": 8,
   "lastUpdated": "2026-12-30",
   "profile": {
     "name": "Kamlesh Mehta",
@@ -48,7 +48,7 @@
     "linkedinUrl": "https://www.linkedin.com/in/kamlesh-mehta-70b431130/",
     "leetcodeUrl": "https://leetcode.com/u/kamleshm1999/",
     "leetcodeRepoUrl": "https://github.com/Kamleshmehta1/neetcode-submissions",
-    "leetcodeSolved": "115+",
+    "leetcodeSolved": "125+",
     "avatarUrl": "https://avatars.githubusercontent.com/u/81505652?v=4",
     "resumePdfUrl": "",
     "apiBaseUrl": "https://kamlesh-portfolio-api.onrender.com",
@@ -89,7 +89,7 @@
     },
     {
       "id": "dsa",
-      "value": "115+",
+      "value": "125+",
       "label": "LeetCode Problems Solved",
       "detail": "Consistent DSA & problem-solving practice"
     }
@@ -146,18 +146,18 @@
       "status": "Published",
       "company": "BrightPeers Technology Solutions Pvt. Ltd.",
       "period": "2024 – Present",
-      "summary": "Independently developed an internal TypeScript-based scanning library using Dynamsoft SDK and TWAIN, supporting document scanning and PDF/image generation workflows. Published internally to Nexus Repository.",
-      "problem": "Multiple enterprise compliance apps needed physical scanner capture, batch preview reordering, PDF-to-image rendering, and resilient offline storage without duplicating vendor integration logic in every repository.",
+      "summary": "Independently developed an internal TypeScript-based scanning library using Dynamsoft SDK and TWAIN, supporting barcode scanning, PNG/JPG-to-PDF conversion, Blob/PDF generation, printing, and IndexedDB persistence. Published internally to Nexus Repository.",
+      "problem": "Multiple enterprise compliance apps needed physical scanner capture, barcode scanning, PNG/JPG-to-PDF conversion, printing, batch preview reordering, and resilient offline storage without duplicating vendor integration logic in every repository.",
       "contribution": "Independently designed, built, versioned, and published the internal TypeScript NPM package consumed across enterprise apps.",
-      "architecture": "Bundled with Vite library build configuration as a versioned internal NPM package. Uses Web Workers and OffscreenCanvas for background rendering, IndexedDB for batch scan storage and preview reordering, and Jenkins CI/CD for publishing internally to Nexus Repository.",
+      "architecture": "Bundled with Vite library build configuration as a versioned internal NPM package. Integrates Dynamsoft SDK and TWAIN with barcode scanning, PDF.js, Web Workers, OffscreenCanvas, Blob/PDF generation, printing, IndexedDB batch scan persistence, and Jenkins CI/CD publishing internally to Nexus Repository.",
       "challenges": [
-        "Preventing main-thread UI freezes during large batch PDF rendering and image conversions by offloading work to Web Workers and OffscreenCanvas.",
+        "Preventing main-thread UI freezes during large batch PDF rendering and PNG/JPG-to-PDF conversions by offloading work to Web Workers and OffscreenCanvas.",
         "Preserving batch scan state, ordering, and preview reordering reliably inside IndexedDB across sessions.",
         "Packaging a clean Vite library build compatible with multiple host enterprise apps through internal Nexus versioning."
       ],
       "highlights": [
-        "Integrated Dynamsoft SDK and TWAIN for browser-based physical document scanning workflows.",
-        "Built PDF and PNG generation, PDF.js (pdfjs-dist) rendering, and PDF-to-image conversion.",
+        "Integrated Dynamsoft SDK and TWAIN for browser-based physical document and barcode scanning workflows.",
+        "Built PNG/JPG-to-PDF conversion, Blob/PDF generation, printing, PDF.js (pdfjs-dist) rendering, and PDF-to-image conversion.",
         "Used Web Workers and OffscreenCanvas so the UI stays responsive during large batch renders.",
         "Implemented IndexedDB storage with batch scan management, image ordering, and preview reordering.",
         "Configured Vite library builds, semantic versioning, and internal publishing to Nexus Repository via Jenkins."
@@ -395,11 +395,11 @@
       "highlights": [
         "Frontend architecture and development from scratch across three enterprise compliance applications (Bootstrap and Material UI) using React.js, TypeScript, Redux Toolkit, and RTK Query.",
         "Scaled one enterprise application to 70+ screens and 85 routes, delivering 31 unique custom React hooks (27 shared/reusable) and approximately 100 reusable components.",
-        "Implemented nested routing, middleware, centralized error handling, RBAC, and responsive UI across desktop, tablet, and mobile.",
+        "Implemented nested routing, middleware, centralized error handling, JWT/Microsoft Identity RBAC, multi-step forms (React Hook Form, Yup), dynamic data grids, interactive charts, and responsive UIs across web, Android, iOS, and macOS.",
         "Led a 3-member frontend team and later assumed sole frontend ownership across all three enterprise applications.",
         "Handled client requirement discussions, technical decisions, change requests, and sprint demonstrations.",
-        "Independently developed scan-app-file-generate (TypeScript, Dynamsoft SDK, TWAIN, PDF.js, Web Workers, OffscreenCanvas, IndexedDB), published internally via Jenkins CI/CD to Nexus Repository.",
-        "Backend exposure to ASP.NET Core, C#, REST APIs, and SQL Server stored procedures."
+        "Independently developed scan-app-file-generate (TypeScript, Dynamsoft SDK, TWAIN, barcode scanning, PNG/JPG-to-PDF conversion, Blob/PDF generation, printing, IndexedDB), published internally via Jenkins CI/CD to Nexus Repository.",
+        "Partnered on ASP.NET Core REST APIs, C# endpoints, and SQL Server stored procedures, validating API contracts through Swagger."
       ],
       "tech": [
         "React.js",
@@ -473,6 +473,7 @@
         { "name": "React.js", "appliedIn": "Enterprise apps, PAID & Stock Chart" },
         { "name": "TypeScript", "appliedIn": "Enterprise apps & scan-app-file-generate" },
         { "name": "JavaScript", "appliedIn": "Production web apps & DSA" },
+        { "name": "React Router", "appliedIn": "Nested routing & RBAC across 85 routes" },
         { "name": "HTML5", "appliedIn": "Semantic & accessible layouts" },
         { "name": "CSS3", "appliedIn": "Responsive cross-device styling" }
       ]
@@ -547,6 +548,7 @@
         { "name": "Jenkins", "appliedIn": "CI/CD build & release pipelines" },
         { "name": "Azure DevOps", "appliedIn": "Tickets, sprints & delivery" },
         { "name": "Git", "appliedIn": "Code reviews & version control" },
+        { "name": "Swagger", "appliedIn": "API contract validation with backend" },
         { "name": "Docker (Basic)", "appliedIn": "Containerized dev exposure" }
       ]
     }

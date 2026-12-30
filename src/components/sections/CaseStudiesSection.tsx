@@ -80,7 +80,7 @@ const CASE_STUDIES: CaseStudy[] = [
       },
       {
         heading: 'Processing Pipeline & Architecture',
-        body: 'Integrates Dynamsoft SDK and TWAIN for document capture alongside PDF.js (pdfjs-dist) for rendering and PDF-to-image conversion. Heavy image and PDF processing runs in Web Workers with OffscreenCanvas so the browser UI remains responsive during batch operations.',
+        body: 'Integrates Dynamsoft SDK and TWAIN for physical document and barcode capture, PNG/JPG-to-PDF conversion, Blob/PDF generation, printing, and PDF.js rendering. Heavy image and PDF processing runs in Web Workers with OffscreenCanvas so the browser UI remains responsive during batch operations.',
       },
       {
         heading: 'Storage, Packaging & Delivery',
