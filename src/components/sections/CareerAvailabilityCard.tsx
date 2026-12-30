@@ -76,7 +76,7 @@ export const CareerAvailabilityCard: React.FC<CareerAvailabilityCardProps> = ({
       </div>
 
       {availability.status !== 'not_looking' && (
-        <div className={`mt-4 grid gap-3 border-t border-line pt-4 ${compactPreview ? 'grid-cols-1' : 'sm:grid-cols-2'}`}>
+        <div className={`mt-4 grid gap-3 border-t border-line pt-4 ${compactPreview ? 'grid-cols-1' : 'grid-cols-2'}`}>
           <div>
             <p className="font-mono text-[10px] uppercase tracking-wider text-muted">
               Preferred Roles
@@ -126,13 +126,13 @@ export const CareerAvailabilityCard: React.FC<CareerAvailabilityCardProps> = ({
 
       {meta.ctaLabel && !compactPreview && (
         <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-line pt-4">
-          <Button variant="accent-outline" onClick={handleConnect} className="text-xs">
+          <Button variant="accent-outline" onClick={handleConnect} className="min-h-[42px] text-xs sm:min-h-0">
             {meta.ctaLabel}
             <ArrowRight className="h-3.5 w-3.5" />
           </Button>
           <a
             href={`mailto:${data.profile.email}`}
-            className="font-mono text-[11px] text-muted transition hover:text-accent"
+            className="inline-flex min-h-[36px] items-center font-mono text-[11px] text-muted transition hover:text-accent sm:min-h-0"
           >
             {data.profile.email}
           </a>

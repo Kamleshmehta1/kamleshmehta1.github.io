@@ -64,7 +64,7 @@ export const Modal: React.FC<ModalProps> = ({
           type="button"
           onClick={onClose}
           aria-label="Close dialog"
-          className="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-elevated text-muted transition hover:text-ink"
+          className="absolute right-3.5 top-3.5 z-10 flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-elevated text-muted transition hover:text-ink sm:right-4 sm:top-4 sm:h-8 sm:w-8 sm:rounded-lg"
         >
           <X className="h-4 w-4" />
         </button>
@@ -72,18 +72,18 @@ export const Modal: React.FC<ModalProps> = ({
         {isStructured ? (
           <>
             {header && (
-              <div className="shrink-0 border-b border-line bg-surface px-5 pb-4 pt-5 sm:px-7 sm:pt-6">
+              <div className="shrink-0 border-b border-line bg-surface px-4 pb-3 pt-4 sm:px-7 sm:pb-4 sm:pt-6">
                 {header}
               </div>
             )}
             <div
               ref={bodyRef}
-              className="touch-scroll min-h-0 flex-1 overflow-y-auto px-5 py-5 sm:px-7"
+              className="touch-scroll min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-7 sm:py-5"
             >
               {children}
             </div>
             {footer && (
-              <div className="safe-bottom shrink-0 border-t border-line bg-surface px-5 pt-3.5 sm:px-7">
+              <div className="safe-bottom shrink-0 border-t border-line bg-surface px-4 pt-3 sm:px-7 sm:pt-3.5">
                 {footer}
               </div>
             )}

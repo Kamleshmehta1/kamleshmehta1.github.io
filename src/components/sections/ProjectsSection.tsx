@@ -46,7 +46,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
   }, [data.projects, category, query]);
 
   return (
-    <section id="projects" className="py-16 lg:py-24">
+    <section id="projects" className="py-12 sm:py-16 lg:py-24">
       <div className="shell">
         <Reveal>
           <SectionHeading
@@ -64,7 +64,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                 key={cat}
                 type="button"
                 onClick={() => setCategory(cat)}
-                className={`rounded-lg px-3.5 py-1.5 text-xs font-medium transition ${
+                className={`min-h-[40px] rounded-lg px-3.5 py-2 text-xs font-medium transition sm:min-h-0 sm:py-1.5 ${
                   category === cat
                     ? 'bg-accent text-white dark:text-zinc-950'
                     : 'border border-line bg-surface text-muted hover:border-accent/45 hover:text-ink'
@@ -82,7 +82,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search React, D3, Stripe..."
-              className="w-full rounded-xl border border-line bg-surface py-2 pl-9 pr-3 text-xs text-ink placeholder:text-muted focus:border-accent/60 focus:outline-none"
+              className="min-h-[42px] w-full rounded-xl border border-line bg-surface py-2.5 pl-9 pr-3 text-xs text-ink placeholder:text-muted focus:border-accent/60 focus:outline-none sm:min-h-0 sm:py-2"
             />
           </div>
         </div>
@@ -125,24 +125,27 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                   alt={project.title}
                   caption={project.previewCaption}
                 />
-                {!project.previewImageUrl && (
-                  <p className="mt-1.5 font-mono text-[9px] uppercase tracking-wider text-muted/80">
-                    Technical illustration
-                  </p>
-                )}
 
                 <div className="mt-4 flex flex-1 flex-col">
-                  <div className="mb-2.5 flex items-center justify-between gap-2">
-                    <Badge variant="accent">{project.category}</Badge>
-                    <Badge variant="outline">{project.status}</Badge>
+                  <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5">
+                      <Badge variant="accent">{project.category}</Badge>
+                      <Badge variant="outline">{project.status}</Badge>
+                    </div>
+                    {!project.previewImageUrl && (
+                      <span className="font-mono text-[10px] text-muted/80">Illustration</span>
+                    )}
                   </div>
 
                   <h3 className="font-display text-lg font-bold leading-snug text-ink transition-colors group-hover:text-accent sm:text-xl">
                     {project.title}
                   </h3>
-                  <p className="mt-1 flex items-center gap-1.5 font-mono text-[11px] text-muted">
-                    <Building2 className="h-3.5 w-3.5" />
-                    {project.company} · {project.period}
+                  <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11px] text-muted">
+                    <span className="inline-flex min-w-0 items-center gap-1.5">
+                      <Building2 className="h-3.5 w-3.5 shrink-0" />
+                      <span className="truncate">{project.company}</span>
+                    </span>
+                    <span className="whitespace-nowrap text-ink/70">{project.period}</span>
                   </p>
                   <p className="mt-2.5 line-clamp-3 flex-1 text-sm leading-relaxed text-muted">
                     {project.summary}
@@ -152,19 +155,19 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                     {project.tech.slice(0, 5).map((item) => (
                       <span
                         key={item}
-                        className="rounded-md bg-elevated px-2 py-0.5 font-mono text-[10px] text-ink/85"
+                        className="rounded-md border border-line/70 bg-elevated px-2.5 py-1 font-mono text-[11px] text-ink/90 sm:px-2 sm:py-0.5 sm:text-[10px]"
                       >
                         {item}
                       </span>
                     ))}
                     {project.tech.length > 5 && (
-                      <span className="rounded-md bg-elevated px-2 py-0.5 font-mono text-[10px] text-muted">
+                      <span className="rounded-md bg-elevated px-2.5 py-1 font-mono text-[11px] text-muted sm:px-2 sm:py-0.5 sm:text-[10px]">
                         +{project.tech.length - 5}
                       </span>
                     )}
                   </div>
 
-                  <div className="mt-4 flex items-center justify-between border-t border-line pt-3 text-xs font-semibold text-accent">
+                  <div className="mt-4 flex min-h-[36px] items-center justify-between border-t border-line pt-3 text-xs font-semibold text-accent">
                     <span>Read Case Study</span>
                     <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </div>

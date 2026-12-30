@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   ArrowDownRight,
   Check,
@@ -58,22 +58,10 @@ export const HeroSection: React.FC = () => {
   const availability = getCareerAvailability(profile);
   const statusMeta = getStatusMeta(availability.status);
   const localTime = useLocalClock(profile.timezone);
+  const shortCity = profile.location.split(',')[0].trim();
 
-  const [roleIdx, setRoleIdx] = useState(0);
   const [copied, setCopied] = useState(false);
   const [activeTab, setActiveTab] = useState('scale');
-
-  useEffect(() => {
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-    const roles = profile.rotatingRoles.length ? profile.rotatingRoles : [profile.role];
-    const id = window.setInterval(() => {
-      setRoleIdx((prev) => (prev + 1) % roles.length);
-    }, 3200);
-    return () => window.clearInterval(id);
-  }, [profile.rotatingRoles, profile.role]);
 
   const topLanguages = useMemo(() => {
     const counts: Record<string, number> = {};
@@ -112,41 +100,71 @@ export const HeroSection: React.FC = () => {
     }
   };
 
-  const activeRole =
-    profile.rotatingRoles[roleIdx % Math.max(profile.rotatingRoles.length, 1)] ||
-    profile.role;
-
   const snippet = SNAPSHOT_TABS.find((t) => t.id === activeTab) || SNAPSHOT_TABS[0];
 
   return (
-    <section id="hero" className="relative pb-16 pt-24 sm:pb-20 sm:pt-28 lg:pb-24">
+    <section id="hero" className="relative pb-12 pt-20 sm:pb-20 sm:pt-28 lg:pb-24">
       <div className="pointer-events-none absolute inset-0 grid-backdrop opacity-60 [mask-image:radial-gradient(ellipse_at_top,black_25%,transparent_75%)]" />
       <div className="pointer-events-none absolute left-1/4 top-0 h-[360px] w-[620px] -translate-x-1/2 rounded-full bg-accent/10 blur-[130px]" />
 
       <div className="shell relative">
         <div className="grid gap-4 lg:grid-cols-12 lg:gap-5">
-          <SpotlightCard className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-8 lg:p-10">
+          <SpotlightCard className="flex flex-col justify-between p-5 sm:p-8 lg:col-span-8 lg:p-10">
             <div>
-              <div className="flex flex-wrap items-center gap-3">
-                {availability.visible && (
+              <div className="mb-5 flex flex-col gap-2 border-b border-line/80 pb-4 sm:mb-6 sm:flex-row sm:items-center sm:justify-between">
+                {availability.visible ? (
                   <button
                     type="button"
                     onClick={() =>
                       document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
                     }
-                    className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] font-medium transition hover:brightness-110 ${statusMeta.pillClass}`}
+                    className="group inline-flex min-h-[36px] flex-wrap items-center gap-x-2 gap-y-1 text-left transition hover:text-accent sm:min-h-0"
                   >
-                    <span className={`h-2 w-2 rounded-full ${statusMeta.dotClass}`} />
-                    {statusMeta.label}
+                    <span className="relative flex h-2.5 w-2.5 shrink-0">
+                      {availability.status === 'actively_looking' && (
+                        <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 motion-safe:animate-ping" />
+                      )}
+                      <span
+                        className={`relative inline-flex h-2.5 w-2.5 rounded-full ${statusMeta.dotClass}`}
+                      />
+                    </span>
+                    <span className="font-mono text-xs font-semibold text-ink transition group-hover:text-accent">
+                      {statusMeta.label}
+                    </span>
+                    {availability.status !== 'not_looking' && (
+                      <span className="font-mono text-[11px] text-muted">
+                        · {availability.employmentTypes[0] || 'Full-time'} ·{' '}
+                        {availability.preferredLocations[0] || 'India'}
+                      </span>
+                    )}
                   </button>
+                ) : (
+                  <span />
                 )}
+
+                <div className="flex items-center gap-2 font-mono text-[11px] text-muted">
+                  <MapPin className="h-3.5 w-3.5 shrink-0 text-accent" />
+                  <span>{shortCity}</span>
+                  <span className="opacity-40" aria-hidden="true">/</span>
+                  <Clock className="h-3.5 w-3.5 shrink-0 text-accent" />
+                  <span className="tabular-nums">{localTime || 'IST'}</span>
+                </div>
               </div>
 
-              <p className="mt-4 font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent">
-                {profile.role}
-              </p>
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-accent sm:text-xs">
+                {profile.role.split('|').map((part, idx) => (
+                  <React.Fragment key={part.trim()}>
+                    {idx > 0 && (
+                      <span className="opacity-40" aria-hidden="true">
+                        /
+                      </span>
+                    )}
+                    <span className="whitespace-nowrap">{part.trim()}</span>
+                  </React.Fragment>
+                ))}
+              </div>
 
-              <h1 className="mt-2 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl xl:text-[4rem] xl:leading-[1.03]">
+              <h1 className="mt-2.5 [text-wrap:balance] font-display text-[2.05rem] font-bold leading-[1.08] tracking-tight text-ink sm:mt-3 sm:text-5xl xl:text-[4rem] xl:leading-[1.03]">
                 {profile.name} builds{' '}
                 <span className="font-serif text-[1.1em] font-normal italic text-accent">
                   resilient
@@ -154,34 +172,31 @@ export const HeroSection: React.FC = () => {
                 web systems.
               </h1>
 
-              <p className="mt-5 max-w-4xl text-sm leading-relaxed text-muted sm:text-base lg:text-[17px]">
+              <p className="mt-4 max-w-4xl text-[15px] leading-relaxed text-muted sm:mt-5 sm:text-base lg:text-[17px]">
                 {profile.summary}
               </p>
 
-              <p className="mt-3 font-mono text-[11px] text-ink/75">
-                Focus: <span className="text-accent">{activeRole}</span>
-              </p>
-
-              <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-muted">
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-accent" />
-                  {profile.location}
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Clock className="h-3.5 w-3.5 text-accent" />
-                  {localTime || 'IST'}
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Code2 className="h-3.5 w-3.5 text-accent" />
-                  {profile.tagline}
-                </span>
+              <div className="mt-4 flex flex-wrap gap-1.5 sm:mt-5">
+                {profile.tagline
+                  .split('•')
+                  .map((item) => item.trim())
+                  .filter(Boolean)
+                  .map((skill) => (
+                    <span
+                      key={skill}
+                      className="whitespace-nowrap rounded-md border border-line bg-canvas px-2.5 py-1 font-mono text-[11px] text-ink/85"
+                    >
+                      {skill}
+                    </span>
+                  ))}
               </div>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
-              <div className="flex flex-wrap items-center gap-2.5">
+            <div className="mt-6 flex flex-col gap-3 border-t border-line pt-5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4 sm:pt-6">
+              <div className="grid grid-cols-1 gap-2.5 sm:flex sm:flex-wrap sm:items-center">
                 <Button
                   variant="primary"
+                  className="min-h-[44px] w-full sm:min-h-0 sm:w-auto"
                   onClick={() =>
                     document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })
                   }
@@ -189,69 +204,88 @@ export const HeroSection: React.FC = () => {
                   View Projects
                   <ArrowDownRight className="h-4 w-4" />
                 </Button>
-                <Button variant="secondary" onClick={handleResume}>
-                  <FileText className="h-4 w-4 text-accent" />
-                  {profile.resumePdfUrl ? 'Download Resume' : 'Print / Save Resume'}
-                </Button>
-                <Button
-                  variant="accent-outline"
-                  onClick={() => {
-                    const input = document.getElementById('c-name');
-                    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-                    if (input) window.setTimeout(() => input.focus(), 450);
-                  }}
+                <div className="grid grid-cols-1 gap-2.5 min-[440px]:grid-cols-2 sm:contents">
+                  <Button
+                    variant="secondary"
+                    className="min-h-[44px] w-full px-3.5 text-sm sm:min-h-0 sm:w-auto sm:px-4"
+                    onClick={handleResume}
+                  >
+                    <FileText className="h-4 w-4 shrink-0 text-accent" />
+                    <span>{profile.resumePdfUrl ? 'Download Resume' : 'Print Resume'}</span>
+                  </Button>
+                  <Button
+                    variant="accent-outline"
+                    className="min-h-[44px] w-full px-3.5 text-sm sm:min-h-0 sm:w-auto sm:px-4"
+                    onClick={() => {
+                      const input = document.getElementById('c-name');
+                      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                      if (input) window.setTimeout(() => input.focus(), 450);
+                    }}
+                  >
+                    <Mail className="h-4 w-4 shrink-0" />
+                    <span>Let&apos;s Connect</span>
+                  </Button>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="flex min-h-[42px] w-full items-center justify-between gap-2 rounded-xl border border-line bg-canvas/80 px-3.5 py-2 font-mono text-xs text-muted transition hover:border-accent/45 hover:text-ink sm:min-h-0 sm:w-auto sm:justify-start sm:border-transparent sm:bg-transparent sm:px-2"
                 >
-                  <Mail className="h-4 w-4" />
-                  Let&apos;s Connect
-                </Button>
-                <Button variant="ghost" onClick={handleCopyEmail} className="max-w-full font-mono text-xs">
-                  {copied ? (
-                    <>
-                      <Check className="h-4 w-4 shrink-0 text-accent" />
-                      Copied
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-4 w-4 shrink-0" />
-                      <span className="truncate">{profile.email}</span>
-                    </>
-                  )}
-                </Button>
+                  <span className="inline-flex min-w-0 items-center gap-2">
+                    <Mail className="h-3.5 w-3.5 shrink-0 text-accent sm:hidden" />
+                    <span className="truncate text-ink/90 sm:text-muted">{profile.email}</span>
+                  </span>
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-line bg-elevated px-2 py-0.5 text-[10px] text-ink/80 sm:border-0 sm:bg-transparent sm:p-0">
+                    {copied ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-accent" />
+                        <span className="text-accent">Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3 w-3" />
+                        <span className="sm:hidden">Copy</span>
+                      </>
+                    )}
+                  </span>
+                </button>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="grid grid-cols-3 gap-2 sm:flex sm:items-center">
                 <a
                   href={profile.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub profile"
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-canvas text-muted transition hover:border-accent/45 hover:text-accent"
+                  className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl border border-line bg-canvas px-2 text-xs font-medium text-muted transition hover:border-accent/45 hover:text-accent sm:h-10 sm:w-10 sm:px-0"
                 >
-                  <Github className="h-4 w-4" />
+                  <Github className="h-4 w-4 shrink-0" />
+                  <span className="sm:hidden">GitHub</span>
                 </a>
                 <a
                   href={profile.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn profile"
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-canvas text-muted transition hover:border-accent/45 hover:text-accent"
+                  className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl border border-line bg-canvas px-2 text-xs font-medium text-muted transition hover:border-accent/45 hover:text-accent sm:h-10 sm:w-10 sm:px-0"
                 >
-                  <Linkedin className="h-4 w-4" />
+                  <Linkedin className="h-4 w-4 shrink-0" />
+                  <span className="sm:hidden">LinkedIn</span>
                 </a>
                 <a
                   href={profile.leetcodeUrl || profile.leetcodeRepoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LeetCode profile"
-                  className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-line bg-canvas px-3 font-mono text-xs text-muted transition hover:border-accent/45 hover:text-accent"
+                  className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl border border-line bg-canvas px-2 text-xs font-medium text-muted transition hover:border-accent/45 hover:text-accent sm:h-10 sm:px-3 sm:font-mono"
                 >
-                  <Code2 className="h-3.5 w-3.5" />
-                  LeetCode
+                  <Code2 className="h-4 w-4 shrink-0" />
+                  <span>LeetCode</span>
                 </a>
                 <a
                   href={`mailto:${profile.email}`}
                   aria-label="Send email"
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-canvas text-muted transition hover:border-accent/45 hover:text-accent"
+                  className="hidden h-10 w-10 items-center justify-center rounded-xl border border-line bg-canvas text-muted transition hover:border-accent/45 hover:text-accent sm:flex"
                 >
                   <Mail className="h-4 w-4" />
                 </a>
@@ -318,7 +352,7 @@ export const HeroSection: React.FC = () => {
                   </div>
                 </div>
               )}
-              <div className="mt-5 grid grid-cols-2 gap-2.5">
+              <div className="mt-5 hidden grid-cols-2 gap-2.5 sm:grid">
                 <div className="rounded-xl border border-line bg-canvas/80 p-3">
                   <p className="font-mono text-[9px] uppercase tracking-wider text-muted">
                     Primary Focus
@@ -354,15 +388,15 @@ export const HeroSection: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-5 overflow-hidden rounded-xl border border-line bg-canvas">
-              <div className="flex items-center justify-between border-b border-line px-2 py-1.5">
-                <div className="flex items-center gap-1">
+            <div className="mt-5 min-w-0 overflow-hidden rounded-xl border border-line bg-canvas">
+              <div className="flex items-center justify-between gap-2 border-b border-line px-2 py-1.5">
+                <div className="flex flex-1 flex-wrap items-center gap-1">
                   {SNAPSHOT_TABS.map((tab) => (
                     <button
                       key={tab.id}
                       type="button"
                       onClick={() => setActiveTab(tab.id)}
-                      className={`rounded-md px-2.5 py-1 font-mono text-[10px] font-medium transition ${
+                      className={`min-h-[36px] flex-1 whitespace-nowrap rounded-md px-2 py-1 font-mono text-[10.5px] font-medium transition sm:min-h-0 sm:flex-none sm:px-2.5 sm:text-[10px] ${
                         activeTab === tab.id
                           ? 'bg-accent/15 text-accent'
                           : 'text-muted hover:text-ink'
@@ -372,25 +406,27 @@ export const HeroSection: React.FC = () => {
                     </button>
                   ))}
                 </div>
-                <span className="hidden pr-1 font-mono text-[9px] uppercase tracking-wider text-muted sm:inline">
+                <span className="hidden shrink-0 pr-1 font-mono text-[9px] uppercase tracking-wider text-muted sm:inline">
                   Overview
                 </span>
               </div>
-              <pre className="overflow-x-auto p-3.5 font-mono text-[11px] leading-relaxed text-ink/90">
+              <pre className="w-full overflow-x-auto p-3.5 font-mono text-[10.5px] leading-relaxed text-ink/90 sm:text-[11px]">
                 <code>{snippet.code}</code>
               </pre>
             </div>
           </SpotlightCard>
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:mt-5 lg:grid-cols-6 lg:gap-4">
+        <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:mt-5 lg:grid-cols-6 lg:gap-4">
           {stats.map((stat) => (
-            <SpotlightCard key={stat.id} className="p-4 sm:p-5">
-              <p className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-                {stat.value}
-              </p>
-              <p className="mt-1 text-xs font-semibold text-accent">{stat.label}</p>
-              <p className="mt-1 text-[11px] leading-snug text-muted">{stat.detail}</p>
+            <SpotlightCard key={stat.id} className="flex h-full flex-col justify-between p-3.5 sm:p-5">
+              <div>
+                <p className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+                  {stat.value}
+                </p>
+                <p className="mt-1 text-xs font-semibold leading-snug text-accent">{stat.label}</p>
+              </div>
+              <p className="mt-1.5 text-[11px] leading-snug text-muted">{stat.detail}</p>
             </SpotlightCard>
           ))}
         </div>

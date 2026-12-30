@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 8,
+  "schemaVersion": 9,
   "lastUpdated": "2026-12-30",
   "profile": {
     "name": "Kamlesh Mehta",
@@ -15,10 +15,10 @@
     "summary": "Building scalable enterprise applications, reusable frontend architectures and developer-focused engineering solutions. 5+ years of experience with React.js, TypeScript, Redux Toolkit, RTK Query, internal NPM libraries, and hands-on ASP.NET Core and SQL Server integration.",
     "location": "Ahmedabad, Gujarat, India",
     "timezone": "Asia/Kolkata",
-    "availabilityText": "Open to Opportunities",
+    "availabilityText": "Actively Looking",
     "isAvailable": true,
     "availability": {
-      "status": "open",
+      "status": "actively_looking",
       "visible": true,
       "preferredRoles": [
         "Senior Frontend Engineer",
@@ -36,7 +36,7 @@
       "preferredLocations": [
         "India"
       ],
-      "description": "Open to relevant senior frontend, React/TypeScript architecture, and full-stack engineering opportunities.",
+      "description": "Actively interviewing for Senior Frontend, React.js, TypeScript, and Full Stack roles.",
       "recruiterNote": "",
       "updatedAt": "2026-12-30"
     },
@@ -50,7 +50,7 @@
     "leetcodeRepoUrl": "https://github.com/Kamleshmehta1/neetcode-submissions",
     "leetcodeSolved": "125+",
     "avatarUrl": "https://avatars.githubusercontent.com/u/81505652?v=4",
-    "resumePdfUrl": "",
+    "resumePdfUrl": "./Kamlesh_Mehta_Resume.pdf",
     "apiBaseUrl": "https://kamlesh-portfolio-api.onrender.com",
     "formspreeEndpoint": "",
     "accentPreset": "emerald",
@@ -480,7 +480,7 @@
     },
     {
       "id": "state-api",
-      "name": "State and API Integration",
+      "name": "State & API Integration",
       "description": "Predictable client state, API caching, and validated multi-step forms.",
       "skills": [
         { "name": "Redux Toolkit", "appliedIn": "Enterprise apps & PAID" },
@@ -492,7 +492,7 @@
     },
     {
       "id": "ui-viz",
-      "name": "UI and Visualization",
+      "name": "UI & Visualization",
       "description": "Component design systems and interactive data visualization engines.",
       "skills": [
         { "name": "Material UI", "appliedIn": "Enterprise disclosure apps & PAID" },
@@ -533,13 +533,14 @@
         { "name": "ASP.NET Core", "appliedIn": "Enterprise API collaboration" },
         { "name": "C#", "appliedIn": "Backend endpoints" },
         { "name": "Microsoft SQL Server", "appliedIn": "Stored procedures & queries" },
+        { "name": "REST API Development", "appliedIn": "Enterprise backend endpoints" },
         { "name": "Node.js", "appliedIn": "Full-stack training & projects" },
         { "name": "Express.js", "appliedIn": "REST services" }
       ]
     },
     {
       "id": "build-tools",
-      "name": "Build and Tools",
+      "name": "Build & Tools",
       "description": "Modern bundling, internal package publishing, sprint delivery, and version control.",
       "skills": [
         { "name": "Vite", "appliedIn": "App & library builds" },

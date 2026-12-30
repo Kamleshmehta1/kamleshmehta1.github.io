@@ -21,7 +21,7 @@ export const CAREER_STATUS_OPTIONS: Array<{
     label: 'Actively Looking',
     adminHint: 'Actively searching and interviewing for new opportunities.',
     defaultDescription:
-      'Actively interviewing for senior frontend and full-stack engineering roles.',
+      'Actively interviewing for Senior Frontend, React.js, TypeScript, and Full Stack roles.',
     ctaLabel: "Let's Connect",
     dotClass: 'bg-emerald-500',
     pillClass: 'border-emerald-500/35 bg-emerald-500/10 text-emerald-500',
@@ -80,7 +80,7 @@ export const SUGGESTED_ROLES: string[] = [
 ];
 
 export const DEFAULT_AVAILABILITY: CareerAvailability = {
-  status: 'open',
+  status: 'actively_looking',
   visible: true,
   preferredRoles: [
     'Senior Frontend Engineer',
@@ -91,7 +91,7 @@ export const DEFAULT_AVAILABILITY: CareerAvailability = {
   workModes: ['Remote', 'Hybrid', 'On-site'],
   preferredLocations: ['India'],
   description:
-    'Open to relevant senior frontend, React/TypeScript architecture, and full-stack engineering opportunities.',
+    'Actively interviewing for Senior Frontend, React.js, TypeScript, and Full Stack roles.',
   recruiterNote: '',
   updatedAt: '2026-12-30',
 };

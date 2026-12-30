@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { buildSmoothPath, mapLinear, type CandlePoint } from '../../utils/chartMath';
 
 export type ChartMode = 'candlestick' | 'line' | 'bar';
@@ -9,33 +9,56 @@ interface MarketChartProps {
   onHover: (point: CandlePoint | null) => void;
 }
 
-const WIDTH = 920;
-const HEIGHT = 300;
-const MARGIN = { top: 20, right: 58, bottom: 26, left: 16 };
-const INNER_W = WIDTH - MARGIN.left - MARGIN.right;
-const INNER_H = HEIGHT - MARGIN.top - MARGIN.bottom;
-
 export const MarketChart: React.FC<MarketChartProps> = ({ series, mode, onHover }) => {
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 640 : false
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 639px)');
+    const onChange = () => setIsMobile(mq.matches);
+    onChange();
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  const width = isMobile ? 420 : 920;
+  const height = isMobile ? 250 : 300;
+  const margin = isMobile
+    ? { top: 18, right: 48, bottom: 22, left: 8 }
+    : { top: 20, right: 58, bottom: 26, left: 16 };
+  const innerW = width - margin.left - margin.right;
+  const innerH = height - margin.top - margin.bottom;
+
+  const visibleSeries = useMemo(
+    () => (isMobile ? series.slice(-16) : series),
+    [isMobile, series]
+  );
+
   const { minY, maxY, yTicks, step, barWidth, linePath, areaPath, maxVol } = useMemo(() => {
-    const low = Math.min(...series.map((p) => p.low));
-    const high = Math.max(...series.map((p) => p.high));
+    const low = Math.min(...visibleSeries.map((p) => p.low));
+    const high = Math.max(...visibleSeries.map((p) => p.high));
     const pad = (high - low) * 0.14 || 6;
     const minVal = low - pad;
     const maxVal = high + pad;
 
-    const ticks = Array.from({ length: 5 }, (_, i) => minVal + ((maxVal - minVal) * i) / 4);
-    const bandStep = INNER_W / Math.max(series.length, 1);
-    const bw = Math.max(6, bandStep * 0.62);
+    const tickCount = isMobile ? 4 : 5;
+    const ticks = Array.from(
+      { length: tickCount },
+      (_, i) => minVal + ((maxVal - minVal) * i) / (tickCount - 1)
+    );
+    const bandStep = innerW / Math.max(visibleSeries.length, 1);
+    const bw = Math.max(isMobile ? 8 : 6, bandStep * 0.62);
 
-    const coords = series.map((point, i) => ({
-      x: MARGIN.left + i * bandStep + bandStep / 2,
-      y: MARGIN.top + mapLinear(point.close, maxVal, minVal, 0, INNER_H),
+    const coords = visibleSeries.map((point, i) => ({
+      x: margin.left + i * bandStep + bandStep / 2,
+      y: margin.top + mapLinear(point.close, maxVal, minVal, 0, innerH),
     }));
 
     const line = buildSmoothPath(coords);
-    const lastX = coords[coords.length - 1]?.x ?? MARGIN.left;
-    const firstX = coords[0]?.x ?? MARGIN.left;
-    const bottomY = MARGIN.top + INNER_H;
+    const lastX = coords[coords.length - 1]?.x ?? margin.left;
+    const firstX = coords[0]?.x ?? margin.left;
+    const bottomY = margin.top + innerH;
     const area = line ? `${line} L ${lastX} ${bottomY} L ${firstX} ${bottomY} Z` : '';
 
     return {
@@ -46,16 +69,16 @@ export const MarketChart: React.FC<MarketChartProps> = ({ series, mode, onHover 
       barWidth: bw,
       linePath: line,
       areaPath: area,
-      maxVol: Math.max(...series.map((p) => p.volume), 1),
+      maxVol: Math.max(...visibleSeries.map((p) => p.volume), 1),
     };
-  }, [series]);
+  }, [visibleSeries, isMobile, innerW, innerH, margin.left, margin.top]);
 
   return (
     <svg
-      viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-      className="h-auto w-full select-none"
+      viewBox={`0 0 ${width} ${height}`}
+      className="h-auto w-full touch-pan-y select-none"
       role="img"
-      aria-label="Interactive streaming financial chart preview"
+      aria-label="Interactive simulated financial chart preview"
       onMouseLeave={() => onHover(null)}
     >
       <defs>
@@ -66,12 +89,12 @@ export const MarketChart: React.FC<MarketChartProps> = ({ series, mode, onHover 
       </defs>
 
       {yTicks.map((tick, idx) => {
-        const y = MARGIN.top + mapLinear(tick, maxY, minY, 0, INNER_H);
+        const y = margin.top + mapLinear(tick, maxY, minY, 0, innerH);
         return (
           <g key={idx}>
             <line
-              x1={MARGIN.left}
-              x2={MARGIN.left + INNER_W}
+              x1={margin.left}
+              x2={margin.left + innerW}
               y1={y}
               y2={y}
               stroke="rgb(var(--line-rgb))"
@@ -79,10 +102,11 @@ export const MarketChart: React.FC<MarketChartProps> = ({ series, mode, onHover 
               strokeOpacity="0.7"
             />
             <text
-              x={MARGIN.left + INNER_W + 10}
+              x={margin.left + innerW + 8}
               y={y + 4}
-              fill="rgb(var(--muted-rgb))"
-              fontSize="10"
+              fill="rgb(var(--ink-rgb))"
+              fillOpacity="0.72"
+              fontSize={isMobile ? '13' : '10.5'}
               fontFamily="JetBrains Mono, monospace"
             >
               ${tick.toFixed(0)}
@@ -92,17 +116,17 @@ export const MarketChart: React.FC<MarketChartProps> = ({ series, mode, onHover 
       })}
 
       {mode === 'candlestick' &&
-        series.map((point, idx) => {
-          const cx = MARGIN.left + idx * step + step / 2;
-          const yHigh = MARGIN.top + mapLinear(point.high, maxY, minY, 0, INNER_H);
-          const yLow = MARGIN.top + mapLinear(point.low, maxY, minY, 0, INNER_H);
-          const yOpen = MARGIN.top + mapLinear(point.open, maxY, minY, 0, INNER_H);
-          const yClose = MARGIN.top + mapLinear(point.close, maxY, minY, 0, INNER_H);
+        visibleSeries.map((point, idx) => {
+          const cx = margin.left + idx * step + step / 2;
+          const yHigh = margin.top + mapLinear(point.high, maxY, minY, 0, innerH);
+          const yLow = margin.top + mapLinear(point.low, maxY, minY, 0, innerH);
+          const yOpen = margin.top + mapLinear(point.open, maxY, minY, 0, innerH);
+          const yClose = margin.top + mapLinear(point.close, maxY, minY, 0, innerH);
           const bullish = point.close >= point.open;
           const color = bullish ? '#10b981' : '#f43f5e';
           return (
             <g key={point.index}>
-              <line x1={cx} x2={cx} y1={yHigh} y2={yLow} stroke={color} strokeWidth="1.6" />
+              <line x1={cx} x2={cx} y1={yHigh} y2={yLow} stroke={color} strokeWidth={isMobile ? '2' : '1.6'} />
               <rect
                 x={cx - barWidth / 2}
                 y={Math.min(yOpen, yClose)}
@@ -123,16 +147,16 @@ export const MarketChart: React.FC<MarketChartProps> = ({ series, mode, onHover 
             d={linePath}
             fill="none"
             stroke="rgb(var(--accent-soft-rgb))"
-            strokeWidth="2.4"
+            strokeWidth={isMobile ? '2.8' : '2.4'}
           />
-          {series.length > 0 && (
+          {visibleSeries.length > 0 && (
             <circle
-              cx={MARGIN.left + (series.length - 1) * step + step / 2}
+              cx={margin.left + (visibleSeries.length - 1) * step + step / 2}
               cy={
-                MARGIN.top +
-                mapLinear(series[series.length - 1].close, maxY, minY, 0, INNER_H)
+                margin.top +
+                mapLinear(visibleSeries[visibleSeries.length - 1].close, maxY, minY, 0, innerH)
               }
-              r="5"
+              r={isMobile ? '5.5' : '5'}
               fill="rgb(var(--accent-soft-rgb))"
             />
           )}
@@ -140,15 +164,15 @@ export const MarketChart: React.FC<MarketChartProps> = ({ series, mode, onHover 
       )}
 
       {mode === 'bar' &&
-        series.map((point, idx) => {
-          const cx = MARGIN.left + idx * step + step / 2;
-          const barHeight = (point.volume / maxVol) * INNER_H;
+        visibleSeries.map((point, idx) => {
+          const cx = margin.left + idx * step + step / 2;
+          const barHeight = (point.volume / maxVol) * innerH;
           const color = point.close >= point.open ? '#10b981' : '#f43f5e';
           return (
             <rect
               key={point.index}
               x={cx - barWidth / 2}
-              y={MARGIN.top + INNER_H - barHeight}
+              y={margin.top + innerH - barHeight}
               width={barWidth}
               height={barHeight}
               rx="3"
@@ -158,16 +182,18 @@ export const MarketChart: React.FC<MarketChartProps> = ({ series, mode, onHover 
           );
         })}
 
-      {series.map((point, idx) => (
+      {visibleSeries.map((point, idx) => (
         <rect
           key={`hit-${point.index}`}
-          x={MARGIN.left + idx * step}
-          y={MARGIN.top}
+          x={margin.left + idx * step}
+          y={margin.top}
           width={step}
-          height={INNER_H}
+          height={innerH}
           fill="transparent"
           className="cursor-crosshair"
           onMouseEnter={() => onHover(point)}
+          onClick={() => onHover(point)}
+          onTouchStart={() => onHover(point)}
         />
       ))}
     </svg>

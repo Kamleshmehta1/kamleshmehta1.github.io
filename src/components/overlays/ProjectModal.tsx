@@ -94,7 +94,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 <button
                   type="button"
                   onClick={jumpToLab}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-accent/35 bg-accent/10 px-3 py-1.5 text-xs font-semibold text-accent hover:bg-accent/20"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-accent/35 bg-accent/10 px-3 py-2 text-xs font-semibold text-accent hover:bg-accent/20 sm:min-h-0 sm:py-1.5"
                 >
                   <Play className="h-3.5 w-3.5" />
                   Explore in Lab
@@ -130,7 +130,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 disabled={!prevProject}
                 title={prevProject ? `Previous: ${prevProject.shortTitle}` : undefined}
                 onClick={() => prevProject && onSelectProject(prevProject)}
-                className="inline-flex items-center gap-1 rounded-lg border border-line bg-elevated px-3 py-1.5 text-xs font-medium text-ink transition hover:border-accent/45 disabled:opacity-35"
+                className="inline-flex min-h-[40px] items-center gap-1 rounded-xl border border-line bg-elevated px-3.5 py-2 text-xs font-medium text-ink transition hover:border-accent/45 disabled:opacity-35 sm:min-h-0 sm:rounded-lg sm:px-3 sm:py-1.5"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 Prev
@@ -140,7 +140,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 disabled={!nextProject}
                 title={nextProject ? `Next: ${nextProject.shortTitle}` : undefined}
                 onClick={() => nextProject && onSelectProject(nextProject)}
-                className="inline-flex items-center gap-1 rounded-lg border border-accent/40 bg-accent/10 px-3 py-1.5 text-xs font-semibold text-accent transition hover:bg-accent/20 disabled:border-line disabled:bg-elevated disabled:text-muted disabled:opacity-35"
+                className="inline-flex min-h-[40px] items-center gap-1 rounded-xl border border-accent/40 bg-accent/10 px-3.5 py-2 text-xs font-semibold text-accent transition hover:bg-accent/20 disabled:border-line disabled:bg-elevated disabled:text-muted disabled:opacity-35 sm:min-h-0 sm:rounded-lg sm:px-3 sm:py-1.5"
               >
                 Next
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -174,11 +174,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             {project.summary}
           </p>
 
-          <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3">
+          <div className="mt-4 grid grid-cols-3 gap-2 sm:mt-5 sm:gap-3">
             {project.metrics.map((metric) => (
-              <div key={metric.label} className="rounded-xl border border-line bg-canvas p-3.5">
-                <p className="font-display text-lg font-bold text-accent">{metric.value}</p>
-                <p className="font-mono text-[10px] uppercase tracking-wider text-muted">
+              <div key={metric.label} className="rounded-xl border border-line bg-canvas p-2.5 sm:p-3.5">
+                <p className="font-display text-sm font-bold text-accent sm:text-lg">{metric.value}</p>
+                <p className="font-mono text-[9.5px] uppercase tracking-wider text-muted sm:text-[10px]">
                   {metric.label}
                 </p>
               </div>

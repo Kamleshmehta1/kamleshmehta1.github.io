@@ -108,7 +108,7 @@ export const InteractiveLab: React.FC = () => {
   const deltaPct = (((series[series.length - 1].close - prevClose) / prevClose) * 100).toFixed(2);
 
   return (
-    <section id="lab" className="py-16 lg:py-24">
+    <section id="lab" className="py-12 sm:py-16 lg:py-24">
       <div className="shell">
         <Reveal>
           <SectionHeading
@@ -129,7 +129,7 @@ export const InteractiveLab: React.FC = () => {
                       key={item.id}
                       type="button"
                       onClick={() => setTab(item.id)}
-                      className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                      className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium transition sm:min-h-0 sm:py-1.5 ${
                         tab === item.id
                           ? 'bg-accent/15 text-accent'
                           : 'text-muted hover:text-ink'
@@ -145,17 +145,17 @@ export const InteractiveLab: React.FC = () => {
           />
         </Reveal>
 
-        <SpotlightCard className="p-5 sm:p-7">
+        <SpotlightCard className="min-w-0 p-4 sm:p-7">
           {tab === 'chart' && (
-            <div>
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
-                <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-                  <div>
-                    <p className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-muted">
-                      <span className="rounded border border-accent/35 bg-accent/10 px-1.5 py-0.5 font-semibold text-accent">
+            <div className="min-w-0">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
+                <div className="flex min-w-0 flex-wrap items-center gap-x-6 gap-y-2">
+                  <div className="min-w-0">
+                    <p className="flex flex-wrap items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-muted">
+                      <span className="whitespace-nowrap rounded border border-accent/35 bg-accent/10 px-1.5 py-0.5 font-semibold text-accent">
                         Simulated Data Demo
                       </span>
-                      <span>Generated sample ticks — not live market data</span>
+                      <span>Sample ticks — not live market data</span>
                     </p>
                     <div className="flex items-baseline gap-2.5">
                       <span className="font-display text-2xl font-bold text-ink">
@@ -179,13 +179,13 @@ export const InteractiveLab: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                   {(['candlestick', 'line', 'bar'] as const).map((item) => (
                     <button
                       key={item}
                       type="button"
                       onClick={() => setMode(item)}
-                      className={`rounded-lg px-2.5 py-1 font-mono text-[11px] capitalize transition ${
+                      className={`min-h-[38px] rounded-lg px-3 py-1.5 font-mono text-[11px] capitalize transition sm:min-h-0 sm:px-2.5 sm:py-1 ${
                         mode === item
                           ? 'bg-accent text-white dark:text-zinc-950'
                           : 'border border-line bg-elevated text-muted hover:text-ink'
@@ -197,12 +197,12 @@ export const InteractiveLab: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setLive((prev) => !prev)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-line bg-elevated px-2.5 py-1 font-mono text-[11px] text-ink hover:border-accent/45"
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-line bg-elevated px-3 py-1.5 font-mono text-[11px] text-ink hover:border-accent/45 sm:min-h-0 sm:px-2.5 sm:py-1"
                   >
                     {live ? (
-                      <Pause className="h-3 w-3 text-accent" />
+                      <Pause className="h-3.5 w-3.5 text-accent" />
                     ) : (
-                      <Play className="h-3 w-3 text-accent" />
+                      <Play className="h-3.5 w-3.5 text-accent" />
                     )}
                     {live ? 'Pause Sim' : 'Auto-play'}
                   </button>
@@ -210,7 +210,7 @@ export const InteractiveLab: React.FC = () => {
                     type="button"
                     onClick={() => setSeries(createInitialSeries(30))}
                     aria-label="Reset chart data"
-                    className="flex h-7 w-7 items-center justify-center rounded-lg border border-line bg-elevated text-muted hover:text-ink"
+                    className="flex h-[38px] w-[38px] items-center justify-center rounded-lg border border-line bg-elevated text-muted hover:text-ink sm:h-7 sm:w-7"
                   >
                     <RefreshCw className="h-3.5 w-3.5" />
                   </button>
@@ -222,39 +222,39 @@ export const InteractiveLab: React.FC = () => {
           )}
 
           {tab === 'scanner' && (
-            <div className="grid gap-6 lg:grid-cols-12">
-              <div className="grid gap-2.5 sm:grid-cols-2 lg:col-span-6 lg:grid-cols-1">
+            <div className="grid min-w-0 gap-4 sm:gap-6 lg:grid-cols-12">
+              <div className="grid min-w-0 gap-2.5 sm:grid-cols-2 lg:col-span-6 lg:grid-cols-1">
                 {SCANNER_STAGES.map((stage, idx) => (
                   <button
                     key={stage.id}
                     type="button"
                     onClick={() => setStageIndex(idx)}
-                    className={`rounded-xl border p-4 text-left transition ${
+                    className={`min-w-0 rounded-xl border p-3.5 text-left transition sm:p-4 ${
                       stageIndex === idx
                         ? 'border-accent/55 bg-accent/10'
                         : 'border-line bg-canvas hover:border-accent/35'
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-display text-sm font-semibold text-ink">
                         {stage.title}
                       </span>
                       <Badge variant="accent">{stage.tag}</Badge>
                     </div>
-                    <p className="mt-1.5 text-xs leading-relaxed text-muted">{stage.summary}</p>
+                    <p className="mt-1.5 break-words text-xs leading-relaxed text-muted">{stage.summary}</p>
                   </button>
                 ))}
               </div>
-              <div className="flex flex-col justify-between rounded-xl border border-line bg-canvas p-6 lg:col-span-6">
-                <div>
-                  <div className="mb-3 flex items-center justify-between font-mono text-xs text-muted">
+              <div className="flex min-w-0 flex-col justify-between rounded-xl border border-line bg-canvas p-4 sm:p-6 lg:col-span-6">
+                <div className="min-w-0">
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-muted">
                     <span className="inline-flex items-center gap-2 text-accent">
-                      <Cpu className="h-4 w-4" />
+                      <Cpu className="h-4 w-4 shrink-0" />
                       {SCANNER_STAGES[stageIndex].title}
                     </span>
                     <span>Jenkins → Nexus</span>
                   </div>
-                  <pre className="overflow-x-auto rounded-xl border border-line bg-surface p-4 font-mono text-xs leading-relaxed text-ink">
+                  <pre className="w-full overflow-x-auto rounded-xl border border-line bg-surface p-3.5 font-mono text-[11px] leading-relaxed text-ink sm:p-4 sm:text-xs">
                     <code>{SCANNER_STAGES[stageIndex].code}</code>
                   </pre>
                 </div>
@@ -279,14 +279,14 @@ export const InteractiveLab: React.FC = () => {
           )}
 
           {tab === 'architecture' && (
-            <div className="grid gap-6 lg:grid-cols-12">
-              <div className="space-y-2.5 lg:col-span-7">
+            <div className="grid min-w-0 gap-4 sm:gap-6 lg:grid-cols-12">
+              <div className="min-w-0 space-y-2.5 lg:col-span-7">
                 {ARCH_LAYERS.map((layer, idx) => (
                   <button
                     key={layer.title}
                     type="button"
                     onClick={() => setLayerIndex(idx)}
-                    className={`flex w-full items-center justify-between rounded-xl border px-4 py-3.5 text-left transition ${
+                    className={`flex w-full flex-wrap items-center justify-between gap-2 rounded-xl border px-4 py-3.5 text-left transition ${
                       layerIndex === idx
                         ? 'border-accent/55 bg-accent/10'
                         : 'border-line bg-canvas hover:border-accent/35'
@@ -304,7 +304,7 @@ export const InteractiveLab: React.FC = () => {
                   </button>
                 ))}
               </div>
-              <div className="flex flex-col justify-between rounded-xl border border-line bg-canvas p-6 lg:col-span-5">
+              <div className="flex min-w-0 flex-col justify-between rounded-xl border border-line bg-canvas p-4 sm:p-6 lg:col-span-5">
                 <div>
                   <Badge variant="accent">
                     <ShieldCheck className="h-3.5 w-3.5" />

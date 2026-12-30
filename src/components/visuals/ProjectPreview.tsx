@@ -10,7 +10,7 @@ export const ProjectPreview: React.FC<{
   if (imageUrl) {
     return (
       <figure className="overflow-hidden rounded-xl border border-line bg-canvas">
-        <div className="h-40 w-full overflow-hidden">
+        <div className="aspect-[16/9] max-h-44 w-full overflow-hidden">
           <img
             src={imageUrl}
             alt={alt}
@@ -20,7 +20,7 @@ export const ProjectPreview: React.FC<{
           />
         </div>
         {caption && (
-          <figcaption className="border-t border-line px-3 py-1.5 font-mono text-[10px] text-muted">
+          <figcaption className="border-t border-line px-3 py-1.5 font-mono text-[11px] text-muted sm:text-[10px]">
             {caption}
           </figcaption>
         )}

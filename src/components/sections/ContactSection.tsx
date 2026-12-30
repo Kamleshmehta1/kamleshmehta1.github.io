@@ -88,7 +88,7 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-16 lg:py-24">
+    <section id="contact" className="py-12 sm:py-16 lg:py-24">
       <div className="shell">
         <Reveal>
           <SectionHeading
@@ -122,7 +122,7 @@ export const ContactSection: React.FC = () => {
                 type="button"
                 onClick={handleCopy}
                 aria-label="Copy email"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-elevated text-muted hover:text-accent"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-line bg-elevated text-muted hover:text-accent sm:h-9 sm:w-9"
               >
                 {copied ? <Check className="h-4 w-4 text-accent" /> : <Copy className="h-4 w-4" />}
               </button>
@@ -138,49 +138,56 @@ export const ContactSection: React.FC = () => {
               </div>
             </SpotlightCard>
 
-            <div className="flex flex-wrap gap-2.5 pt-1">
-              <a
-                href={profile.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-xs font-medium text-ink transition hover:border-accent/45 hover:text-accent"
-              >
-                <Github className="h-4 w-4" />
-                GitHub
-              </a>
-              <a
-                href={profile.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-xs font-medium text-ink transition hover:border-accent/45 hover:text-accent"
-              >
-                <Linkedin className="h-4 w-4" />
-                LinkedIn
-              </a>
-              {profile.leetcodeUrl && (
-                <a
-                  href={profile.leetcodeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-xs font-medium text-ink transition hover:border-accent/45 hover:text-accent"
-                >
-                  <Code2 className="h-4 w-4" />
-                  LeetCode
-                </a>
-              )}
+            <div className="grid grid-cols-1 gap-2.5 pt-1 min-[420px]:grid-cols-2">
               <Button
-                variant="accent-outline"
+                variant="primary"
                 onClick={() =>
                   profile.resumePdfUrl
                     ? window.open(profile.resumePdfUrl, '_blank', 'noopener,noreferrer')
                     : window.print()
                 }
-                className="text-xs"
+                className="min-h-[44px] justify-center text-xs sm:min-h-0"
               >
                 <FileText className="h-4 w-4" />
                 {profile.resumePdfUrl ? 'Download Resume' : 'Print / Save Resume'}
               </Button>
+              <a
+                href={`mailto:${profile.email}`}
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-accent/35 bg-accent/10 px-4 py-2.5 text-xs font-semibold text-accent transition hover:bg-accent/20 sm:min-h-0"
+              >
+                <Mail className="h-4 w-4" />
+                Email Me
+              </a>
+              <a
+                href={profile.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-xs font-medium text-ink transition hover:border-accent/45 hover:text-accent sm:min-h-0"
+              >
+                <Linkedin className="h-4 w-4" />
+                LinkedIn Profile
+              </a>
+              <a
+                href={profile.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-xs font-medium text-ink transition hover:border-accent/45 hover:text-accent sm:min-h-0"
+              >
+                <Github className="h-4 w-4" />
+                GitHub Profile
+              </a>
             </div>
+            {profile.leetcodeUrl && (
+              <a
+                href={profile.leetcodeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-xs font-medium text-muted transition hover:border-accent/45 hover:text-accent sm:min-h-0 sm:py-2"
+              >
+                <Code2 className="h-3.5 w-3.5" />
+                LeetCode ({profile.leetcodeSolved} solved)
+              </a>
+            )}
           </div>
 
           <SpotlightCard className="p-6 sm:p-8 lg:col-span-7">
@@ -244,8 +251,8 @@ export const ContactSection: React.FC = () => {
                 />
               </div>
 
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-                <Button type="submit" variant="primary" disabled={submitting}>
+              <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+                <Button type="submit" variant="primary" disabled={submitting} className="min-h-[44px] w-full sm:min-h-0 sm:w-auto">
                   <Send className="h-4 w-4" />
                   {submitting ? 'Sending...' : 'Send Message'}
                 </Button>

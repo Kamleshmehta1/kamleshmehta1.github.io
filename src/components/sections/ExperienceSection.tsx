@@ -11,7 +11,7 @@ export const ExperienceSection: React.FC = () => {
   const [expandedId, setExpandedId] = useState(data.experience[0]?.id || '');
 
   return (
-    <section id="experience" className="py-16 lg:py-24">
+    <section id="experience" className="py-12 sm:py-16 lg:py-24">
       <div className="shell">
         <Reveal>
           <SectionHeading
@@ -32,7 +32,7 @@ export const ExperienceSection: React.FC = () => {
                     type="button"
                     onClick={() => setExpandedId(isOpen ? '' : exp.id)}
                     aria-expanded={isOpen}
-                    className="flex w-full items-start justify-between gap-4 p-5 text-left sm:p-6"
+                    className="flex min-h-[44px] w-full items-start justify-between gap-3 p-4 text-left sm:gap-4 sm:p-6"
                   >
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2.5">
@@ -78,7 +78,7 @@ export const ExperienceSection: React.FC = () => {
                         {exp.tech.map((item) => (
                           <span
                             key={item}
-                            className="rounded-md border border-line bg-surface px-2.5 py-1 font-mono text-[10px] text-ink/85"
+                            className="rounded-md border border-line bg-surface px-2.5 py-1 font-mono text-[11px] text-ink/85 sm:text-[10px]"
                           >
                             {item}
                           </span>
@@ -129,7 +129,7 @@ export const ExperienceSection: React.FC = () => {
                     href={data.profile.leetcodeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-between rounded-xl border border-accent/35 bg-accent/10 px-3.5 py-2 text-xs font-medium text-accent hover:bg-accent/20"
+                    className="inline-flex min-h-[42px] items-center justify-between rounded-xl border border-accent/35 bg-accent/10 px-3.5 py-2.5 text-xs font-medium text-accent hover:bg-accent/20 sm:min-h-0 sm:py-2"
                   >
                     <span>LeetCode Profile</span>
                     <ExternalLink className="h-3.5 w-3.5" />
@@ -139,7 +139,7 @@ export const ExperienceSection: React.FC = () => {
                   href={data.profile.leetcodeRepoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-between rounded-xl border border-line bg-elevated px-3.5 py-2 text-xs font-medium text-ink hover:border-accent/45"
+                  className="inline-flex min-h-[42px] items-center justify-between rounded-xl border border-line bg-elevated px-3.5 py-2.5 text-xs font-medium text-ink hover:border-accent/45 sm:min-h-0 sm:py-2"
                 >
                   <span>NeetCode Submissions</span>
                   <ExternalLink className="h-3.5 w-3.5 text-muted" />

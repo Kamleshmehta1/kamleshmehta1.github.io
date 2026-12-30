@@ -16,7 +16,14 @@ export const OpenSourceSection: React.FC = () => {
   const [language, setLanguage] = useState('All');
   const [search, setSearch] = useState('');
   const [sortBy, setSortBy] = useState<SortKey>('pushed');
-  const [limit, setLimit] = useState(8);
+  const [limit, setLimit] = useState(6);
+  const [expandedRepoIds, setExpandedRepoIds] = useState<number[]>([]);
+
+  const toggleRepoDesc = (id: number) => {
+    setExpandedRepoIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
 
   const nonForkRepos = useMemo(
     () => githubRepos.filter((repo) => !repo.fork && !repo.archived),
@@ -66,14 +73,14 @@ export const OpenSourceSection: React.FC = () => {
   const visible = filtered.slice(0, limit);
 
   return (
-    <section id="opensource" className="py-16 lg:py-24">
+    <section id="opensource" className="py-12 sm:py-16 lg:py-24">
       <div className="shell">
         <Reveal>
           <SectionHeading
             eyebrow="Open Source"
             title="Live GitHub"
             accentWord="repositories"
-            description={`Synced directly from github.com/${githubProfile.login} (${githubProfile.public_repos} public repos). Toggle between curated highlights and the full repository feed.`}
+            description={`Synced directly from github.com/${githubProfile.login} (${nonForkRepos.length} active repositories). Toggle between curated highlights and the full list.`}
             action={
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant="accent">
@@ -89,9 +96,9 @@ export const OpenSourceSection: React.FC = () => {
                     type="button"
                     onClick={() => {
                       setCuratedOnly(true);
-                      setLimit(8);
+                      setLimit(6);
                     }}
-                    className={`rounded-md px-3 py-1.5 text-xs font-medium transition ${
+                    className={`min-h-[38px] rounded-md px-3.5 py-1.5 text-xs font-medium transition sm:min-h-0 sm:px-3 ${
                       curatedOnly ? 'bg-accent text-white dark:text-zinc-950' : 'text-muted hover:text-ink'
                     }`}
                   >
@@ -103,7 +110,7 @@ export const OpenSourceSection: React.FC = () => {
                       setCuratedOnly(false);
                       setLimit(15);
                     }}
-                    className={`rounded-md px-3 py-1.5 text-xs font-medium transition ${
+                    className={`min-h-[38px] rounded-md px-3.5 py-1.5 text-xs font-medium transition sm:min-h-0 sm:px-3 ${
                       !curatedOnly ? 'bg-accent text-white dark:text-zinc-950' : 'text-muted hover:text-ink'
                     }`}
                   >
@@ -122,7 +129,7 @@ export const OpenSourceSection: React.FC = () => {
                 key={lang}
                 type="button"
                 onClick={() => setLanguage(lang)}
-                className={`rounded-lg px-2.5 py-1 font-mono text-[11px] transition ${
+                className={`min-h-[40px] rounded-lg px-3 py-1.5 font-mono text-[11px] transition sm:min-h-0 sm:px-2.5 sm:py-1 ${
                   language === lang
                     ? 'bg-accent/15 text-accent ring-1 ring-accent/35'
                     : 'border border-line bg-surface text-muted hover:text-ink'
@@ -133,22 +140,22 @@ export const OpenSourceSection: React.FC = () => {
             ))}
           </div>
 
-          <div className="flex items-center gap-2">
-            <div className="relative flex-1 sm:w-56">
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="relative min-w-0 flex-1 sm:w-56">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted" />
               <input
                 type="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search repos..."
-                className="w-full rounded-xl border border-line bg-surface py-1.5 pl-8 pr-3 text-xs text-ink placeholder:text-muted focus:border-accent/55 focus:outline-none"
+                className="min-h-[40px] w-full rounded-xl border border-line bg-surface py-2 pl-8 pr-3 text-xs text-ink placeholder:text-muted focus:border-accent/55 focus:outline-none sm:min-h-0 sm:py-1.5"
               />
             </div>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortKey)}
               aria-label="Sort repositories"
-              className="rounded-xl border border-line bg-surface px-2.5 py-1.5 font-mono text-[11px] text-ink focus:border-accent/55 focus:outline-none"
+              className="min-h-[40px] rounded-xl border border-line bg-surface px-3 py-2 font-mono text-[11px] text-ink focus:border-accent/55 focus:outline-none sm:min-h-0 sm:px-2.5 sm:py-1.5"
             >
               <option value="pushed">Recent</option>
               <option value="stars">Stars</option>
@@ -169,7 +176,7 @@ export const OpenSourceSection: React.FC = () => {
                     href={repo.html_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex min-w-0 items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+                    className="flex min-h-[36px] min-w-0 items-center gap-2 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   >
                     <Github className="h-4 w-4 shrink-0 text-accent" />
                     <h3 className="truncate font-display text-base font-semibold text-ink transition-colors group-hover:text-accent">
@@ -183,7 +190,7 @@ export const OpenSourceSection: React.FC = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`Live demo for ${repo.name}`}
-                        className="rounded-md border border-accent/35 bg-accent/10 px-2 py-0.5 font-mono text-[10px] font-medium text-accent transition hover:bg-accent/20"
+                        className="inline-flex min-h-[36px] items-center rounded-lg border border-accent/35 bg-accent/10 px-2.5 font-mono text-[10px] font-medium text-accent transition hover:bg-accent/20 sm:min-h-0 sm:rounded-md sm:px-2 sm:py-0.5"
                       >
                         Demo
                       </a>
@@ -193,19 +200,32 @@ export const OpenSourceSection: React.FC = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`View ${repo.name} on GitHub`}
-                      className="text-muted transition hover:text-accent"
+                      className="flex h-9 w-9 items-center justify-center rounded-lg text-muted transition hover:bg-elevated hover:text-accent sm:h-auto sm:w-auto sm:hover:bg-transparent"
                     >
                       <ArrowUpRight className="h-4 w-4" />
                     </a>
                   </div>
                 </div>
                 <p className="mt-0.5 truncate font-mono text-[10px] text-muted">{repo.name}</p>
-                <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-muted">
-                  {repo.description || `Public ${repo.language || 'code'} repository on GitHub.`}
+                <p
+                  className={`mt-2.5 text-xs leading-relaxed text-muted ${
+                    expandedRepoIds.includes(repo.id) ? '' : 'line-clamp-2 min-h-[2.4rem]'
+                  }`}
+                >
+                  {repo.description?.trim() || `Public ${repo.language || 'code'} repository.`}
                 </p>
+                {repo.description && repo.description.length > 90 && (
+                  <button
+                    type="button"
+                    onClick={() => toggleRepoDesc(repo.id)}
+                    className="mt-1 inline-flex min-h-[34px] items-center font-mono text-[11px] text-accent hover:underline sm:min-h-0"
+                  >
+                    {expandedRepoIds.includes(repo.id) ? 'Show less' : 'Read more'}
+                  </button>
+                )}
               </div>
 
-              <div className="mt-4 flex items-center justify-between border-t border-line pt-3 font-mono text-[10px] text-muted">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 font-mono text-[11px] text-muted sm:text-[10px]">
                 <span className="inline-flex items-center gap-1.5">
                   <span
                     className="h-2 w-2 rounded-full"
@@ -237,7 +257,7 @@ export const OpenSourceSection: React.FC = () => {
             <button
               type="button"
               onClick={() => setLimit((prev) => prev + 12)}
-              className="rounded-xl border border-line bg-surface px-5 py-2 text-xs font-semibold text-ink transition hover:border-accent/45 hover:text-accent"
+              className="min-h-[42px] rounded-xl border border-line bg-surface px-5 py-2 text-xs font-semibold text-ink transition hover:border-accent/45 hover:text-accent sm:min-h-0"
             >
               Show More ({filtered.length - limit} remaining)
             </button>
