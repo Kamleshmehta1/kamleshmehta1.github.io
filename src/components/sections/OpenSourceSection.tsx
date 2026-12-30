@@ -1,0 +1,228 @@
+import React, { useMemo, useState } from 'react';
+import { ArrowUpRight, GitFork, Github, Search, Star } from 'lucide-react';
+import { LANGUAGE_COLORS } from '../../constants/themes';
+import { usePortfolio } from '../../context/PortfolioContext';
+import { formatShortDate, isNoiseRepo, prettifyRepoName } from '../../utils/formatters';
+import { Badge } from '../ui/Badge';
+import { Reveal } from '../ui/Reveal';
+import { SectionHeading } from '../ui/SectionHeading';
+import { SpotlightCard } from '../ui/SpotlightCard';
+
+type SortKey = 'pushed' | 'stars' | 'name';
+
+export const OpenSourceSection: React.FC = () => {
+  const { data, githubProfile, githubRepos, githubLoading, githubLive } = usePortfolio();
+  const [curatedOnly, setCuratedOnly] = useState(data.githubConfig.curatedOnlyByDefault);
+  const [language, setLanguage] = useState('All');
+  const [search, setSearch] = useState('');
+  const [sortBy, setSortBy] = useState<SortKey>('pushed');
+  const [limit, setLimit] = useState(9);
+
+  const nonForkRepos = useMemo(
+    () => githubRepos.filter((repo) => !repo.fork && !repo.archived),
+    [githubRepos]
+  );
+
+  const languages = useMemo(() => {
+    const unique = new Set<string>();
+    for (const repo of nonForkRepos) {
+      if (repo.language) unique.add(repo.language);
+    }
+    return ['All', ...Array.from(unique).sort()];
+  }, [nonForkRepos]);
+
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    const featured = new Set(data.githubConfig.featuredRepoNames.map((n) => n.toLowerCase()));
+
+    const list = nonForkRepos.filter((repo) => {
+      if (curatedOnly) {
+        const isFeatured = featured.has(repo.name.toLowerCase());
+        const hasDesc = Boolean(repo.description?.trim());
+        const noisy = isNoiseRepo(repo.name, data.githubConfig.hiddenRepoNames);
+        if (noisy || (!isFeatured && !hasDesc && repo.stargazers_count === 0)) {
+          return false;
+        }
+      }
+      if (language !== 'All' && repo.language !== language) return false;
+      if (!q) return true;
+      return (
+        repo.name.toLowerCase().includes(q) ||
+        (repo.description || '').toLowerCase().includes(q) ||
+        (repo.language || '').toLowerCase().includes(q)
+      );
+    });
+
+    return [...list].sort((a, b) => {
+      if (sortBy === 'stars') return b.stargazers_count - a.stargazers_count;
+      if (sortBy === 'name') return a.name.localeCompare(b.name);
+      const aFeat = featured.has(a.name.toLowerCase()) ? 1 : 0;
+      const bFeat = featured.has(b.name.toLowerCase()) ? 1 : 0;
+      if (curatedOnly && aFeat !== bFeat) return bFeat - aFeat;
+      return b.pushed_at.localeCompare(a.pushed_at);
+    });
+  }, [nonForkRepos, curatedOnly, language, search, sortBy, data.githubConfig]);
+
+  const visible = filtered.slice(0, limit);
+
+  return (
+    <section id="opensource" className="py-16 lg:py-24">
+      <div className="shell">
+        <Reveal>
+          <SectionHeading
+            eyebrow="Open Source"
+            title="Live GitHub"
+            accentWord="repositories"
+            description={`Synced directly from github.com/${githubProfile.login} (${githubProfile.public_repos} public repos). Toggle between curated highlights and the full repository feed.`}
+            action={
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge variant="accent">
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      githubLive ? 'bg-accent' : 'bg-amber-400'
+                    }`}
+                  />
+                  {githubLoading ? 'Syncing' : githubLive ? 'Live API' : 'Snapshot'}
+                </Badge>
+                <div className="flex rounded-lg border border-line bg-surface p-0.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCuratedOnly(true);
+                      setLimit(9);
+                    }}
+                    className={`rounded-md px-3 py-1.5 text-xs font-medium transition ${
+                      curatedOnly ? 'bg-accent text-white' : 'text-muted hover:text-ink'
+                    }`}
+                  >
+                    Curated
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCuratedOnly(false);
+                      setLimit(15);
+                    }}
+                    className={`rounded-md px-3 py-1.5 text-xs font-medium transition ${
+                      !curatedOnly ? 'bg-accent text-white' : 'text-muted hover:text-ink'
+                    }`}
+                  >
+                    All ({nonForkRepos.length})
+                  </button>
+                </div>
+              </div>
+            }
+          />
+        </Reveal>
+
+        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap gap-1.5">
+            {languages.slice(0, 6).map((lang) => (
+              <button
+                key={lang}
+                type="button"
+                onClick={() => setLanguage(lang)}
+                className={`rounded-lg px-2.5 py-1 font-mono text-[11px] transition ${
+                  language === lang
+                    ? 'bg-accent/15 text-accent ring-1 ring-accent/35'
+                    : 'border border-line bg-surface text-muted hover:text-ink'
+                }`}
+              >
+                {lang}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-2">
+            <div className="relative flex-1 sm:w-56">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted" />
+              <input
+                type="search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search repos..."
+                className="w-full rounded-xl border border-line bg-surface py-1.5 pl-8 pr-3 text-xs text-ink placeholder:text-muted focus:border-accent/55 focus:outline-none"
+              />
+            </div>
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as SortKey)}
+              aria-label="Sort repositories"
+              className="rounded-xl border border-line bg-surface px-2.5 py-1.5 font-mono text-[11px] text-ink focus:border-accent/55 focus:outline-none"
+            >
+              <option value="pushed">Recent</option>
+              <option value="stars">Stars</option>
+              <option value="name">A–Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {visible.map((repo) => (
+            <a
+              key={repo.id}
+              href={repo.html_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-2xl"
+            >
+              <SpotlightCard className="group flex h-full flex-col justify-between p-5 hover:-translate-y-0.5">
+                <div>
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex min-w-0 items-center gap-2">
+                      <Github className="h-4 w-4 shrink-0 text-accent" />
+                      <h3 className="truncate font-display text-base font-semibold text-ink transition-colors group-hover:text-accent">
+                        {prettifyRepoName(repo.name)}
+                      </h3>
+                    </div>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
+                  </div>
+                  <p className="mt-0.5 truncate font-mono text-[10px] text-muted">{repo.name}</p>
+                  <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-muted">
+                    {repo.description || `Public ${repo.language || 'code'} repository on GitHub.`}
+                  </p>
+                </div>
+
+                <div className="mt-4 flex items-center justify-between border-t border-line pt-3 font-mono text-[10px] text-muted">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span
+                      className="h-2 w-2 rounded-full"
+                      style={{
+                        backgroundColor:
+                          (repo.language && LANGUAGE_COLORS[repo.language]) || '#10b981',
+                      }}
+                    />
+                    {repo.language || 'Code'}
+                  </span>
+                  <div className="flex items-center gap-3">
+                    <span className="inline-flex items-center gap-1">
+                      <Star className="h-3 w-3" />
+                      {repo.stargazers_count}
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <GitFork className="h-3 w-3" />
+                      {repo.forks_count}
+                    </span>
+                    <span>{formatShortDate(repo.pushed_at)}</span>
+                  </div>
+                </div>
+              </SpotlightCard>
+            </a>
+          ))}
+        </div>
+
+        {filtered.length > limit && (
+          <div className="mt-7 text-center">
+            <button
+              type="button"
+              onClick={() => setLimit((prev) => prev + 12)}
+              className="rounded-xl border border-line bg-surface px-5 py-2 text-xs font-semibold text-ink transition hover:border-accent/45 hover:text-accent"
+            >
+              Show More ({filtered.length - limit} remaining)
+            </button>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+};

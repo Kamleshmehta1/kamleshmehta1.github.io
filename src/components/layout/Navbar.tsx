@@ -1,0 +1,134 @@
+import React, { useState } from 'react';
+import { Command, Menu, Moon, SlidersHorizontal, Sun, X } from 'lucide-react';
+import { NAV_LINKS } from '../../constants/navigation';
+import { usePortfolio } from '../../context/PortfolioContext';
+import { useActiveSection } from '../../hooks/useActiveSection';
+
+export const Navbar: React.FC = () => {
+  const { data, isDark, toggleTheme, isCustomized, setStudioOpen, setCommandOpen } =
+    usePortfolio();
+  const activeId = useActiveSection();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const navigateTo = (id: string) => {
+    setMobileOpen(false);
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  return (
+    <header className="no-print fixed left-0 right-0 top-0 z-40 border-b border-line/80 bg-canvas/85 backdrop-blur-xl">
+      <div className="shell flex h-16 items-center justify-between gap-4">
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="flex items-center gap-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg"
+          aria-label="Scroll to top"
+        >
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-accent/35 bg-accent/15 font-mono text-xs font-bold text-accent">
+            {data.profile.initials}
+          </span>
+          <span className="hidden sm:block">
+            <span className="block font-display text-sm font-semibold leading-none text-ink">
+              {data.profile.name}
+            </span>
+            <span className="mt-1 block font-mono text-[10px] leading-none text-muted">
+              {data.profile.role}
+            </span>
+          </span>
+        </button>
+
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
+          {NAV_LINKS.map((link) => {
+            const active = activeId === link.id;
+            return (
+              <button
+                key={link.id}
+                type="button"
+                onClick={() => navigateTo(link.id)}
+                className={`rounded-lg px-3.5 py-2 text-[13px] font-medium transition ${
+                  active
+                    ? 'bg-accent/15 text-accent'
+                    : 'text-muted hover:bg-elevated hover:text-ink'
+                }`}
+              >
+                {link.label}
+              </button>
+            );
+          })}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setCommandOpen(true)}
+            className="hidden items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5 font-mono text-[11px] text-muted transition hover:border-accent/45 hover:text-ink sm:flex"
+            aria-label="Open command palette"
+            title="Command Palette (Ctrl+K)"
+          >
+            <Command className="h-3.5 w-3.5" />
+            <span>Jump</span>
+            <kbd className="rounded bg-elevated px-1.5 py-0.5 text-[10px] text-ink/70">⌘K</kbd>
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface text-muted transition hover:border-accent/45 hover:text-ink"
+            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={isDark ? 'Light mode' : 'Dark mode'}
+          >
+            {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setStudioOpen(true)}
+            className="flex h-9 items-center gap-1.5 rounded-lg border border-accent/35 bg-accent/10 px-3 text-xs font-semibold text-accent transition hover:bg-accent/20"
+            aria-label="Open portfolio studio"
+          >
+            <SlidersHorizontal className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Studio</span>
+            {isCustomized && <span className="h-1.5 w-1.5 rounded-full bg-accent" />}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface text-muted lg:hidden"
+            aria-label="Toggle navigation menu"
+          >
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
+        </div>
+      </div>
+
+      {mobileOpen && (
+        <div className="border-t border-line bg-canvas px-5 py-4 lg:hidden">
+          <div className="grid grid-cols-2 gap-2">
+            {NAV_LINKS.map((link) => (
+              <button
+                key={link.id}
+                type="button"
+                onClick={() => navigateTo(link.id)}
+                className="rounded-lg border border-line bg-surface px-3 py-2.5 text-left text-sm font-medium text-ink transition hover:border-accent/45 hover:text-accent"
+              >
+                {link.label}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setMobileOpen(false);
+              setCommandOpen(true);
+            }}
+            className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg border border-line bg-elevated px-3 py-2.5 font-mono text-xs text-muted"
+          >
+            <Command className="h-3.5 w-3.5" />
+            Command Palette
+          </button>
+        </div>
+      )}
+    </header>
+  );
+};
