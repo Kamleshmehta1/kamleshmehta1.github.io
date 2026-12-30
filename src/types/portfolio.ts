@@ -47,6 +47,7 @@ export interface ProjectItem {
   tech: string[];
   featured: boolean;
   visualType: ProjectVisualType;
+  previewImageUrl?: string;
   liveUrl?: string;
   repoUrl?: string;
 }

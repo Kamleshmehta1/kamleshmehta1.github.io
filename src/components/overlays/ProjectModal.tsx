@@ -71,6 +71,17 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           </h3>
           <p className="mt-1 font-mono text-xs text-muted">{project.company}</p>
 
+          {project.previewImageUrl && (
+            <div className="mt-4 overflow-hidden rounded-2xl border border-line bg-canvas">
+              <img
+                src={project.previewImageUrl}
+                alt={project.title}
+                loading="lazy"
+                className="max-h-72 w-full object-cover object-top"
+              />
+            </div>
+          )}
+
           <p className="mt-4 rounded-xl border border-accent/25 bg-accent/10 p-3.5 text-sm leading-relaxed text-ink">
             {project.summary}
           </p>

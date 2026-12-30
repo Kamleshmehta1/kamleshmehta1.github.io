@@ -24,6 +24,7 @@ export const ProjectsTab: React.FC = () => {
   const [status, setStatus] = useState<ProjectStatus>('Production');
   const [summary, setSummary] = useState('');
   const [tech, setTech] = useState('React.js, TypeScript');
+  const [previewImageUrl, setPreviewImageUrl] = useState('');
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
   const handleAdd = (event: React.FormEvent) => {
@@ -50,12 +51,14 @@ export const ProjectsTab: React.FC = () => {
       tech: tech.split(',').map((item) => item.trim()).filter(Boolean),
       featured: true,
       visualType: VISUAL_BY_CATEGORY[category],
+      previewImageUrl: previewImageUrl.trim() || undefined,
     };
 
     updateData((prev) => ({ ...prev, projects: [nextProject, ...prev.projects] }));
     setTitle('');
     setCompany('');
     setSummary('');
+    setPreviewImageUrl('');
     showToast(`Added "${nextProject.title}"`);
   };
 
@@ -130,6 +133,13 @@ export const ProjectsTab: React.FC = () => {
           value={tech}
           onChange={(e) => setTech(e.target.value)}
           placeholder="React.js, TypeScript"
+          className="w-full rounded-lg border border-line bg-canvas px-3 py-1.5 font-mono text-[11px] text-ink"
+        />
+        <input
+          type="url"
+          value={previewImageUrl}
+          onChange={(e) => setPreviewImageUrl(e.target.value)}
+          placeholder="Screenshot URL (optional)"
           className="w-full rounded-lg border border-line bg-canvas px-3 py-1.5 font-mono text-[11px] text-ink"
         />
         <button

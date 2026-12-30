@@ -1,7 +1,25 @@
 import React from 'react';
 import type { ProjectVisualType } from '../../types/portfolio';
 
-export const ProjectPreview: React.FC<{ type: ProjectVisualType }> = ({ type }) => {
+export const ProjectPreview: React.FC<{
+  type: ProjectVisualType;
+  imageUrl?: string;
+  alt?: string;
+}> = ({ type, imageUrl, alt = 'Project preview' }) => {
+  if (imageUrl) {
+    return (
+      <div className="h-40 w-full overflow-hidden rounded-xl border border-line bg-canvas">
+        <img
+          src={imageUrl}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+        />
+      </div>
+    );
+  }
+
   if (type === 'cfrs') {
     return (
       <div className="h-40 w-full rounded-xl border border-line bg-canvas p-3.5">

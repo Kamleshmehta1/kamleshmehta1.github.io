@@ -114,7 +114,11 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                   index === 0 && category === 'All' && !query ? 'xl:col-span-2' : ''
                 }`}
               >
-                <ProjectPreview type={project.visualType} />
+                <ProjectPreview
+                  type={project.visualType}
+                  imageUrl={project.previewImageUrl}
+                  alt={project.title}
+                />
 
                 <div className="mt-4 flex flex-1 flex-col">
                   <div className="mb-2.5 flex items-center justify-between gap-2">
