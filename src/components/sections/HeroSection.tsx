@@ -127,10 +127,13 @@ export const HeroSection: React.FC = () => {
                     {profile.availabilityText}
                   </Badge>
                 )}
-                <span className="font-mono text-xs text-muted">{activeRole}</span>
               </div>
 
-              <h1 className="mt-6 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl xl:text-[4rem] xl:leading-[1.03]">
+              <p className="mt-4 font-mono text-xs uppercase tracking-[0.16em] text-accent">
+                {activeRole}
+              </p>
+
+              <h1 className="mt-2 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl xl:text-[4rem] xl:leading-[1.03]">
                 {profile.name} builds{' '}
                 <span className="font-serif text-[1.1em] font-normal italic text-accent">
                   resilient

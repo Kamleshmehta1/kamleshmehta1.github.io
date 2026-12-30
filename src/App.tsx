@@ -49,7 +49,7 @@ const SectionFallback: React.FC = () => (
 );
 
 const PortfolioShell: React.FC = () => {
-  const { commandOpen, studioOpen } = usePortfolio();
+  const { data, commandOpen, studioOpen } = usePortfolio();
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
   return (
@@ -87,7 +87,12 @@ const PortfolioShell: React.FC = () => {
 
       {selectedProject && (
         <Suspense fallback={null}>
-          <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+          <ProjectModal
+            project={selectedProject}
+            allProjects={data.projects}
+            onSelectProject={setSelectedProject}
+            onClose={() => setSelectedProject(null)}
+          />
         </Suspense>
       )}
 

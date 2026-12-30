@@ -1,15 +1,56 @@
-import React from 'react';
-import { ArrowUpRight, CheckCircle2, Github } from 'lucide-react';
+import React, { useEffect } from 'react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  Github,
+  Play,
+} from 'lucide-react';
 import type { ProjectItem } from '../../types/portfolio';
 import { Badge } from '../ui/Badge';
 import { Modal } from '../ui/Modal';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
+  allProjects: ProjectItem[];
+  onSelectProject: (project: ProjectItem) => void;
   onClose: () => void;
 }
 
-export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
+const LAB_MATCH_IDS = new Set(['scanner-npm', 'stock-chart', 'cfrs', 'sfi', 'lds']);
+
+export const ProjectModal: React.FC<ProjectModalProps> = ({
+  project,
+  allProjects,
+  onSelectProject,
+  onClose,
+}) => {
+  const currentIndex = project ? allProjects.findIndex((p) => p.id === project.id) : -1;
+  const hasPrev = currentIndex > 0;
+  const hasNext = currentIndex >= 0 && currentIndex < allProjects.length - 1;
+
+  useEffect(() => {
+    if (!project) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'ArrowLeft' && hasPrev) {
+        onSelectProject(allProjects[currentIndex - 1]);
+      }
+      if (event.key === 'ArrowRight' && hasNext) {
+        onSelectProject(allProjects[currentIndex + 1]);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [project, hasPrev, hasNext, allProjects, currentIndex, onSelectProject]);
+
+  const jumpToLab = () => {
+    onClose();
+    window.setTimeout(() => {
+      document.getElementById('lab')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
+  };
+
   return (
     <Modal open={Boolean(project)} onClose={onClose} titleId="case-study-title">
       {project && (
@@ -18,6 +59,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             <Badge variant="accent">{project.category}</Badge>
             <Badge variant="outline">{project.status}</Badge>
             <span className="font-mono text-[11px] text-muted">{project.period}</span>
+            {currentIndex >= 0 && (
+              <span className="ml-auto font-mono text-[11px] text-muted">
+                {currentIndex + 1} / {allProjects.length}
+              </span>
+            )}
           </div>
 
           <h3 id="case-study-title" className="pr-10 font-display text-2xl font-bold text-ink sm:text-3xl">
@@ -86,8 +132,18 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             </div>
           </div>
 
-          {(project.liveUrl || project.repoUrl) && (
-            <div className="mt-6 flex flex-wrap gap-3 border-t border-line pt-5">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
+            <div className="flex flex-wrap gap-2">
+              {LAB_MATCH_IDS.has(project.id) && (
+                <button
+                  type="button"
+                  onClick={jumpToLab}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-accent/35 bg-accent/10 px-3.5 py-2 text-xs font-semibold text-accent hover:bg-accent/20"
+                >
+                  <Play className="h-3.5 w-3.5" />
+                  Explore in Lab
+                </button>
+              )}
               {project.liveUrl && (
                 <a
                   href={project.liveUrl}
@@ -111,7 +167,28 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                 </a>
               )}
             </div>
-          )}
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                disabled={!hasPrev}
+                onClick={() => hasPrev && onSelectProject(allProjects[currentIndex - 1])}
+                className="inline-flex items-center gap-1 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink transition hover:border-accent/45 disabled:opacity-35"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                Prev
+              </button>
+              <button
+                type="button"
+                disabled={!hasNext}
+                onClick={() => hasNext && onSelectProject(allProjects[currentIndex + 1])}
+                className="inline-flex items-center gap-1 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink transition hover:border-accent/45 disabled:opacity-35"
+              >
+                Next
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </Modal>

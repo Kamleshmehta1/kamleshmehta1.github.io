@@ -16,6 +16,7 @@ export const ContactSection: React.FC = () => {
   const [message, setMessage] = useState('');
   const [website, setWebsite] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [slowRequest, setSlowRequest] = useState(false);
   const [sent, setSent] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -44,6 +45,8 @@ export const ContactSection: React.FC = () => {
     }
 
     setSubmitting(true);
+    setSlowRequest(false);
+    const wakeTimer = window.setTimeout(() => setSlowRequest(true), 3500);
     try {
       if (profile.apiBaseUrl.trim()) {
         const result = await submitContactMessage(profile.apiBaseUrl, {
@@ -82,6 +85,8 @@ export const ContactSection: React.FC = () => {
       const msg = error instanceof Error ? error.message : 'Could not deliver message.';
       showToast(msg, 'error');
     } finally {
+      window.clearTimeout(wakeTimer);
+      setSlowRequest(false);
       setSubmitting(false);
     }
   };
@@ -255,12 +260,18 @@ export const ContactSection: React.FC = () => {
                   <Send className="h-4 w-4" />
                   {submitting ? 'Sending...' : 'Send Message'}
                 </Button>
-                {sent && (
+                {sent && !submitting && (
                   <span className="font-mono text-xs text-accent">
                     Received — thanks for reaching out.
                   </span>
                 )}
               </div>
+
+              {slowRequest && submitting && (
+                <p className="mt-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2 font-mono text-[11px] text-amber-500">
+                  Waking up free backend server (first request can take ~30–45s) — please hold on.
+                </p>
+              )}
             </form>
           </SpotlightCard>
         </div>

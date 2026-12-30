@@ -1,6 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { useGitHub } from '../hooks/useGitHub';
-import { usePortfolioData } from '../hooks/usePortfolioData';
+import { usePortfolioData, type SyncStatus } from '../hooks/usePortfolioData';
 import { useTheme } from '../hooks/useTheme';
 import { useToast } from '../hooks/useToast';
 import type {
@@ -14,6 +14,7 @@ import type {
 interface PortfolioContextValue {
   data: PortfolioData;
   isCustomized: boolean;
+  syncStatus: SyncStatus;
   updateData: (updater: PortfolioData | ((prev: PortfolioData) => PortfolioData)) => void;
   resetData: () => void;
   isDark: boolean;
@@ -35,7 +36,7 @@ interface PortfolioContextValue {
 const PortfolioContext = createContext<PortfolioContextValue | null>(null);
 
 export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { data, isCustomized, updateData, resetData } = usePortfolioData();
+  const { data, isCustomized, syncStatus, updateData, resetData } = usePortfolioData();
   const { isDark, toggleTheme } = useTheme();
   const { toasts, showToast, dismissToast } = useToast();
   const github = useGitHub(data.profile.githubUsername, data.githubConfig.enableLiveSync);
@@ -53,8 +54,18 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         setCommandOpen(false);
       }
     };
+    const openAdminFromHash = () => {
+      if (window.location.hash === '#admin') {
+        setStudioOpen(true);
+      }
+    };
+    openAdminFromHash();
+    window.addEventListener('hashchange', openAdminFromHash);
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('hashchange', openAdminFromHash);
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, []);
 
   const setAccentPreset = useCallback(
@@ -76,6 +87,7 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     () => ({
       data,
       isCustomized,
+      syncStatus,
       updateData,
       resetData: handleReset,
       isDark,
@@ -96,6 +108,7 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     [
       data,
       isCustomized,
+      syncStatus,
       updateData,
       handleReset,
       isDark,

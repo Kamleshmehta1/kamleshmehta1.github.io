@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
-import { Command, Menu, Moon, SlidersHorizontal, Sun, X } from 'lucide-react';
+import { Command, FileText, Menu, Moon, Sun, X } from 'lucide-react';
 import { NAV_LINKS } from '../../constants/navigation';
 import { usePortfolio } from '../../context/PortfolioContext';
 import { useActiveSection } from '../../hooks/useActiveSection';
 
 export const Navbar: React.FC = () => {
-  const { data, isDark, toggleTheme, isCustomized, setStudioOpen, setCommandOpen } =
-    usePortfolio();
+  const { data, isDark, toggleTheme, setCommandOpen } = usePortfolio();
   const activeId = useActiveSection();
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -15,13 +14,22 @@ export const Navbar: React.FC = () => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  const openResume = () => {
+    setMobileOpen(false);
+    if (data.profile.resumePdfUrl) {
+      window.open(data.profile.resumePdfUrl, '_blank', 'noopener,noreferrer');
+    } else {
+      window.print();
+    }
+  };
+
   return (
     <header className="no-print fixed left-0 right-0 top-0 z-40 border-b border-line/80 bg-canvas/85 backdrop-blur-xl">
       <div className="shell flex h-16 items-center justify-between gap-4">
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="flex items-center gap-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg"
+          className="flex items-center gap-3 rounded-lg text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           aria-label="Scroll to top"
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-accent/35 bg-accent/15 font-mono text-xs font-bold text-accent">
@@ -82,13 +90,12 @@ export const Navbar: React.FC = () => {
 
           <button
             type="button"
-            onClick={() => setStudioOpen(true)}
-            className="flex h-9 items-center gap-1.5 rounded-lg border border-accent/35 bg-accent/10 px-3 text-xs font-semibold text-accent transition hover:bg-accent/20"
-            aria-label="Open portfolio studio"
+            onClick={openResume}
+            className="flex h-9 items-center gap-1.5 rounded-lg bg-accent px-3.5 text-xs font-semibold text-white transition hover:brightness-110"
+            aria-label="Open resume"
           >
-            <SlidersHorizontal className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Studio</span>
-            {isCustomized && <span className="h-1.5 w-1.5 rounded-full bg-accent" />}
+            <FileText className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Resume</span>
           </button>
 
           <button

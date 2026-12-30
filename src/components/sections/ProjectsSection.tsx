@@ -1,9 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowUpRight, Building2, Edit3, Search } from 'lucide-react';
+import { ArrowUpRight, Building2, Search } from 'lucide-react';
 import { usePortfolio } from '../../context/PortfolioContext';
 import type { ProjectCategory, ProjectItem } from '../../types/portfolio';
 import { Badge } from '../ui/Badge';
-import { Button } from '../ui/Button';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
 import { SpotlightCard } from '../ui/SpotlightCard';
@@ -23,7 +22,7 @@ interface ProjectsSectionProps {
 }
 
 export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProject }) => {
-  const { data, setStudioOpen } = usePortfolio();
+  const { data } = usePortfolio();
   const [category, setCategory] = useState<'All' | ProjectCategory>('All');
   const [query, setQuery] = useState('');
 
@@ -50,12 +49,6 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
             title="Production systems &"
             accentWord="case studies"
             description="Scannable summaries upfront — click any project card to open its engineering breakdown, trade-offs, and metrics."
-            action={
-              <Button variant="accent-outline" size="sm" onClick={() => setStudioOpen(true)}>
-                <Edit3 className="h-3.5 w-3.5" />
-                Manage Projects
-              </Button>
-            }
           />
         </Reveal>
 

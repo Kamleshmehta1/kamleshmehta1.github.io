@@ -20,7 +20,7 @@ import type { InboxMessage } from '../../types/portfolio';
 const TOKEN_KEY = 'km_admin_token';
 
 export const AdminTab: React.FC = () => {
-  const { data, showToast } = usePortfolio();
+  const { data, syncStatus, showToast } = usePortfolio();
   const baseUrl = data.profile.apiBaseUrl.trim();
 
   const [token, setToken] = useState<string>(() => {
@@ -34,6 +34,7 @@ export const AdminTab: React.FC = () => {
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [messages, setMessages] = useState<InboxMessage[]>([]);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
   const loadMessages = useCallback(async () => {
     if (!baseUrl || !token) return;
@@ -103,9 +104,14 @@ export const AdminTab: React.FC = () => {
 
   const handleDelete = async (id: string) => {
     if (!baseUrl || !token) return;
+    if (confirmDeleteId !== id) {
+      setConfirmDeleteId(id);
+      return;
+    }
     try {
       await removeInboxMessage(baseUrl, token, id);
       setMessages((prev) => prev.filter((m) => m.id !== id));
+      setConfirmDeleteId(null);
       showToast('Message deleted.', 'info');
     } catch {
       showToast('Could not delete message.', 'error');
@@ -187,9 +193,19 @@ export const AdminTab: React.FC = () => {
       </div>
 
       <div className="flex items-center justify-between">
-        <p className="font-mono text-[10px] uppercase tracking-wider text-muted">
-          Inbox ({messages.length})
-        </p>
+        <div className="flex items-center gap-2">
+          <p className="font-mono text-[10px] uppercase tracking-wider text-muted">
+            Inbox ({messages.length})
+          </p>
+          <span className="inline-flex items-center gap-1 rounded-full border border-line bg-canvas px-2 py-0.5 font-mono text-[9px] text-muted">
+            <span
+              className={`h-1.5 w-1.5 rounded-full ${
+                syncStatus === 'live' ? 'bg-accent' : 'bg-amber-400'
+              }`}
+            />
+            {syncStatus}
+          </span>
+        </div>
         <button
           type="button"
           onClick={loadMessages}
@@ -230,10 +246,14 @@ export const AdminTab: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => handleDelete(item.id)}
-                    title="Delete message"
-                    className="flex h-6 w-6 items-center justify-center rounded text-muted hover:text-rose-500"
+                    title={confirmDeleteId === item.id ? 'Click again to confirm delete' : 'Delete message'}
+                    className={`flex h-6 items-center justify-center rounded px-1.5 font-mono text-[10px] ${
+                      confirmDeleteId === item.id
+                        ? 'bg-rose-500/20 text-rose-500'
+                        : 'text-muted hover:text-rose-500'
+                    }`}
                   >
-                    <Trash2 className="h-3.5 w-3.5" />
+                    {confirmDeleteId === item.id ? 'Confirm?' : <Trash2 className="h-3.5 w-3.5" />}
                   </button>
                 </div>
               </div>

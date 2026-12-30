@@ -6,6 +6,8 @@ import { readJson, removeKey, writeJson } from '../utils/storage';
 
 const DATA_KEY = 'km_portfolio_data';
 
+export type SyncStatus = 'syncing' | 'live' | 'static';
+
 export function usePortfolioData() {
   const [data, setData] = useState<PortfolioData>(() => {
     const saved = readJson<PortfolioData>(localStorage, DATA_KEY);
@@ -24,12 +26,19 @@ export function usePortfolioData() {
     return Boolean(saved && saved.schemaVersion === DEFAULT_DATA.schemaVersion);
   });
 
+  const [syncStatus, setSyncStatus] = useState<SyncStatus>(() =>
+    data.profile.apiBaseUrl?.trim() ? 'syncing' : 'static'
+  );
+
   useEffect(() => {
     document.documentElement.setAttribute('data-accent', data.profile.accentPreset || 'emerald');
   }, [data.profile.accentPreset]);
 
   useEffect(() => {
-    if (isCustomized) return;
+    if (isCustomized) {
+      setSyncStatus('static');
+      return;
+    }
     let active = true;
 
     const loadInitial = async () => {
@@ -39,8 +48,10 @@ export function usePortfolioData() {
         if (active && json?.profile && Array.isArray(json.projects)) {
           setData(json);
           if (json.profile.apiBaseUrl?.trim()) {
+            setSyncStatus('syncing');
             const remote = await fetchRemotePortfolio(json.profile.apiBaseUrl).catch(() => null);
-            if (active && remote) {
+            if (!active) return;
+            if (remote) {
               setData({
                 ...remote,
                 profile: {
@@ -48,11 +59,16 @@ export function usePortfolioData() {
                   apiBaseUrl: remote.profile.apiBaseUrl || json.profile.apiBaseUrl,
                 },
               });
+              setSyncStatus('live');
+            } else {
+              setSyncStatus('static');
             }
+          } else {
+            setSyncStatus('static');
           }
         }
       } catch {
-        return;
+        if (active) setSyncStatus('static');
       }
     };
 
@@ -85,5 +101,5 @@ export function usePortfolioData() {
     setData(DEFAULT_DATA);
   }, []);
 
-  return { data, isCustomized, updateData, resetData };
+  return { data, isCustomized, syncStatus, updateData, resetData };
 }

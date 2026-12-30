@@ -24,6 +24,7 @@ export const ProjectsTab: React.FC = () => {
   const [status, setStatus] = useState<ProjectStatus>('Production');
   const [summary, setSummary] = useState('');
   const [tech, setTech] = useState('React.js, TypeScript');
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
   const handleAdd = (event: React.FormEvent) => {
     event.preventDefault();
@@ -59,10 +60,15 @@ export const ProjectsTab: React.FC = () => {
   };
 
   const handleDelete = (id: string) => {
+    if (confirmDeleteId !== id) {
+      setConfirmDeleteId(id);
+      return;
+    }
     updateData((prev) => ({
       ...prev,
       projects: prev.projects.filter((item) => item.id !== id),
     }));
+    setConfirmDeleteId(null);
     showToast('Project removed', 'info');
   };
 
@@ -153,9 +159,13 @@ export const ProjectsTab: React.FC = () => {
               type="button"
               onClick={() => handleDelete(item.id)}
               aria-label={`Delete ${item.title}`}
-              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-rose-500/15 hover:text-rose-500"
+              className={`flex h-7 shrink-0 items-center justify-center rounded-lg px-2 font-mono text-[10px] ${
+                confirmDeleteId === item.id
+                  ? 'bg-rose-500/20 text-rose-500'
+                  : 'text-muted hover:bg-rose-500/15 hover:text-rose-500'
+              }`}
             >
-              <Trash2 className="h-3.5 w-3.5" />
+              {confirmDeleteId === item.id ? 'Confirm?' : <Trash2 className="h-3.5 w-3.5" />}
             </button>
           </div>
         ))}
