@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 5,
   "lastUpdated": "2026-12-30",
   "profile": {
     "name": "Kamlesh Mehta",
@@ -28,7 +28,7 @@
     "leetcodeSolved": "115+",
     "avatarUrl": "https://avatars.githubusercontent.com/u/81505652?v=4",
     "resumePdfUrl": "",
-    "apiBaseUrl": "",
+    "apiBaseUrl": "https://kamlesh-portfolio-api.onrender.com",
     "formspreeEndpoint": "",
     "accentPreset": "emerald",
     "footerNote": "Built with React, TypeScript, Vite & Tailwind CSS. Update content anytime via Studio or public/data/portfolioData.json."
