@@ -14,16 +14,16 @@ export const Footer: React.FC = () => {
   return (
     <footer className="no-print safe-bottom border-t border-line bg-surface/50 pt-8 sm:pt-10">
       <div className="shell">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
-          <div className="flex items-start justify-between gap-4 sm:block">
-            <div className="flex items-center gap-3">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex items-center justify-between gap-4 lg:justify-start">
+            <div className="flex min-w-0 items-center gap-3">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-accent/35 bg-accent/15 font-mono text-xs font-bold text-accent">
                 {profile.initials}
               </span>
-              <div>
-                <p className="font-display text-sm font-bold text-ink">{profile.name}</p>
-                <p className="font-mono text-[11px] text-muted">
-                  {profile.role.split('|')[0].trim()} · {profile.location.split(',')[0].trim()}
+              <div className="min-w-0">
+                <p className="truncate font-display text-sm font-bold text-ink">{profile.name}</p>
+                <p className="truncate font-mono text-[11px] text-muted">
+                  {profile.role.split('|')[0].trim()}
                 </p>
               </div>
             </div>
@@ -32,7 +32,7 @@ export const Footer: React.FC = () => {
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               aria-label="Scroll to top"
-              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-line bg-canvas px-3 font-mono text-[11px] text-muted transition hover:border-accent/45 hover:text-accent sm:hidden"
+              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-line bg-canvas px-3 font-mono text-[11px] text-muted transition hover:border-accent/45 hover:text-accent lg:hidden"
             >
               <ArrowUp className="h-3.5 w-3.5" />
               Top
@@ -41,17 +41,24 @@ export const Footer: React.FC = () => {
 
           <nav
             aria-label="Footer navigation"
-            className="grid grid-cols-3 gap-x-4 gap-y-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-5"
+            className="grid grid-cols-3 gap-1 border-y border-line/60 py-2.5 sm:flex sm:flex-nowrap sm:items-center sm:justify-center sm:gap-1 lg:border-0 lg:py-0"
           >
-            {NAV_LINKS.map((link) => (
-              <button
-                key={link.id}
-                type="button"
-                onClick={() => jumpTo(link.id)}
-                className="text-left text-xs font-medium text-muted transition hover:text-accent sm:text-[13px]"
-              >
-                {link.label}
-              </button>
+            {NAV_LINKS.map((link, index) => (
+              <React.Fragment key={link.id}>
+                <button
+                  type="button"
+                  onClick={() => jumpTo(link.id)}
+                  className="flex min-h-[38px] items-center justify-center whitespace-nowrap rounded-lg px-2.5 text-xs font-medium text-ink/75 transition hover:bg-accent/10 hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:min-h-[34px] sm:px-3 sm:text-[13px] lg:px-2.5 xl:px-3"
+                >
+                  {link.label}
+                </button>
+                {index < NAV_LINKS.length - 1 && (
+                  <span
+                    aria-hidden="true"
+                    className="hidden h-1 w-1 shrink-0 rounded-full bg-line sm:inline-block"
+                  />
+                )}
+              </React.Fragment>
             ))}
           </nav>
 
@@ -59,14 +66,14 @@ export const Footer: React.FC = () => {
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             aria-label="Scroll to top"
-            className="hidden h-9 shrink-0 items-center gap-1.5 rounded-lg border border-line bg-canvas px-3 font-mono text-[11px] text-muted transition hover:border-accent/45 hover:text-accent sm:inline-flex"
+            className="hidden h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-line bg-canvas px-3.5 font-mono text-[11px] text-muted transition hover:border-accent/45 hover:text-accent lg:inline-flex"
           >
             <ArrowUp className="h-3.5 w-3.5" />
             Back to top
           </button>
         </div>
 
-        <div className="mt-6 flex flex-col gap-4 border-t border-line/70 pt-5 sm:mt-8 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-5 flex flex-col gap-4 pt-0 sm:flex-row sm:items-center sm:justify-between lg:mt-8 lg:border-t lg:border-line/70 lg:pt-5">
           <div className="flex items-center justify-between gap-4 sm:justify-start">
             <div className="flex items-center gap-2">
               <a

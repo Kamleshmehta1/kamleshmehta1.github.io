@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 10,
+  "schemaVersion": 11,
   "lastUpdated": "2026-12-30",
   "profile": {
     "name": "Kamlesh Mehta",
@@ -12,7 +12,7 @@
       "React.js & TypeScript Developer"
     ],
     "tagline": "React.js • TypeScript • Frontend Architecture • Redux Toolkit • Full Stack Development",
-    "summary": "Building scalable enterprise applications, reusable frontend architectures and developer-focused engineering solutions. 5+ years of experience with React.js, TypeScript, Redux Toolkit, RTK Query, internal NPM libraries, and hands-on ASP.NET Core and SQL Server integration.",
+    "summary": "Building scalable enterprise applications, internal reusable NPM libraries and clean frontend architectures. 5+ years of experience with React.js, TypeScript, Redux Toolkit, RTK Query, shared UI/auth packages, and hands-on ASP.NET Core and SQL Server integration.",
     "location": "Ahmedabad, Gujarat, India",
     "timezone": "Asia/Kolkata",
     "availabilityText": "Available for Hire",
@@ -48,7 +48,7 @@
     "linkedinUrl": "https://www.linkedin.com/in/kamlesh-mehta-70b431130/",
     "leetcodeUrl": "https://leetcode.com/u/kamleshm1999/",
     "leetcodeRepoUrl": "https://github.com/Kamleshmehta1/neetcode-submissions",
-    "leetcodeSolved": "125+",
+    "leetcodeSolved": "115+",
     "avatarUrl": "https://avatars.githubusercontent.com/u/81505652?v=4",
     "resumePdfUrl": "./Kamlesh_Mehta_Resume.pdf",
     "apiBaseUrl": "https://kamlesh-portfolio-api.onrender.com",
@@ -89,7 +89,7 @@
     },
     {
       "id": "dsa",
-      "value": "125+",
+      "value": "115+",
       "label": "LeetCode Problems Solved",
       "detail": "Consistent DSA & problem-solving practice"
     }
@@ -398,6 +398,7 @@
         "Implemented nested routing, middleware, centralized error handling, JWT/Microsoft Identity RBAC, multi-step forms (React Hook Form, Yup), dynamic data grids, interactive charts, and responsive UIs across web, Android, iOS, and macOS.",
         "Led a 3-member frontend team and later assumed sole frontend ownership across all three enterprise applications.",
         "Handled client requirement discussions, technical decisions, change requests, and sprint demonstrations.",
+        "Built and published multiple internal reusable NPM libraries (Nexus Repository) covering shared forms, input fields, authentication flows, roles and permissions (RBAC), and header/footer layout shells across enterprise applications.",
         "Independently developed scan-app-file-generate (TypeScript, Dynamsoft SDK, TWAIN, barcode scanning, PNG/JPG-to-PDF conversion, Blob/PDF generation, printing, IndexedDB), published internally via Jenkins CI/CD to Nexus Repository.",
         "Partnered on ASP.NET Core REST APIs, C# endpoints, and SQL Server stored procedures, validating API contracts through Swagger."
       ],
@@ -544,8 +545,8 @@
       "description": "Modern bundling, internal package publishing, sprint delivery, and version control.",
       "skills": [
         { "name": "Vite", "appliedIn": "App & library builds" },
-        { "name": "NPM", "appliedIn": "Internal package management" },
-        { "name": "Nexus Repository", "appliedIn": "Private internal package registry" },
+        { "name": "NPM", "appliedIn": "Internal reusable UI, auth & scanning libraries" },
+        { "name": "Nexus Repository", "appliedIn": "Private registry for internal NPM packages" },
         { "name": "Jenkins", "appliedIn": "CI/CD build & release pipelines" },
         { "name": "Azure DevOps", "appliedIn": "Tickets, sprints & delivery" },
         { "name": "Git", "appliedIn": "Code reviews & version control" },

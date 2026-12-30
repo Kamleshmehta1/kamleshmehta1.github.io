@@ -16,7 +16,7 @@ export const BeyondCodeSection: React.FC = () => {
     {
       icon: Wrench,
       title: 'Reusable Developer Tools',
-      detail: 'Enjoy turning repeated application workflows into clean hooks, components, and internal NPM packages.',
+      detail: 'Turning repeated forms, input fields, auth/RBAC flows, and header/footer shells into internal reusable NPM libraries.',
     },
     {
       icon: Server,

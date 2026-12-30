@@ -225,7 +225,7 @@ export const HeroSection: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-6 flex flex-col gap-3 border-t border-line pt-5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4 sm:pt-6">
+            <div className="mt-6 flex flex-col gap-3.5 border-t border-line pt-5 sm:mt-8 sm:gap-4 sm:pt-6">
               <div className="grid grid-cols-1 gap-2.5 sm:flex sm:flex-wrap sm:items-center">
                 <Button
                   variant="primary"
@@ -259,16 +259,19 @@ export const HeroSection: React.FC = () => {
                     <span>Let&apos;s Connect</span>
                   </Button>
                 </div>
+              </div>
+
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="flex min-h-[42px] w-full items-center justify-between gap-2 rounded-xl border border-line bg-canvas/80 px-3.5 py-2 font-mono text-xs text-muted transition hover:border-accent/45 hover:text-ink sm:min-h-0 sm:w-auto sm:justify-start sm:border-transparent sm:bg-transparent sm:px-2"
+                  className="flex min-h-[42px] w-full items-center justify-between gap-2 rounded-xl border border-line bg-canvas/80 px-3.5 py-2 font-mono text-xs text-muted transition hover:border-accent/45 hover:text-ink sm:min-h-0 sm:w-auto sm:justify-start sm:border-0 sm:bg-transparent sm:p-0"
                 >
                   <span className="inline-flex min-w-0 items-center gap-2">
-                    <Mail className="h-3.5 w-3.5 shrink-0 text-accent sm:hidden" />
+                    <Mail className="h-3.5 w-3.5 shrink-0 text-accent" />
                     <span className="truncate text-ink/90 sm:text-muted">{profile.email}</span>
                   </span>
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-line bg-elevated px-2 py-0.5 text-[10px] text-ink/80 sm:border-0 sm:bg-transparent sm:p-0">
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-line bg-elevated px-2 py-0.5 text-[10px] text-ink/80 sm:border-0 sm:bg-transparent sm:p-0 sm:text-muted">
                     {copied ? (
                       <>
                         <Check className="h-3.5 w-3.5 text-accent" />
@@ -276,52 +279,45 @@ export const HeroSection: React.FC = () => {
                       </>
                     ) : (
                       <>
-                        <Copy className="h-3 w-3" />
+                        <Copy className="h-3.5 w-3.5" />
                         <span className="sm:hidden">Copy</span>
                       </>
                     )}
                   </span>
                 </button>
-              </div>
 
-              <div className="grid grid-cols-3 gap-2 sm:flex sm:items-center">
-                <a
-                  href={profile.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub profile"
-                  className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl border border-line bg-canvas px-2 text-xs font-medium text-muted transition hover:border-accent/45 hover:text-accent sm:h-10 sm:w-10 sm:px-0"
-                >
-                  <Github className="h-4 w-4 shrink-0" />
-                  <span className="sm:hidden">GitHub</span>
-                </a>
-                <a
-                  href={profile.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn profile"
-                  className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl border border-line bg-canvas px-2 text-xs font-medium text-muted transition hover:border-accent/45 hover:text-accent sm:h-10 sm:w-10 sm:px-0"
-                >
-                  <Linkedin className="h-4 w-4 shrink-0" />
-                  <span className="sm:hidden">LinkedIn</span>
-                </a>
-                <a
-                  href={profile.leetcodeUrl || profile.leetcodeRepoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LeetCode profile"
-                  className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl border border-line bg-canvas px-2 text-xs font-medium text-muted transition hover:border-accent/45 hover:text-accent sm:h-10 sm:px-3 sm:font-mono"
-                >
-                  <Code2 className="h-4 w-4 shrink-0" />
-                  <span>LeetCode</span>
-                </a>
-                <a
-                  href={`mailto:${profile.email}`}
-                  aria-label="Send email"
-                  className="hidden h-10 w-10 items-center justify-center rounded-xl border border-line bg-canvas text-muted transition hover:border-accent/45 hover:text-accent sm:flex"
-                >
-                  <Mail className="h-4 w-4" />
-                </a>
+                <div className="grid grid-cols-3 gap-2 sm:flex sm:items-center sm:gap-5">
+                  <a
+                    href={profile.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub profile"
+                    className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl border border-line bg-canvas px-2 text-xs font-medium text-muted transition hover:border-accent/45 hover:text-accent sm:h-auto sm:border-0 sm:bg-transparent sm:p-0"
+                  >
+                    <Github className="h-4 w-4 shrink-0 sm:h-3.5 sm:w-3.5" />
+                    <span>GitHub</span>
+                  </a>
+                  <a
+                    href={profile.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn profile"
+                    className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl border border-line bg-canvas px-2 text-xs font-medium text-muted transition hover:border-accent/45 hover:text-accent sm:h-auto sm:border-0 sm:bg-transparent sm:p-0"
+                  >
+                    <Linkedin className="h-4 w-4 shrink-0 sm:h-3.5 sm:w-3.5" />
+                    <span>LinkedIn</span>
+                  </a>
+                  <a
+                    href={profile.leetcodeUrl || profile.leetcodeRepoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LeetCode profile"
+                    className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl border border-line bg-canvas px-2 text-xs font-medium text-muted transition hover:border-accent/45 hover:text-accent sm:h-auto sm:border-0 sm:bg-transparent sm:p-0"
+                  >
+                    <Code2 className="h-4 w-4 shrink-0 sm:h-3.5 sm:w-3.5" />
+                    <span>LeetCode</span>
+                  </a>
+                </div>
               </div>
             </div>
           </SpotlightCard>

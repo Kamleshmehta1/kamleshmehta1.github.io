@@ -47,8 +47,8 @@ const CASE_STUDIES: CaseStudy[] = [
         rationale: 'Removed boilerplate loading/error slices and centralized cache invalidation across 85 nested routes.',
       },
       {
-        choice: 'Shared hooks over per-screen state logic',
-        rationale: 'Kept forms, grids, and role checks uniform across a 3-member team and 3 separate compliance apps.',
+        choice: 'Internal NPM libraries over copy-pasted app modules',
+        rationale: 'Shared forms, input fields, auth/RBAC flows, and header/footer shells stayed consistent and easy to upgrade across all three enterprise apps.',
       },
     ],
     sections: [
@@ -62,13 +62,13 @@ const CASE_STUDIES: CaseStudy[] = [
       },
       {
         heading: 'Challenges & Solutions',
-        body: 'Eliminated repeated form and grid logic via ~100 reusable components and 31 unique custom hooks (27 shared/reusable). Balanced dense admin screens with responsive UI across web, Android, iOS, and macOS while collaborating directly on requirements, change requests, and sprint demos.',
+        body: 'Extracted repeated cross-app concerns into multiple internal reusable NPM libraries (published to Nexus Repository) covering shared forms, input fields, authentication flows, roles and permissions (RBAC), and header/footer layout shells — paired with ~100 reusable components and 31 custom hooks (27 shared/reusable). Balanced dense admin screens with responsive UI across web, Android, iOS, and macOS while collaborating directly on requirements, change requests, and sprint demos.',
       },
     ],
     bullets: [
+      'Packaged reusable forms, input fields, auth/RBAC flows, and header/footer shells as internal NPM libraries.',
       'Redux Toolkit + RTK Query centralized caching, invalidation, and predictable error translation.',
-      'Role-aware nested routing (85 routes in one app) protecting stakeholder views via RBAC.',
-      'Shared hook and component primitives kept code reviews consistent across a 3-member team.',
+      'Role-aware nested routing (85 routes in one app) protecting stakeholder views via shared permissions.',
     ],
     stack: [
       'React.js',
