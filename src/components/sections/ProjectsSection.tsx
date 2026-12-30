@@ -2,7 +2,6 @@ import React, { useMemo, useState } from 'react';
 import { ArrowUpRight, Building2, Search } from 'lucide-react';
 import { usePortfolio } from '../../context/PortfolioContext';
 import type { ProjectCategory, ProjectItem } from '../../types/portfolio';
-import { Badge } from '../ui/Badge';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
 import { SpotlightCard } from '../ui/SpotlightCard';
@@ -57,14 +56,14 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
           />
         </Reveal>
 
-        <div className="mb-7 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-wrap gap-1.5">
+        <div className="mb-6 flex flex-col gap-3 md:mb-7 md:flex-row md:items-center md:justify-between">
+          <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:gap-1.5">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setCategory(cat)}
-                className={`min-h-[40px] rounded-lg px-3.5 py-2 text-xs font-medium transition sm:min-h-0 sm:py-1.5 ${
+                className={`min-h-[40px] whitespace-nowrap rounded-lg px-2 py-2 text-[11.5px] font-medium transition sm:min-h-0 sm:px-3.5 sm:py-1.5 sm:text-xs ${
                   category === cat
                     ? 'bg-accent text-white dark:text-zinc-950'
                     : 'border border-line bg-surface text-muted hover:border-accent/45 hover:text-ink'
@@ -127,42 +126,40 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                 />
 
                 <div className="mt-4 flex flex-1 flex-col">
-                  <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5">
-                      <Badge variant="accent">{project.category}</Badge>
-                      <Badge variant="outline">{project.status}</Badge>
-                    </div>
-                    {!project.previewImageUrl && (
-                      <span className="font-mono text-[10px] text-muted/80">Illustration</span>
-                    )}
+                  <div className="mb-2 flex items-center justify-between gap-2 font-mono text-[10.5px]">
+                    <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-[0.1em] text-accent">
+                      {project.category}
+                      <span className="font-normal text-muted/60" aria-hidden="true">·</span>
+                      <span className="font-normal normal-case tracking-normal text-muted">
+                        {project.status}
+                      </span>
+                    </span>
+                    <span className="shrink-0 whitespace-nowrap text-muted">
+                      {project.period
+                        .replace('September', 'Sep')
+                        .replace('January', 'Jan')
+                        .replace('March', 'Mar')}
+                    </span>
                   </div>
 
                   <h3 className="font-display text-lg font-bold leading-snug text-ink transition-colors group-hover:text-accent sm:text-xl">
                     {project.title}
                   </h3>
-                  <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11px] text-muted">
-                    <span className="inline-flex min-w-0 items-center gap-1.5">
-                      <Building2 className="h-3.5 w-3.5 shrink-0" />
-                      <span className="truncate">{project.company}</span>
-                    </span>
-                    <span className="whitespace-nowrap text-ink/70">{project.period}</span>
+                  <p className="mt-1 flex items-center gap-1.5 text-xs text-muted">
+                    <Building2 className="h-3.5 w-3.5 shrink-0 text-muted/80" />
+                    <span className="truncate">{project.company}</span>
                   </p>
-                  <p className="mt-2.5 line-clamp-3 flex-1 text-sm leading-relaxed text-muted">
+                  <p className="mt-3 flex-1 text-[13.5px] leading-relaxed text-muted">
                     {project.summary}
                   </p>
 
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {project.tech.slice(0, 5).map((item) => (
-                      <span
-                        key={item}
-                        className="rounded-md border border-line/70 bg-elevated px-2.5 py-1 font-mono text-[11px] text-ink/90 sm:px-2 sm:py-0.5 sm:text-[10px]"
-                      >
-                        {item}
-                      </span>
-                    ))}
-                    {project.tech.length > 5 && (
-                      <span className="rounded-md bg-elevated px-2.5 py-1 font-mono text-[11px] text-muted sm:px-2 sm:py-0.5 sm:text-[10px]">
-                        +{project.tech.length - 5}
+                  <div className="mt-4 flex items-center justify-between gap-3 font-mono text-[11px] text-muted">
+                    <span className="truncate text-ink/80">
+                      {project.tech.slice(0, 3).join(' · ')}
+                    </span>
+                    {project.tech.length > 3 && (
+                      <span className="shrink-0 tabular-nums text-muted">
+                        +{project.tech.length - 3}
                       </span>
                     )}
                   </div>

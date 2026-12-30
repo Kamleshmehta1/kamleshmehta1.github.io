@@ -8,6 +8,7 @@ import { SpotlightCard } from '../ui/SpotlightCard';
 interface CaseStudy {
   id: string;
   label: string;
+  shortLabel: string;
   title: string;
   subtitle: string;
   icon: React.FC<{ className?: string }>;
@@ -23,6 +24,7 @@ const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'enterprise-arch',
     label: 'Enterprise Architecture',
+    shortLabel: 'Architecture',
     title: 'Enterprise Frontend Architecture',
     subtitle: 'Scalable React.js + TypeScript foundation across three compliance web applications',
     icon: Layers,
@@ -84,6 +86,7 @@ const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'scanning-lib',
     label: 'scan-app-file-generate',
+    shortLabel: 'Scanner Lib',
     title: 'scan-app-file-generate',
     subtitle: 'Internal TypeScript NPM scanning library published to Nexus Repository',
     icon: ScanLine,
@@ -146,6 +149,7 @@ const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'financial-viz',
     label: 'D3.js Stock Charts',
+    shortLabel: 'D3 Charts',
     title: 'Advanced D3.js Stock Chart Application',
     subtitle: 'Interactive React.js and D3.js charting across four financial chart modes',
     icon: LineChart,
@@ -213,7 +217,11 @@ export const CaseStudiesSection: React.FC = () => {
           />
         </Reveal>
 
-        <div className="mb-5 flex flex-wrap gap-2 sm:mb-6" role="tablist" aria-label="Engineering case studies">
+        <div
+          className="mb-5 grid grid-cols-3 gap-1 rounded-xl border border-line bg-surface p-1 sm:mb-6 sm:inline-flex sm:gap-1.5"
+          role="tablist"
+          aria-label="Engineering case studies"
+        >
           {CASE_STUDIES.map((study) => {
             const Icon = study.icon;
             const selected = study.id === activeId;
@@ -227,14 +235,15 @@ export const CaseStudiesSection: React.FC = () => {
                   setActiveId(study.id);
                   setOpenSectionIdx(0);
                 }}
-                className={`inline-flex min-h-[42px] items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition sm:min-h-0 sm:px-4 sm:py-2.5 ${
+                className={`inline-flex min-h-[42px] flex-col items-center justify-center gap-1 rounded-lg px-2 py-1.5 text-[11px] font-semibold transition sm:min-h-0 sm:flex-row sm:gap-2 sm:px-4 sm:py-2 sm:text-xs ${
                   selected
-                    ? 'border-accent bg-accent text-white dark:text-zinc-950'
-                    : 'border-line bg-surface text-muted hover:border-accent/45 hover:text-ink'
+                    ? 'bg-accent text-white dark:text-zinc-950'
+                    : 'text-muted hover:bg-elevated/70 hover:text-ink'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5 shrink-0" />
-                {study.label}
+                <span className="truncate sm:hidden">{study.shortLabel}</span>
+                <span className="hidden whitespace-nowrap sm:inline">{study.label}</span>
               </button>
             );
           })}
@@ -345,15 +354,18 @@ export const CaseStudiesSection: React.FC = () => {
               ))}
             </ul>
 
-            <div className="flex flex-wrap gap-1.5 lg:max-w-md lg:justify-end">
-              {active.stack.map((tech) => (
-                <span
-                  key={tech}
-                  className="rounded-lg border border-line bg-elevated px-2.5 py-1 font-mono text-[11px] text-ink/90 sm:text-[10px]"
-                >
-                  {tech}
-                </span>
-              ))}
+            <div className="border-t border-line pt-4 lg:w-80 lg:shrink-0 lg:border-t-0 lg:pt-0">
+              <p className="mb-2.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-accent">
+                Tech Stack
+              </p>
+              <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 font-mono text-[11.5px] text-ink/85">
+                {active.stack.map((tech) => (
+                  <li key={tech} className="flex min-w-0 items-center gap-2">
+                    <span className="h-1 w-1 shrink-0 rounded-full bg-accent/80" aria-hidden="true" />
+                    <span className="truncate">{tech}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </SpotlightCard>

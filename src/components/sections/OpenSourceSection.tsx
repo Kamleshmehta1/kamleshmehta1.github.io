@@ -3,7 +3,6 @@ import { ArrowUpRight, GitFork, Github, Search, Star } from 'lucide-react';
 import { LANGUAGE_COLORS } from '../../constants/themes';
 import { usePortfolio } from '../../context/PortfolioContext';
 import { formatShortDate, isNoiseRepo, prettifyRepoName } from '../../utils/formatters';
-import { Badge } from '../ui/Badge';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
 import { SpotlightCard } from '../ui/SpotlightCard';
@@ -82,23 +81,23 @@ export const OpenSourceSection: React.FC = () => {
             accentWord="repositories"
             description={`Synced directly from github.com/${githubProfile.login} (${nonForkRepos.length} active repositories). Toggle between curated highlights and the full list.`}
             action={
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="accent">
+              <div className="flex w-full items-center justify-between gap-3 lg:w-auto lg:justify-end">
+                <span className="inline-flex items-center gap-2 font-mono text-xs text-muted">
                   <span
-                    className={`h-1.5 w-1.5 rounded-full ${
+                    className={`h-2 w-2 rounded-full ${
                       githubLive ? 'bg-accent' : 'bg-amber-400'
                     }`}
                   />
-                  {githubLoading ? 'Syncing' : githubLive ? 'Live API' : 'Snapshot'}
-                </Badge>
-                <div className="flex rounded-lg border border-line bg-surface p-0.5">
+                  <span>{githubLoading ? 'Syncing…' : githubLive ? 'Live GitHub' : 'Snapshot'}</span>
+                </span>
+                <div className="inline-flex rounded-xl border border-line bg-surface p-1">
                   <button
                     type="button"
                     onClick={() => {
                       setCuratedOnly(true);
                       setLimit(6);
                     }}
-                    className={`min-h-[38px] rounded-md px-3.5 py-1.5 text-xs font-medium transition sm:min-h-0 sm:px-3 ${
+                    className={`min-h-[36px] whitespace-nowrap rounded-lg px-3.5 py-1.5 text-xs font-medium transition sm:min-h-0 sm:px-3 ${
                       curatedOnly ? 'bg-accent text-white dark:text-zinc-950' : 'text-muted hover:text-ink'
                     }`}
                   >
@@ -110,7 +109,7 @@ export const OpenSourceSection: React.FC = () => {
                       setCuratedOnly(false);
                       setLimit(15);
                     }}
-                    className={`min-h-[38px] rounded-md px-3.5 py-1.5 text-xs font-medium transition sm:min-h-0 sm:px-3 ${
+                    className={`min-h-[36px] whitespace-nowrap rounded-lg px-3.5 py-1.5 text-xs font-medium transition sm:min-h-0 sm:px-3 ${
                       !curatedOnly ? 'bg-accent text-white dark:text-zinc-950' : 'text-muted hover:text-ink'
                     }`}
                   >

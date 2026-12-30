@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 9,
+  "schemaVersion": 10,
   "lastUpdated": "2026-12-30",
   "profile": {
     "name": "Kamlesh Mehta",
@@ -15,7 +15,7 @@
     "summary": "Building scalable enterprise applications, reusable frontend architectures and developer-focused engineering solutions. 5+ years of experience with React.js, TypeScript, Redux Toolkit, RTK Query, internal NPM libraries, and hands-on ASP.NET Core and SQL Server integration.",
     "location": "Ahmedabad, Gujarat, India",
     "timezone": "Asia/Kolkata",
-    "availabilityText": "Actively Looking",
+    "availabilityText": "Available for Hire",
     "isAvailable": true,
     "availability": {
       "status": "actively_looking",
@@ -36,7 +36,7 @@
       "preferredLocations": [
         "India"
       ],
-      "description": "Actively interviewing for Senior Frontend, React.js, TypeScript, and Full Stack roles.",
+      "description": "Available for Senior Frontend, React.js, TypeScript, and Full Stack engineering roles.",
       "recruiterNote": "",
       "updatedAt": "2026-12-30"
     },

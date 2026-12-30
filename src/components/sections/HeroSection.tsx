@@ -111,57 +111,90 @@ export const HeroSection: React.FC = () => {
         <div className="grid gap-4 lg:grid-cols-12 lg:gap-5">
           <SpotlightCard className="flex flex-col justify-between p-5 sm:p-8 lg:col-span-8 lg:p-10">
             <div>
-              <div className="mb-5 flex flex-col gap-2 border-b border-line/80 pb-4 sm:mb-6 sm:flex-row sm:items-center sm:justify-between">
-                {availability.visible ? (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
-                    }
-                    className="group inline-flex min-h-[36px] flex-wrap items-center gap-x-2 gap-y-1 text-left transition hover:text-accent sm:min-h-0"
-                  >
+              {availability.visible && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+                  }
+                  className={`group -mx-5 -mt-5 mb-5 flex w-[calc(100%+2.5rem)] items-center justify-between gap-3 border-b px-5 py-3 text-left transition sm:-mx-8 sm:-mt-8 sm:mb-6 sm:w-[calc(100%+4rem)] sm:px-8 lg:-mx-10 lg:-mt-10 lg:w-[calc(100%+5rem)] lg:px-10 ${
+                    availability.status === 'actively_looking'
+                      ? 'border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/15'
+                      : availability.status === 'open'
+                      ? 'border-accent/25 bg-accent/10 hover:bg-accent/15'
+                      : availability.status === 'hiring'
+                      ? 'border-sky-500/25 bg-sky-500/10 hover:bg-sky-500/15'
+                      : 'border-line/80 bg-elevated/50 hover:bg-elevated'
+                  }`}
+                >
+                  <span className="inline-flex min-w-0 items-center gap-2.5">
                     <span className="relative flex h-2.5 w-2.5 shrink-0">
                       {availability.status === 'actively_looking' && (
-                        <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 motion-safe:animate-ping" />
+                        <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-80 motion-safe:animate-ping" />
                       )}
                       <span
                         className={`relative inline-flex h-2.5 w-2.5 rounded-full ${statusMeta.dotClass}`}
                       />
                     </span>
-                    <span className="font-mono text-xs font-semibold text-ink transition group-hover:text-accent">
+                    <span
+                      className={`truncate font-display text-[13.5px] font-bold tracking-tight sm:text-sm ${
+                        availability.status === 'actively_looking'
+                          ? 'text-emerald-600 dark:text-emerald-400'
+                          : availability.status === 'open'
+                          ? 'text-accent'
+                          : availability.status === 'hiring'
+                          ? 'text-sky-600 dark:text-sky-400'
+                          : 'text-ink'
+                      }`}
+                    >
                       {statusMeta.label}
                     </span>
+                  </span>
+
+                  <span className="inline-flex shrink-0 items-center gap-2 font-mono text-[11px] font-medium text-ink/75">
                     {availability.status !== 'not_looking' && (
-                      <span className="font-mono text-[11px] text-muted">
-                        · {availability.employmentTypes[0] || 'Full-time'} ·{' '}
+                      <span>
+                        {availability.employmentTypes[0] || 'Full-time'} ·{' '}
                         {availability.preferredLocations[0] || 'India'}
                       </span>
                     )}
-                  </button>
-                ) : (
-                  <span />
-                )}
+                    <ArrowDownRight
+                      className={`h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5 ${
+                        availability.status === 'actively_looking'
+                          ? 'text-emerald-600 dark:text-emerald-400'
+                          : 'text-muted'
+                      }`}
+                    />
+                  </span>
+                </button>
+              )}
 
-                <div className="flex items-center gap-2 font-mono text-[11px] text-muted">
-                  <MapPin className="h-3.5 w-3.5 shrink-0 text-accent" />
-                  <span>{shortCity}</span>
-                  <span className="opacity-40" aria-hidden="true">/</span>
-                  <Clock className="h-3.5 w-3.5 shrink-0 text-accent" />
-                  <span className="tabular-nums">{localTime || 'IST'}</span>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-accent sm:text-xs">
+                  {profile.role.split('|').map((part, idx) => (
+                    <span
+                      key={part.trim()}
+                      className={`items-center gap-2 whitespace-nowrap ${
+                        idx === 0 ? 'inline-flex' : 'hidden sm:inline-flex'
+                      }`}
+                    >
+                      {idx > 0 && (
+                        <span className="opacity-40" aria-hidden="true">
+                          /
+                        </span>
+                      )}
+                      {part.trim()}
+                    </span>
+                  ))}
                 </div>
-              </div>
 
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-accent sm:text-xs">
-                {profile.role.split('|').map((part, idx) => (
-                  <React.Fragment key={part.trim()}>
-                    {idx > 0 && (
-                      <span className="opacity-40" aria-hidden="true">
-                        /
-                      </span>
-                    )}
-                    <span className="whitespace-nowrap">{part.trim()}</span>
-                  </React.Fragment>
-                ))}
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-muted">
+                  <MapPin className="h-3 w-3 shrink-0 text-accent" />
+                  <span>{shortCity}</span>
+                  <span className="opacity-40" aria-hidden="true">·</span>
+                  <Clock className="h-3 w-3 shrink-0 text-accent" />
+                  <span className="tabular-nums">{localTime || 'IST'}</span>
+                </span>
               </div>
 
               <h1 className="mt-2.5 [text-wrap:balance] font-display text-[2.05rem] font-bold leading-[1.08] tracking-tight text-ink sm:mt-3 sm:text-5xl xl:text-[4rem] xl:leading-[1.03]">

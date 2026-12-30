@@ -117,26 +117,39 @@ export const InteractiveLab: React.FC = () => {
             accentWord="demos"
             description="Lightweight browser previews inspired by production systems — chart uses simulated sample data."
             action={
-              <div className="flex flex-wrap gap-1 rounded-xl border border-line bg-surface p-1">
+              <div
+                className="grid w-full grid-cols-3 gap-1 rounded-xl border border-line bg-surface p-1 lg:inline-flex lg:w-auto lg:gap-1"
+                role="tablist"
+                aria-label="Interactive demos"
+              >
                 {[
-                  { id: 'chart' as const, label: 'Market Chart', icon: Activity },
-                  { id: 'scanner' as const, label: 'scan-app-file-generate', icon: ScanBarcode },
-                  { id: 'architecture' as const, label: 'Architecture', icon: Layers },
+                  { id: 'chart' as const, label: 'Market Chart', shortLabel: 'Chart', icon: Activity },
+                  {
+                    id: 'scanner' as const,
+                    label: 'scan-app-file-generate',
+                    shortLabel: 'Scanner Lib',
+                    icon: ScanBarcode,
+                  },
+                  { id: 'architecture' as const, label: 'Architecture', shortLabel: 'Architecture', icon: Layers },
                 ].map((item) => {
                   const Icon = item.icon;
+                  const active = tab === item.id;
                   return (
                     <button
                       key={item.id}
                       type="button"
+                      role="tab"
+                      aria-selected={active}
                       onClick={() => setTab(item.id)}
-                      className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium transition sm:min-h-0 sm:py-1.5 ${
-                        tab === item.id
-                          ? 'bg-accent/15 text-accent'
-                          : 'text-muted hover:text-ink'
+                      className={`inline-flex min-h-[42px] flex-col items-center justify-center gap-1 rounded-lg px-2 py-1.5 text-[11px] font-semibold transition sm:flex-row sm:gap-1.5 sm:px-3 sm:text-xs lg:min-h-0 lg:py-1.5 ${
+                        active
+                          ? 'bg-accent text-white dark:text-zinc-950'
+                          : 'text-muted hover:bg-elevated/70 hover:text-ink'
                       }`}
                     >
-                      <Icon className="h-3.5 w-3.5" />
-                      {item.label}
+                      <Icon className="h-3.5 w-3.5 shrink-0" />
+                      <span className="truncate sm:hidden">{item.shortLabel}</span>
+                      <span className="hidden whitespace-nowrap sm:inline">{item.label}</span>
                     </button>
                   );
                 })}
@@ -148,72 +161,87 @@ export const InteractiveLab: React.FC = () => {
         <SpotlightCard className="min-w-0 p-4 sm:p-7">
           {tab === 'chart' && (
             <div className="min-w-0">
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
-                <div className="flex min-w-0 flex-wrap items-center gap-x-6 gap-y-2">
-                  <div className="min-w-0">
-                    <p className="flex flex-wrap items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-muted">
-                      <span className="whitespace-nowrap rounded border border-accent/35 bg-accent/10 px-1.5 py-0.5 font-semibold text-accent">
-                        Simulated Data Demo
-                      </span>
-                      <span>Sample ticks — not live market data</span>
-                    </p>
-                    <div className="flex items-baseline gap-2.5">
-                      <span className="font-display text-2xl font-bold text-ink">
-                        ${current.close.toFixed(2)}
-                      </span>
-                      <span
-                        className={`font-mono text-xs font-semibold ${
-                          Number(deltaPct) >= 0 ? 'text-emerald-500' : 'text-rose-500'
-                        }`}
-                      >
-                        {Number(deltaPct) >= 0 ? '+' : ''}
-                        {deltaPct}%
-                      </span>
-                    </div>
+              <div className="mb-4 flex flex-col gap-3.5 border-b border-line pb-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
+                <div className="min-w-0">
+                  <div className="mb-1.5 flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-muted">
+                    <span className="whitespace-nowrap rounded border border-accent/35 bg-accent/10 px-1.5 py-0.5 font-semibold text-accent">
+                      Simulated
+                    </span>
+                    <span>Sample ticks — not live market data</span>
                   </div>
-                  <div className="flex flex-wrap gap-3 font-mono text-xs text-muted">
-                    <span>O <b className="text-ink">${current.open.toFixed(2)}</b></span>
-                    <span>H <b className="text-ink">${current.high.toFixed(2)}</b></span>
-                    <span>L <b className="text-ink">${current.low.toFixed(2)}</b></span>
-                    <span>Vol <b className="text-ink">{current.volume}K</b></span>
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <span className="font-display text-2xl font-bold tabular-nums text-ink">
+                      ${current.close.toFixed(2)}
+                    </span>
+                    <span
+                      className={`font-mono text-xs font-semibold tabular-nums ${
+                        Number(deltaPct) >= 0 ? 'text-emerald-500' : 'text-rose-500'
+                      }`}
+                    >
+                      {Number(deltaPct) >= 0 ? '+' : ''}
+                      {deltaPct}%
+                    </span>
+                  </div>
+                  <div className="mt-2 grid grid-cols-4 gap-2 font-mono text-[11px] text-muted sm:flex sm:flex-wrap sm:gap-4 sm:text-xs">
+                    <span className="tabular-nums">
+                      <span className="mr-1 text-[10px] text-muted/80">O</span>
+                      <b className="font-medium text-ink">${current.open.toFixed(2)}</b>
+                    </span>
+                    <span className="tabular-nums">
+                      <span className="mr-1 text-[10px] text-muted/80">H</span>
+                      <b className="font-medium text-ink">${current.high.toFixed(2)}</b>
+                    </span>
+                    <span className="tabular-nums">
+                      <span className="mr-1 text-[10px] text-muted/80">L</span>
+                      <b className="font-medium text-ink">${current.low.toFixed(2)}</b>
+                    </span>
+                    <span className="tabular-nums">
+                      <span className="mr-1 text-[10px] text-muted/80">Vol</span>
+                      <b className="font-medium text-ink">{current.volume}K</b>
+                    </span>
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                  {(['candlestick', 'line', 'bar'] as const).map((item) => (
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+                  <div className="grid grid-cols-3 gap-1 rounded-xl border border-line bg-canvas p-1 sm:inline-flex">
+                    {(['candlestick', 'line', 'bar'] as const).map((item) => (
+                      <button
+                        key={item}
+                        type="button"
+                        onClick={() => setMode(item)}
+                        className={`min-h-[38px] rounded-lg px-2.5 py-1.5 font-mono text-[11px] capitalize transition sm:min-h-0 sm:py-1 ${
+                          mode === item
+                            ? 'bg-accent font-semibold text-white dark:text-zinc-950'
+                            : 'text-muted hover:text-ink'
+                        }`}
+                      >
+                        {item}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center">
                     <button
-                      key={item}
                       type="button"
-                      onClick={() => setMode(item)}
-                      className={`min-h-[38px] rounded-lg px-3 py-1.5 font-mono text-[11px] capitalize transition sm:min-h-0 sm:px-2.5 sm:py-1 ${
-                        mode === item
-                          ? 'bg-accent text-white dark:text-zinc-950'
-                          : 'border border-line bg-elevated text-muted hover:text-ink'
-                      }`}
+                      onClick={() => setLive((prev) => !prev)}
+                      className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-line bg-elevated px-3 py-1.5 font-mono text-[11px] text-ink hover:border-accent/45 sm:min-h-0 sm:rounded-lg sm:py-1.5"
                     >
-                      {item}
+                      {live ? (
+                        <Pause className="h-3.5 w-3.5 text-accent" />
+                      ) : (
+                        <Play className="h-3.5 w-3.5 text-accent" />
+                      )}
+                      {live ? 'Pause Sim' : 'Auto-play'}
                     </button>
-                  ))}
-                  <button
-                    type="button"
-                    onClick={() => setLive((prev) => !prev)}
-                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-line bg-elevated px-3 py-1.5 font-mono text-[11px] text-ink hover:border-accent/45 sm:min-h-0 sm:px-2.5 sm:py-1"
-                  >
-                    {live ? (
-                      <Pause className="h-3.5 w-3.5 text-accent" />
-                    ) : (
-                      <Play className="h-3.5 w-3.5 text-accent" />
-                    )}
-                    {live ? 'Pause Sim' : 'Auto-play'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSeries(createInitialSeries(30))}
-                    aria-label="Reset chart data"
-                    className="flex h-[38px] w-[38px] items-center justify-center rounded-lg border border-line bg-elevated text-muted hover:text-ink sm:h-7 sm:w-7"
-                  >
-                    <RefreshCw className="h-3.5 w-3.5" />
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() => setSeries(createInitialSeries(30))}
+                      aria-label="Reset chart data"
+                      className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-line bg-elevated px-3 py-1.5 font-mono text-[11px] text-muted hover:border-accent/45 hover:text-ink sm:min-h-0 sm:rounded-lg sm:px-2.5 sm:py-1.5"
+                    >
+                      <RefreshCw className="h-3.5 w-3.5" />
+                      <span className="sm:hidden">Reset</span>
+                    </button>
+                  </div>
                 </div>
               </div>
 
