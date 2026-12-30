@@ -51,30 +51,109 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
     }, 80);
   };
 
+  const prevProject = hasPrev ? allProjects[currentIndex - 1] : null;
+  const nextProject = hasNext ? allProjects[currentIndex + 1] : null;
+
   return (
-    <Modal open={Boolean(project)} onClose={onClose} titleId="case-study-title">
-      {project && (
-        <div>
-          <div className="mb-3 flex flex-wrap items-center gap-2 pr-10">
-            <Badge variant="accent">{project.category}</Badge>
-            <Badge variant="outline">{project.status}</Badge>
-            <span className="font-mono text-[11px] text-muted">{project.period}</span>
-            {currentIndex >= 0 && (
-              <span className="ml-auto font-mono text-[11px] text-muted">
-                {currentIndex + 1} / {allProjects.length}
-              </span>
-            )}
+    <Modal
+      open={Boolean(project)}
+      onClose={onClose}
+      titleId="case-study-title"
+      scrollKey={project?.id}
+      header={
+        project && (
+          <div>
+            <div className="mb-2.5 flex flex-wrap items-center gap-2 pr-10">
+              <Badge variant="accent">{project.category}</Badge>
+              <Badge variant="outline">{project.status}</Badge>
+              <span className="font-mono text-[11px] text-muted">{project.period}</span>
+              {currentIndex >= 0 && (
+                <span className="ml-auto font-mono text-[11px] text-muted">
+                  {currentIndex + 1} / {allProjects.length}
+                </span>
+              )}
+            </div>
+
+            <h3
+              id="case-study-title"
+              className="pr-10 font-display text-xl font-bold text-ink sm:text-2xl"
+            >
+              {project.title}
+            </h3>
+            <p className="mt-1 font-mono text-xs text-muted">
+              {project.company} · Company / client project
+            </p>
           </div>
+        )
+      }
+      footer={
+        project && (
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <div className="flex flex-wrap items-center gap-2">
+              {LAB_MATCH_IDS.has(project.id) && (
+                <button
+                  type="button"
+                  onClick={jumpToLab}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-accent/35 bg-accent/10 px-3 py-1.5 text-xs font-semibold text-accent hover:bg-accent/20"
+                >
+                  <Play className="h-3.5 w-3.5" />
+                  Explore in Lab
+                </button>
+              )}
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-accent px-3.5 py-1.5 text-xs font-semibold text-white dark:text-zinc-950 hover:brightness-110"
+                >
+                  Live Demo
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              )}
+              {project.repoUrl && (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-elevated px-3.5 py-1.5 text-xs font-medium text-ink hover:border-accent/45"
+                >
+                  <Github className="h-3.5 w-3.5" />
+                  Source Code
+                </a>
+              )}
+            </div>
 
-          <h3 id="case-study-title" className="pr-10 font-display text-2xl font-bold text-ink sm:text-3xl">
-            {project.title}
-          </h3>
-          <p className="mt-1 font-mono text-xs text-muted">
-            {project.company} · Company / client project
-          </p>
-
+            <div className="ml-auto flex items-center gap-2">
+              <button
+                type="button"
+                disabled={!prevProject}
+                title={prevProject ? `Previous: ${prevProject.shortTitle}` : undefined}
+                onClick={() => prevProject && onSelectProject(prevProject)}
+                className="inline-flex items-center gap-1 rounded-lg border border-line bg-elevated px-3 py-1.5 text-xs font-medium text-ink transition hover:border-accent/45 disabled:opacity-35"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                Prev
+              </button>
+              <button
+                type="button"
+                disabled={!nextProject}
+                title={nextProject ? `Next: ${nextProject.shortTitle}` : undefined}
+                onClick={() => nextProject && onSelectProject(nextProject)}
+                className="inline-flex items-center gap-1 rounded-lg border border-accent/40 bg-accent/10 px-3 py-1.5 text-xs font-semibold text-accent transition hover:bg-accent/20 disabled:border-line disabled:bg-elevated disabled:text-muted disabled:opacity-35"
+              >
+                Next
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+        )
+      }
+    >
+      {project && (
+        <div key={project.id} className="animate-fade-up">
           {project.previewImageUrl ? (
-            <figure className="mt-4 overflow-hidden rounded-2xl border border-line bg-canvas">
+            <figure className="overflow-hidden rounded-2xl border border-line bg-canvas">
               <img
                 src={project.previewImageUrl}
                 alt={project.title}
@@ -86,7 +165,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               </figcaption>
             </figure>
           ) : (
-            <p className="mt-4 rounded-xl border border-line bg-canvas px-3.5 py-2 font-mono text-[10px] text-muted">
+            <p className="rounded-xl border border-line bg-canvas px-3.5 py-2 font-mono text-[10px] text-muted">
               No public screenshot attached — enterprise visual details are summarized below without confidential assets.
             </p>
           )}
@@ -174,64 +253,6 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                   </span>
                 ))}
               </div>
-            </div>
-          </div>
-
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
-            <div className="flex flex-wrap gap-2">
-              {LAB_MATCH_IDS.has(project.id) && (
-                <button
-                  type="button"
-                  onClick={jumpToLab}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-accent/35 bg-accent/10 px-3.5 py-2 text-xs font-semibold text-accent hover:bg-accent/20"
-                >
-                  <Play className="h-3.5 w-3.5" />
-                  Explore in Lab
-                </button>
-              )}
-              {project.liveUrl && (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2 text-xs font-semibold text-white dark:text-zinc-950 hover:brightness-110"
-                >
-                  Live Demo
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              )}
-              {project.repoUrl && (
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-elevated px-4 py-2 text-xs font-medium text-ink hover:border-accent/45"
-                >
-                  <Github className="h-3.5 w-3.5" />
-                  Source Code
-                </a>
-              )}
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                disabled={!hasPrev}
-                onClick={() => hasPrev && onSelectProject(allProjects[currentIndex - 1])}
-                className="inline-flex items-center gap-1 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink transition hover:border-accent/45 disabled:opacity-35"
-              >
-                <ArrowLeft className="h-3.5 w-3.5" />
-                Prev
-              </button>
-              <button
-                type="button"
-                disabled={!hasNext}
-                onClick={() => hasNext && onSelectProject(allProjects[currentIndex + 1])}
-                className="inline-flex items-center gap-1 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink transition hover:border-accent/45 disabled:opacity-35"
-              >
-                Next
-                <ArrowRight className="h-3.5 w-3.5" />
-              </button>
             </div>
           </div>
         </div>

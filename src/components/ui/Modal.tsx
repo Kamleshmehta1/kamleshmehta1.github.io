@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 
 interface ModalProps {
@@ -6,6 +6,9 @@ interface ModalProps {
   onClose: () => void;
   titleId?: string;
   maxWidthClass?: string;
+  header?: React.ReactNode;
+  footer?: React.ReactNode;
+  scrollKey?: string;
   children: React.ReactNode;
 }
 
@@ -14,8 +17,13 @@ export const Modal: React.FC<ModalProps> = ({
   onClose,
   titleId,
   maxWidthClass = 'max-w-3xl',
+  header,
+  footer,
+  scrollKey,
   children,
 }) => {
+  const bodyRef = useRef<HTMLDivElement | null>(null);
+
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -30,11 +38,19 @@ export const Modal: React.FC<ModalProps> = ({
     };
   }, [open, onClose]);
 
+  useEffect(() => {
+    if (bodyRef.current) {
+      bodyRef.current.scrollTop = 0;
+    }
+  }, [scrollKey, open]);
+
   if (!open) return null;
+
+  const isStructured = Boolean(header || footer);
 
   return (
     <div
-      className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+      className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-3 backdrop-blur-sm sm:p-4"
       onClick={onClose}
     >
       <div
@@ -42,17 +58,44 @@ export const Modal: React.FC<ModalProps> = ({
         aria-modal="true"
         aria-labelledby={titleId}
         onClick={(event) => event.stopPropagation()}
-        className={`animate-fade-up touch-scroll safe-bottom relative max-h-[90dvh] w-full overflow-y-auto rounded-3xl border border-line bg-surface p-5 shadow-2xl sm:p-7 ${maxWidthClass}`}
+        className={`animate-fade-up relative flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-3xl border border-line bg-surface shadow-2xl ${maxWidthClass}`}
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Close dialog"
-          className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-elevated text-muted transition hover:text-ink"
+          className="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-elevated text-muted transition hover:text-ink"
         >
           <X className="h-4 w-4" />
         </button>
-        {children}
+
+        {isStructured ? (
+          <>
+            {header && (
+              <div className="shrink-0 border-b border-line bg-surface px-5 pb-4 pt-5 sm:px-7 sm:pt-6">
+                {header}
+              </div>
+            )}
+            <div
+              ref={bodyRef}
+              className="touch-scroll min-h-0 flex-1 overflow-y-auto px-5 py-5 sm:px-7"
+            >
+              {children}
+            </div>
+            {footer && (
+              <div className="safe-bottom shrink-0 border-t border-line bg-surface px-5 pt-3.5 sm:px-7">
+                {footer}
+              </div>
+            )}
+          </>
+        ) : (
+          <div
+            ref={bodyRef}
+            className="touch-scroll safe-bottom overflow-y-auto p-5 sm:p-7"
+          >
+            {children}
+          </div>
+        )}
       </div>
     </div>
   );
