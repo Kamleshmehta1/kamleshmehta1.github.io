@@ -57,8 +57,8 @@ export const CommandPalette: React.FC = () => {
       { id: 'contact', group: 'Navigate', label: 'Contact', icon: Mail, run: () => go('contact') },
       {
         id: 'studio',
-        group: 'Studio',
-        label: 'Open Live Studio Editor',
+        group: 'Admin',
+        label: 'Owner Admin Panel',
         icon: SlidersHorizontal,
         run: () => {
           setCommandOpen(false);

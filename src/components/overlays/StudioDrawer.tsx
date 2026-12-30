@@ -32,7 +32,7 @@ export const StudioDrawer: React.FC = () => {
       return '';
     }
   });
-  const [email, setEmail] = useState(data.profile.email);
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -98,7 +98,7 @@ export const StudioDrawer: React.FC = () => {
             <div>
               <h2 className="font-display text-base font-bold text-ink">Admin Panel</h2>
               <p className="font-mono text-[10px] text-muted">
-                {token ? 'Authenticated · MongoDB connected' : 'Sign in required'}
+                {token ? 'Signed in' : 'Private access'}
               </p>
             </div>
           </div>
@@ -134,7 +134,7 @@ export const StudioDrawer: React.FC = () => {
               <div>
                 <h3 className="font-display text-lg font-bold text-ink">Owner Sign In</h3>
                 <p className="mt-1 text-xs leading-relaxed text-muted">
-                  Only the portfolio owner can view messages or edit live MongoDB content.
+                  Sign in to manage portfolio content and view messages.
                 </p>
               </div>
               <div>
@@ -142,15 +142,17 @@ export const StudioDrawer: React.FC = () => {
                   htmlFor="admin-email"
                   className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-muted"
                 >
-                  Admin Email
+                  Email
                 </label>
                 <input
                   id="admin-email"
                   type="email"
                   required
+                  autoComplete="username"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-xs text-ink focus:border-accent/60 focus:outline-none"
+                  placeholder="Enter your email"
+                  className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-xs text-ink placeholder:text-muted/60 focus:border-accent/60 focus:outline-none"
                 />
               </div>
               <div>
@@ -158,16 +160,17 @@ export const StudioDrawer: React.FC = () => {
                   htmlFor="admin-password"
                   className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-muted"
                 >
-                  Admin Password
+                  Password
                 </label>
                 <input
                   id="admin-password"
                   type="password"
                   required
+                  autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter Render ADMIN_PASSWORD"
-                  className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-xs text-ink focus:border-accent/60 focus:outline-none"
+                  placeholder="Enter your password"
+                  className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-xs text-ink placeholder:text-muted/60 focus:border-accent/60 focus:outline-none"
                 />
               </div>
               <button
